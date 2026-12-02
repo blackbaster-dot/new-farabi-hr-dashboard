@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard_ Origin</title>
+<script>
+(() => { try {
+  const authed = localStorage.getItem('origin-auth') || sessionStorage.getItem('origin-auth');
+  if (!authed) { location.replace('login.html?next=' + encodeURIComponent((location.pathname.split('/').pop() || 'index.html') + location.search + location.hash)); return; }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!sessionStorage.getItem('origin-opened') && !reduce) document.documentElement.classList.add('pre-on');
+} catch (e) {} })();
+</script>
+<script>try{if(localStorage.getItem('origin-lang')==='ar'){var d=document.documentElement;d.lang='ar';d.dir='rtl';d.classList.add('i18n-wait')}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap">
+<style>
+/*
+VOICE   calm, exact, a little warm: an HR desk that closes the month on time
+IDEA    a payroll ledger: hairline rules, mono figures and IDs, one blue ink
+PICTURE each page has one moment: attendance curve, staffing seats, away timeline
+COLOUR  graphite neutrals, ledger blue accent, green and red only for meaning
+TYPE    Geist for interface, Geist Mono for figures and labels, Newsreader for page titles
+*/
+:root{
+  --bg:#FBFBFA;--surface:#FFFFFF;--side:#F5F5F4;--step:#F2F2F1;--step2:#EBEBEA;
+  --line:rgba(22,24,29,.08);--line2:rgba(22,24,29,.14);
+  --ink:#16181D;--ink2:#4E525A;--ink3:#6E727A;
+  --acc:#3D5F99;--acc-ink:#2F4D80;--acc-soft:#E8EEF7;--acc-line:#4F7BC4;
+  --good:#2E7D4F;--good-soft:#E7F2EB;--bad:#B3412E;--bad-soft:#F8E9E6;--warn:#B7791F;
+  --r-ctl:8px;--r-card:12px;
+  --sans:'Geist',system-ui,-apple-system,sans-serif;--mono:'Geist Mono',ui-monospace,SFMono-Regular,monospace;--serif:'Newsreader',Georgia,serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-padding-top:88px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.num,.mono{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+
+/* shell */
+.app{display:flex;min-height:100vh}
+.side{flex:0 0 248px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);border-inline-end:1px solid var(--line);padding:20px 12px 24px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;height:36px;padding:0 10px}
+.brand img{height:20px;display:block}
+.nav-g{margin-top:24px}
+.nav-l{font:500 12px/1 var(--mono);color:var(--ink3);padding:0 10px 8px}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav-a{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:var(--r-ctl);color:var(--ink2);text-decoration:none;font-size:13.5px;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.nav-a svg{flex:none;color:var(--ink3);transition:color .15s var(--ease)}
+.nav-a:hover{background:var(--step2);color:var(--ink)}
+.nav-a:hover svg{color:var(--ink)}
+.nav-a[aria-current=page]{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(22,24,29,.04)}
+.nav-a[aria-current=page] svg{color:var(--acc)}
+.nav-a .ico{display:inline-flex;transform-origin:50% 50%}
+.nav-a:hover .i-grid{animation:pop .45s var(--ease)}
+.nav-a:hover .i-user,.nav-a:hover .i-wallet{animation:nod .5s var(--ease)}
+.nav-a:hover .i-clip,.nav-a:hover .i-msg,.nav-a:hover .i-lang{animation:tilt .5s var(--ease)}
+.nav-a:hover .i-tasks{animation:pop .45s var(--ease)}
+.nav-a:hover .i-clock{animation:turn .7s var(--ease)}
+.nav-a:hover .i-cal{animation:flip .6s var(--ease)}
+.nav-a:hover .i-ucheck{animation:pop .45s var(--ease)}
+.nav-a:hover .i-steth{animation:sway .6s var(--ease);transform-origin:50% 0}
+.nav-a:hover .i-cash,.nav-a:hover .i-mail{animation:slide .45s var(--ease)}
+.nav-a:hover .i-shield{animation:pulse1 .6s var(--ease)}
+.nav-a:hover .i-bank{animation:nod .5s var(--ease)}
+@keyframes pop{50%{transform:scale(1.14)}}
+@keyframes nod{50%{transform:translateY(-2px)}}
+@keyframes tilt{30%{transform:rotate(-10deg)}70%{transform:rotate(6deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes flip{to{transform:perspective(40px) rotateX(360deg)}}
+@keyframes sway{30%{transform:rotate(10deg)}70%{transform:rotate(-6deg)}}
+@keyframes slide{30%{transform:translateX(-2px)}70%{transform:translateX(2px)}}
+@keyframes pulse1{40%{transform:scale(1.12)}}
+
+.main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 32px;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.top.stuck{border-bottom-color:var(--line);box-shadow:0 4px 16px -12px rgba(22,24,29,.18)}
+.crumbs{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:var(--ink3)}
+.crumbs ol{list-style:none;display:flex;align-items:center;gap:8px;margin:0;padding:0;min-width:0}
+.crumbs li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.crumbs li+li::before{content:"/";color:var(--line2)}
+.crumbs a{text-decoration:none;color:var(--ink3);transition:color .15s var(--ease)}
+.crumbs a:hover{color:var(--ink)}
+.crumbs [aria-current]{color:var(--ink);font-weight:500}
+.top-r{display:flex;align-items:center;gap:8px}
+.search{position:relative;display:flex;align-items:center}
+.search svg{position:absolute;left:10px;color:var(--ink3);pointer-events:none}
+.search input{width:240px;height:36px;padding:0 44px 0 32px;border:1px solid var(--line2);border-radius:var(--r-ctl);background:var(--surface);font-size:13px;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.search input::placeholder{color:var(--ink3)}
+.search input:hover{border-color:rgba(22,24,29,.24)}
+.search input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.kbd{position:absolute;right:8px;font:500 11px/1 var(--mono);color:var(--ink3);border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:3px 5px;background:var(--bg);pointer-events:none}
+.ib{position:relative;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:var(--r-ctl);background:transparent;color:var(--ink2);cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.ib:hover{background:var(--step);color:var(--ink)}
+.ib:hover .i-bell{animation:ring .6s var(--ease);transform-origin:50% 15%}
+.ib:hover .i-moon{animation:tilt .5s var(--ease)}
+.ib:hover .i-lang{animation:tilt .5s var(--ease)}
+@keyframes ring{20%{transform:rotate(12deg)}45%{transform:rotate(-9deg)}70%{transform:rotate(4deg)}}
+.ib .dot{position:absolute;top:8px;right:9px;width:6px;height:6px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--bg)}
+.vr{width:1px;height:24px;background:var(--line);margin:0 4px}
+.me{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 4px;border:0;border-radius:var(--r-ctl);background:transparent;cursor:pointer;text-align:start;transition:background-color .15s var(--ease)}
+.me:hover{background:var(--step)}
+.me .av{width:32px;height:32px;background:var(--acc-soft);color:var(--acc-ink);border:0}
+.me b{display:block;font-weight:500;font-size:13px;line-height:1.2}
+.me small{display:block;font-size:12px;color:var(--ink3);line-height:1.3}
+
+.page{width:100%;max-width:1320px;padding:16px 32px 64px;display:flex;flex-direction:column;gap:24px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.head h1{margin:0;font:400 32px/1.1 var(--serif);letter-spacing:-.01em}
+.head p{margin:8px 0 0;color:var(--ink2);font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* controls */
+.btn{height:36px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r-ctl);border:1px solid var(--line2);background:var(--surface);color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;text-decoration:none;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .1s var(--ease)}
+.btn:hover{background:var(--step);border-color:rgba(22,24,29,.22)}
+.btn:active{transform:scale(.97)}
+.btn svg{color:var(--ink2)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.pri svg{color:#fff}
+.btn.pri:hover{background:#2B2E36;border-color:#2B2E36}
+.btn.sm{height:32px;padding:0 12px}
+.btn.ok{color:var(--good);border-color:rgba(46,125,79,.35)}
+.btn.ok:hover{background:var(--good);color:#fff;border-color:var(--good)}
+.btn.no{color:var(--bad);border-color:rgba(179,65,46,.3)}
+.btn.no:hover{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.seg{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px;border-radius:10px;background:var(--step)}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--ink2);font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(22,24,29,.06)}
+.seg .ct{font:400 12px/1 var(--mono);color:var(--ink3)}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);position:relative}
+.tab{height:40px;padding:0;border:0;background:transparent;color:var(--ink2);font-size:13.5px;cursor:pointer;transition:color .15s var(--ease)}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);font-weight:500}
+.tab-ind{position:absolute;bottom:-1px;left:0;height:2px;border-radius:2px;background:var(--ink);transition:transform .4s var(--ease),width .4s var(--ease)}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);min-width:0;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.card:hover{border-color:var(--line2);box-shadow:0 8px 24px -18px rgba(22,24,29,.25)}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 20px;border-bottom:1px solid var(--line)}
+.ch h2{margin:0;font:500 12px/1 var(--mono);color:var(--ink3);display:flex;align-items:center;gap:8px}
+.ch h2 a{text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:color .15s var(--ease)}
+.ch h2 a:hover{color:var(--ink)}
+.ch h2 a svg{transition:transform .2s var(--ease)}
+.ch h2 a:hover svg{transform:translateX(2px)}
+.cb{padding:20px}
+.link{display:inline-flex;align-items:center;gap:6px;color:var(--acc-ink);font-size:13px;font-weight:500;text-decoration:none;transition:color .15s var(--ease)}
+.link svg{transition:transform .2s var(--ease)}
+.link:hover{color:var(--ink)}
+.link:hover svg{transform:translateX(2px)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.stat{padding:20px;transition:background-color .15s var(--ease)}
+.stat+.stat{border-inline-start:1px solid var(--line)}
+.stat:hover{background:#FCFCFB}
+.stat:first-child{border-radius:var(--r-card) 0 0 var(--r-card)}
+.stat:last-child{border-radius:0 var(--r-card) var(--r-card) 0}
+.stat .l{font-size:13px;color:var(--ink2)}
+.stat .v{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin-top:8px;font-variant-numeric:tabular-nums}
+.stat .d{font-size:12px;color:var(--ink3);margin-top:6px}
+.up{color:var(--good)}.down{color:var(--bad)}
+
+/* lists, rows, tags */
+.av{width:32px;height:32px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--step);border:1px solid var(--line);font-size:11px;font-weight:500;color:var(--ink2)}
+.av.lg{width:56px;height:56px;font-size:18px}
+.av.sm{width:28px;height:28px;font-size:10.5px}
+.list{list-style:none;margin:0;padding:0}
+.li{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;margin:0 -12px;border-radius:var(--r-ctl);transition:background-color .15s var(--ease)}
+.li+.li{box-shadow:inset 0 1px 0 var(--line)}
+.li:hover{background:var(--bg)}
+.li .t{flex:1;min-width:0}
+.li .t b{display:block;font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .t small{display:block;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .when{font:400 12px/1 var(--mono);color:var(--ink3);white-space:nowrap}
+.rico{width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;color:var(--ink3);transition:color .15s var(--ease),border-color .15s var(--ease)}
+.li:hover .rico{color:var(--acc);border-color:rgba(61,95,153,.35)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--step);color:var(--ink2);font:400 11.5px/1 var(--mono);white-space:nowrap}
+.tag.acc{background:var(--acc-soft);color:var(--acc-ink)}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.st i{width:7px;height:7px;border-radius:50%;background:var(--ink3)}
+.st.req i{background:var(--warn)}.st.ok i{background:var(--good)}.st.no i{background:var(--bad)}.st.can i{background:#A8ABB0}
+
+/* tables */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{height:40px;padding:0 16px;text-align:start;font:500 12px/1 var(--mono);color:var(--ink3);background:#FCFCFB;border-bottom:1px solid var(--line);white-space:nowrap}
+td{height:60px;padding:0 16px;border-top:1px solid var(--line);font-size:13.5px;vertical-align:middle}
+tbody tr:first-child td{border-top:0}
+tbody tr{transition:background-color .15s var(--ease)}
+tbody tr:hover{background:#FAFAF9}
+tbody tr.sel{background:var(--acc-soft)}
+tbody tr.sel:hover{background:#DFE7F3}
+td.r,th.r{text-align:end}
+.cbx{width:16px;height:16px;margin:0;accent-color:var(--ink);cursor:pointer}
+.tf{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+.pg{display:flex;gap:4px;align-items:center}
+.pg button{min-width:32px;height:32px;padding:0 8px;border:1px solid transparent;border-radius:var(--r-ctl);background:transparent;color:var(--ink2);font:400 13px/1 var(--mono);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.pg button:hover{background:var(--step)}
+.pg button[aria-current=page]{border-color:var(--line2);background:var(--surface);color:var(--ink)}
+.pg button[disabled]{opacity:.35;pointer-events:none}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line)}
+.tools .search input{width:280px}
+.grow{flex:1}
+.empty{padding:48px 20px;text-align:center;color:var(--ink3);font-size:13.5px}
+.empty b{display:block;color:var(--ink);font-weight:500;font-size:14px;margin-bottom:4px}
+
+/* sidebar foot */
+.side-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.nav-a:hover .i-gear{animation:turn .8s var(--ease)}
+/* account menu */
+.acct{position:relative}
+.me-chev{color:var(--ink3);transition:transform .2s var(--ease)}
+.me[aria-expanded=true]{background:var(--step)}
+.me[aria-expanded=true] .me-chev{transform:rotate(180deg)}
+.acct-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:264px;padding:6px;background:var(--surface);border:1px solid var(--line2);border-radius:12px;box-shadow:0 20px 40px -20px rgba(22,24,29,.4);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s var(--ease),transform .15s var(--ease)}
+.acct-menu.on{opacity:1;transform:none;pointer-events:auto}
+.acct-h{display:flex;align-items:center;gap:10px;padding:10px 10px 12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.acct-h .av{width:36px;height:36px;background:var(--acc-soft);color:var(--acc-ink);border:0}
+.acct-h b{display:block;font-weight:500;font-size:13.5px}
+.acct-h small{display:block;font-size:12px;color:var(--ink3)}
+.acct-menu a,.acct-menu button{display:flex;align-items:center;gap:10px;width:100%;height:38px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:13.5px;text-decoration:none;text-align:start;cursor:pointer;transition:background-color .15s var(--ease)}
+.acct-menu a svg,.acct-menu button svg{color:var(--ink3)}
+.acct-menu a:hover,.acct-menu button:hover,.acct-menu a:focus-visible,.acct-menu button:focus-visible{background:var(--step)}
+.acct-menu .danger{color:var(--bad)}.acct-menu .danger svg{color:var(--bad)}
+.acct-sep{height:1px;background:var(--line);margin:4px 0}
+/* modals */
+.mscrim{position:fixed;inset:0;z-index:80;background:rgba(22,24,29,.32);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.mscrim.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;left:50%;top:50%;z-index:81;width:min(440px,calc(100% - 32px));max-height:calc(100vh - 48px);overflow:auto;background:var(--surface);border-radius:14px;box-shadow:0 30px 60px -24px rgba(22,24,29,.5);opacity:0;transform:translate(-50%,-48%) scale(.98);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.modal.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.modal.sm{width:min(380px,calc(100% - 32px))}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 0 24px}
+.mh h2{margin:0;font:400 22px/1.2 var(--serif)}
+.mb{padding:12px 24px 8px}
+.mp{margin:0 0 16px;color:var(--ink2);font-size:13.5px}
+.mf{display:flex;justify-content:flex-end;gap:8px;padding:16px 24px 20px}
+.fl{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:13px;color:var(--ink2)}
+.fl input,.fl select,.fl textarea{height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r-ctl);background:var(--surface);font-size:14px;color:var(--ink);transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.fl input[aria-invalid=true]{border-color:var(--bad)}
+.pwi{position:relative;display:flex}
+.pwi input{flex:1;padding-inline-end:44px}
+.eye{position:absolute;right:4px;top:4px;width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:var(--ink3);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.eye:hover{background:var(--step);color:var(--ink)}
+.eye[aria-pressed=true]{color:var(--acc)}
+.rules{list-style:none;margin:-4px 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12px;color:var(--ink3)}
+.rules li{display:flex;align-items:center;gap:6px}
+.rules li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line2);transition:background-color .2s var(--ease)}
+.rules li.ok{color:var(--good)}.rules li.ok::before{background:var(--good)}
+.ferr{min-height:18px;margin:0;color:var(--bad);font-size:12.5px}
+.outscreen[hidden]{display:none !important}
+.outscreen{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:var(--bg);text-align:center}
+.outscreen img{height:24px}
+.outscreen h2{margin:24px 0 4px;font:400 32px/1.1 var(--serif)}
+.outscreen p{margin:0 0 20px;color:var(--ink2)}
+/* tooltip, toast, drawer */
+#tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:#fff;font:500 12px/1.3 var(--sans);padding:6px 10px;border-radius:6px;opacity:0;transform:translate(-50%,calc(-100% - 6px));transition:opacity .12s var(--ease),transform .12s var(--ease);white-space:nowrap}
+#tip.on{opacity:1;transform:translate(-50%,calc(-100% - 10px))}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;display:flex;align-items:center;gap:16px;background:var(--ink);color:#fff;font-size:13px;padding:10px 12px 10px 16px;border-radius:10px;box-shadow:0 12px 30px -12px rgba(22,24,29,.5);opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;background:rgba(255,255,255,.12);color:#fff;height:28px;padding:0 10px;border-radius:6px;font-size:12.5px;font-weight:500;cursor:pointer}
+.toast button:hover{background:rgba(255,255,255,.2)}
+.toast button[hidden]{display:none}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(22,24,29,.24);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:50;width:min(420px,100%);background:var(--surface);border-inline-start:1px solid var(--line);box-shadow:-24px 0 48px -32px rgba(22,24,29,.4);transform:translateX(104%);transition:transform .32s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+
+/* entrance */
+.in-up{opacity:0;transform:translateY(8px);animation:inup .5s var(--ease) forwards}
+@keyframes inup{to{opacity:1;transform:none}}
+
+@media (max-width:1100px){.search.top-s{display:none}}
+@media (max-width:900px){
+  .app{flex-direction:column}
+  .side{position:static;height:auto;flex:none;border-inline-end:0;border-bottom:1px solid var(--line);padding:12px}
+  .side .nav{display:flex;gap:16px;overflow-x:auto}
+  .side .nav-g{margin-top:8px;flex:none}
+  .top{padding:0 16px}.page{padding:16px 16px 48px}
+  .me div{display:none}
+  .crumbs li:not(:last-child){display:none}
+  .crumbs li:last-child::before{display:none}
+  .top-r .ib[aria-label='Change language'],.top-r .ib[aria-label='Dark mode'],.top-r .vr{display:none}
+  .head h1{font-size:28px}
+  .tools .search,.tools .search input{width:100%}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){border-inline-start:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat{border-radius:0 !important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.in-up{opacity:1;transform:none}}
+
+.pre{display:none}
+.pre-on .pre{display:block}
+.pre-on body{overflow:hidden}
+.pre{position:fixed;inset:0;z-index:200;pointer-events:none}
+.pre-h{position:absolute;left:0;right:0;height:50%;background:var(--bg);transition:transform .7s cubic-bezier(.76,0,.24,1)}
+.pre-h.t{top:0;border-bottom:1px solid transparent}
+.pre-h.b{bottom:0;border-top:1px solid transparent}
+.pre-line{position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:var(--ink);transform:scaleX(0);transform-origin:center;animation:pre-grow 1.6s cubic-bezier(.65,0,.35,1) .35s forwards}
+.pre-c{position:absolute;inset:0;transition:opacity .25s ease}
+.pre-logo{position:absolute;top:32px;left:50%;transform:translateX(-50%);height:18px;opacity:0;animation:pre-in .5s var(--ease) .05s forwards}
+.pre-g{position:absolute;left:0;right:0;bottom:calc(50% + 28px);text-align:center}
+.pre-g .ln{display:block;overflow:hidden;padding:.08em 0}
+.pre-g .ln span{display:inline-block;transform:translateY(105%);animation:pre-rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.pre-g .arw{font:500 44px/1.35 'Noto Naskh Arabic',var(--serif);color:var(--ink)}
+.pre-g .arw span{animation-delay:.15s}
+.pre-g .enw{font:400 40px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink2)}
+.pre-g .enw span{animation-delay:.27s}
+.pre-g .enw em{font-style:normal;color:var(--ink)}
+.pre-d{position:absolute;left:0;right:0;top:calc(50% + 24px);display:flex;justify-content:center;gap:28px;font:400 13px/1 var(--mono);color:var(--ink3);direction:ltr}
+.pre-d > div{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:pre-in .4s var(--ease) .45s forwards}
+.pre-d > div + div{animation-delay:.55s}
+.pre-d small{font:400 11px/1 var(--mono);color:var(--ink3)}
+.odo{display:flex;font:500 22px/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.odo .c{display:inline-block;height:1em;overflow:hidden}
+.odo .c i{display:flex;flex-direction:column;font-style:normal;transition:transform .95s cubic-bezier(.2,.7,.2,1)}
+.odo .s{color:var(--ink3);padding:0 .12em}
+.pre.out .pre-c{opacity:0}
+.pre.out .pre-h.t{transform:translateY(-100%);border-bottom-color:var(--line2)}
+.pre.out .pre-h.b{transform:translateY(100%);border-top-color:var(--line2)}
+.pre.out .pre-line{opacity:0;transition:opacity .15s ease}
+@keyframes pre-grow{to{transform:scaleX(1)}}
+@keyframes pre-in{to{opacity:1}}
+@keyframes pre-rise{to{transform:translateY(0)}}
+@media (max-width:640px){.pre-g .arw{font-size:32px}.pre-g .enw{font-size:28px}.pre-d{gap:18px}.odo{font-size:18px}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.big{font-size:36px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig{position:relative;height:240px;margin-top:20px;cursor:crosshair}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.split{display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden;margin-top:24px}
+.split span{transform-origin:left;animation:grow 1s var(--ease) both}
+.split span:nth-child(2){animation-delay:.08s}.split span:nth-child(3){animation-delay:.16s}.split span:nth-child(4){animation-delay:.24s}
+@keyframes grow{from{transform:scaleX(0)}}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:8px;height:8px;border-radius:50%}
+.legend b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px}
+.cal.wide{gap:6px}.cal.wide .day{min-height:64px;padding:8px 10px}.cal.wide .day span{display:block;margin-top:6px}
+.cal .wd{font:400 11px/1 var(--mono);color:var(--ink3);text-align:center;padding-bottom:4px}
+.day{min-height:44px;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font-size:12px;line-height:1.3;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.day b{display:block;font-weight:400;color:var(--ink3);font-size:11px}
+.day span{font-variant-numeric:tabular-nums}
+.day.we{background:var(--bg)}
+.day.low span{color:var(--bad)}
+.day:hover{border-color:var(--acc);background:var(--acc-soft)}
+.day.today{background:var(--acc);border-color:var(--acc);color:#fff}
+.day.today b{color:rgba(255,255,255,.8)}
+.day.fut{border-style:dashed;background:transparent;color:var(--ink3)}
+.day.fut:hover{background:transparent;border-color:var(--line2)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.steps li{min-width:0}
+.steps .bar{display:flex;align-items:center;gap:8px}
+.steps .bar::after{content:"";flex:1;height:1px;background:var(--line2)}
+.steps li:last-child .bar::after{display:none}
+.steps li.done .bar::after{background:var(--ink)}
+.sd{width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--line2);display:inline-flex;align-items:center;justify-content:center}
+.done .sd{background:var(--ink);border-color:var(--ink);color:#fff}
+.now .sd{border-color:var(--acc)}
+.now .sd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.steps b{display:block;margin-top:12px;font-weight:500;font-size:13px}
+.steps small{display:block;color:var(--ink3);font-size:12px}
+.steps li:not(.done):not(.now) b{color:var(--ink2)}
+.meter{height:6px;border-radius:3px;background:var(--step);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--good);border-radius:3px;transform-origin:left;animation:grow 1.2s var(--ease) .2s both}
+.todo{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.todo+.todo{box-shadow:inset 0 1px 0 var(--line)}
+.todo input{margin-top:2px}
+.todo b{display:block;font-weight:500;font-size:13.5px;background:linear-gradient(currentColor,currentColor) no-repeat 0 55%/0 1px;transition:background-size .3s var(--ease),color .2s var(--ease)}
+.todo small{display:block;font-size:12px;color:var(--ink3)}
+.todo input:checked+span b{color:var(--ink3);background-size:100% 1px}
+.payfig{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.payfig .l{font-size:13px;color:var(--ink2)}
+.payfig .v{font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px}
+@media (max-width:1180px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps .bar::after{display:none}}
+
+.plot-pending{opacity:0}
+.plot-ov{position:absolute;z-index:6;pointer-events:none;color:var(--plot)}
+.plot-ov svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot-ov .pw{position:absolute;inset:0}
+.plot-words{position:absolute;white-space:nowrap;color:transparent!important;-webkit-text-stroke:.6px color-mix(in srgb,var(--plot) 85%,transparent)}
+.plot-note{position:absolute;transform:translate(-50%,-50%);padding:0 2px;background:var(--bg);font:400 9px/13px var(--mono);letter-spacing:.04em;color:var(--plot);white-space:nowrap}
+.plot-replay{position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;height:40px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:500 13.5px/1 var(--sans);display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 2px 8px rgba(2,6,23,.12),0 16px 40px -12px rgba(2,6,23,.3);transition:transform .1s var(--ease)}
+.plot-replay:active{transform:scale(.95)}
+.plot-replay svg{color:#fff}
+:root{--plot:#2E6FFF}
+@media (prefers-reduced-motion:reduce){.plot-pending{opacity:1}.plot-ov,.plot-replay{display:none}}
+/*RTL-START*/
+.i18n-wait body{visibility:hidden}
+:root{--sans:'Geist','Noto Sans Arabic',system-ui,-apple-system,sans-serif;--mono:'Geist Mono','Noto Sans Arabic',ui-monospace,SFMono-Regular,monospace;--serif:'Newsreader','Noto Naskh Arabic',Georgia,serif}
+[dir=rtl] *{letter-spacing:0 !important}
+[dir=rtl]{--mono:'Geist Mono','Noto Sans Arabic',system-ui,-apple-system,sans-serif}
+[dir=rtl] body{line-height:1.6}
+[dir=rtl] svg[data-i=chr],[dir=rtl] svg[data-i=chl],[dir=rtl] svg[data-i=arrow],[dir=rtl] svg[data-i=back],[dir=rtl] svg[data-i=collapse]{scale:-1 1}
+[dir=rtl] .fig{direction:ltr}
+[dir=rtl] .search svg{left:auto;right:10px}
+[dir=rtl] .search input{padding:0 32px 0 44px}
+[dir=rtl] .kbd{right:auto;left:8px}
+[dir=rtl] .ssearch svg{left:auto;right:14px}
+[dir=rtl] .ssearch input{padding:0 42px 0 48px}
+[dir=rtl] .ssearch .kbd{right:auto;left:12px}
+[dir=rtl] .eye{right:auto;left:4px}
+[dir=rtl] .pwi input{padding:0 12px 0 44px}
+[dir=rtl] .acct-menu,[dir=rtl] .menu{right:auto;left:0}
+[dir=rtl] .drawer{right:auto;left:0;transform:translateX(-104%);border-left:0;border-right:1px solid var(--line);box-shadow:24px 0 48px -32px rgba(22,24,29,.4)}
+[dir=rtl] .drawer.on{transform:none}
+[dir=rtl] .stat:first-child{border-radius:0 var(--r-card) var(--r-card) 0}
+[dir=rtl] .stat:last-child{border-radius:var(--r-card) 0 0 var(--r-card)}
+[dir=rtl] .mh{padding:16px 24px 0 16px}
+[dir=rtl] .dh{padding:0 24px 0 16px}
+[dir=rtl] .sh{padding:0 24px 0 12px}
+[dir=rtl] .tll{padding:0 20px 0 12px}
+[dir=rtl] .tlh.lab{align-items:flex-start;padding:0 20px 0 0}
+[dir=rtl] .toast{padding:10px 16px 10px 12px}
+[dir=rtl] .bulk{padding:8px 16px 8px 8px}
+[dir=rtl] .chip{padding:0 10px 0 6px}
+[dir=rtl] .add{padding:0 8px 0 10px}
+[dir=rtl] .me{padding:4px 4px 4px 8px;text-align:right}
+[dir=rtl] .bar.more{border-radius:0 6px 6px 0}
+[dir=rtl] .sel-in{background-position:left 10px center;padding:0 12px 0 32px}
+[dir=rtl] .ar{text-align:right !important}
+[dir=rtl] .li .when,[dir=rtl] .mono{unicode-bidi:plaintext}
+.langbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:1px solid transparent;border-radius:var(--r-ctl,8px);background:transparent;color:var(--ink2);font:500 13px/1 var(--sans);cursor:pointer;transition:background-color .15s,color .15s}
+.langbtn:hover{background:var(--step);color:var(--ink)}
+.langbtn .lb{font-family:'Noto Sans Arabic','Geist',sans-serif}
+html[lang=ar] .langbtn .lb{font-family:'Geist',sans-serif}
+/*RTL-END*/</style>
+<style id="mt-css">
+.mtg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}
+.mtcol{padding:20px;min-width:0}.mtcol+.mtcol{border-inline-start:1px solid var(--line)}.mtcol:last-child{background:#FCFCFB;border-end-end-radius:var(--r-card)}
+.mtl{display:flex;align-items:baseline;gap:10px;font-size:13px;color:var(--ink2)}.mtl .v{font-size:28px;line-height:1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+#mt-mine{margin-top:10px}#mt-mine .li{min-height:52px}
+.st.wait i{background:#C2570C}.st.new i{background:var(--acc)}
+.mtold{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}.mtold b{font-weight:500;color:var(--ink)}
+.mtbr{margin-top:14px}.mtbr>div:first-child{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);margin-bottom:6px}.mtbr b{font-weight:500;color:var(--ink)}
+.mtfoot{margin-top:16px;font-size:12px;color:var(--ink3)}.mtfoot b{font-weight:500;color:var(--ink)}
+.mtlink{border:0;background:none;padding:0;cursor:pointer}
+@media (max-width:1000px){.mtg{grid-template-columns:1fr}.mtcol+.mtcol{border-inline-start:0;border-top:1px solid var(--line)}}
+.modal.mtm{width:min(520px,calc(100% - 32px))}.modal.mtm.wide{width:min(600px,calc(100% - 32px))}
+.mt2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mtm .fl textarea{font-family:var(--sans);height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
+.mtprio{display:grid;grid-template-columns:repeat(4,1fr)}.mtprio button{justify-content:center}.mthint{font-size:12px;color:var(--ink3)}
+.mtdrop{display:flex;align-items:center;gap:12px;padding:14px;border:1px dashed var(--line2);border-radius:var(--r-ctl);color:var(--ink2);cursor:pointer;transition:border-color .15s var(--ease),background-color .15s var(--ease)}.mtdrop:hover{border-color:var(--acc);background:var(--acc-soft)}
+.mtdrop input{position:absolute;opacity:0;width:1px;height:1px}.mtdrop b{display:block;font-weight:500;font-size:13px;color:var(--ink)}.mtdrop small{display:block;font-size:12px;color:var(--ink3)}
+#mt-list{max-height:52vh;overflow:auto}.mtrow{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.mtrow:first-child{border-top:0}.mtrow .t{flex:1;min-width:0}
+.mtrh{display:flex;justify-content:space-between;gap:12px}.mtrh b{font-weight:500;font-size:13.5px}.mtrow small{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+.mtmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}.mtsteps{display:flex;gap:3px;margin-top:12px}.mtsteps i{flex:1;height:3px;border-radius:2px}
+.mtrow.hide{display:none}
+</style></head>
+<body>
+<div class="pre" id="pre" aria-hidden="true">
+<div class="pre-h t"></div><div class="pre-h b"></div><div class="pre-line"></div>
+<div class="pre-c"><img class="pre-logo" src="data:image/png;base64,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" alt="">
+<div class="pre-g" data-noi18n><span class="ln arw" dir="rtl"><span id="pre-ar">صباح الخير يا عذير</span></span><span class="ln enw"><span id="pre-en">Good morning, <em>Ozeer</em></span></span></div>
+<div class="pre-d" data-noi18n><div><div class="odo" id="odo-g"></div><small id="pre-gl">Gregorian</small></div><div><div class="odo" id="odo-h"></div><small id="pre-hl">Hijri</small></div></div>
+</div></div>
+<div class="app">
+<aside class="side">
+<a class="brand" href="index.html" aria-label="Farabi HR home"><img src="data:image/png;base64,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" alt="Farabi"></a>
+<nav class="nav" aria-label="Main"><div class="nav-g"><div class="nav-l">HR management</div><ul><li><a class="nav-a" href="index.html" aria-current="page"><span class="ico i-grid"><svg data-i="grid" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Dashboard</a></li><li><a class="nav-a" href="users.html"><span class="ico i-user"><svg data-i="user" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>User</a></li><li><a class="nav-a" href="requests.html"><span class="ico i-clip"><svg data-i="clip" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></span>Requests</a></li><li><a class="nav-a" href="#" data-soon="Tasks"><span class="ico i-tasks"><svg data-i="tasks" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6h8M12 12h8M12 18h8"/></svg></span>Tasks</a></li><li><a class="nav-a" href="email-templates.html"><span class="ico i-mail"><svg data-i="mail" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Email templates</a></li></ul></div><div class="nav-g"><div class="nav-l">Time & scheduling</div><ul><li><a class="nav-a" href="#" data-soon="Shifts"><span class="ico i-clock"><svg data-i="clock" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Shifts</a></li><li><a class="nav-a" href="#" data-soon="Scheduler"><span class="ico i-cal"><svg data-i="cal" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Scheduler</a></li><li><a class="nav-a" href="#" data-soon="Attendance"><span class="ico i-ucheck"><svg data-i="ucheck" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6M15 18l2 2 4-4"/></svg></span>Attendance</a></li><li><a class="nav-a" href="#" data-soon="Attendance clarification"><span class="ico i-msg"><svg data-i="msg" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 15.5v.01M10 9.5a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.3"/></svg></span>Attendance clarification</a></li><li><a class="nav-a" href="#" data-soon="Medical maintenance"><span class="ico i-steth"><svg data-i="steth" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></span>Medical maintenance</a></li></ul></div><div class="nav-g"><div class="nav-l">Payroll & finance</div><ul><li><a class="nav-a" href="#" data-soon="Payroll"><span class="ico i-cash"><svg data-i="cash" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>Payroll</a></li><li><a class="nav-a" href="#" data-soon="Employee benefits"><span class="ico i-shield"><svg data-i="shield" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>Employee benefits</a></li><li><a class="nav-a" href="#" data-soon="Salaries"><span class="ico i-wallet"><svg data-i="wallet" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4zM4 7V5a1 1 0 0 1 1-1h10v3M16 13.5h1"/></svg></span>Salaries</a></li><li><a class="nav-a" href="#" data-soon="Loans"><span class="ico i-bank"><svg data-i="bank" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></span>Loans</a></li></ul></div></nav>
+<div class="side-foot"><a class="nav-a" href="settings.html"><span class="ico i-gear"><svg data-i="gear" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Settings</a></div>
+</aside>
+<div class="main">
+<header class="top">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Farabi HR</a></li><li><a href="index.html">HR management</a></li><li><span aria-current="page">Dashboard</span></li></ol></nav>
+<div class="top-r">
+<label class="search top-s"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search Farabi HR</span><svg data-i="search" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Search"><span class="kbd">⌘K</span></label>
+<button type="button" class="langbtn" aria-label="التبديل إلى العربية" data-noi18n><svg class="i-lang" data-i="lang" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2M6 5c0 4 2 7 5 8M10 5c-1 4-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/></svg><span class="lb">العربية</span></button>
+<button type="button" class="ib" aria-label="Notifications, 3 unread" data-tip="3 unread"><svg class="i-bell" data-i="bell" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span class="dot"></span></button>
+<button type="button" class="ib" aria-label="Dark mode" data-tip="Dark mode" data-soon="Dark mode"><svg class="i-moon" data-i="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg></button>
+<span class="vr"></span>
+<div class="acct">
+<button type="button" class="me" id="acct-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="acct-menu"><span class="av">HH</span><div><b>Hamdan Ghanem Hamad</b><small>gm@farabiclinics.com</small></div><svg class="me-chev" data-i="chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="acct-menu" id="acct-menu" role="menu" aria-labelledby="acct-btn">
+<div class="acct-h"><span class="av">HH</span><div><b>Hamdan Ghanem Hamad</b><small>gm@farabiclinics.com</small></div></div>
+<a role="menuitem" href="profile.html#me"><svg data-i="user" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Account settings</a>
+<button type="button" role="menuitem" data-open="pw"><svg data-i="lock" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Reset password</button>
+<a role="menuitem" href="../cream/login.html" class="to-cream"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4M21 7H9M7 21l-4-4 4-4M3 17h12"/></svg>Change to Cream version</a>
+<div class="acct-sep"></div>
+<button type="button" role="menuitem" data-open="out" class="danger"><svg data-i="logout" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</button>
+</div>
+</div>
+</div>
+</header>
+<main class="page">
+
+<div class="head">
+<div data-plot-frame class="plot-pending"><h1>Welcome, Ozeer Ahmed</h1><p>Sunday 29 November · All branches · 1,472 employees</p></div>
+<div class="acts plot-pending" data-plot-frame><button type="button" class="btn"><svg data-i="export" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Export</button><a class="btn pri" href="requests.html#new"><svg data-i="plus" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Create request</a></div>
+</div>
+<div class="tabs plot-pending" data-plot-frame role="tablist" aria-label="Jump to section">
+<button type="button" class="tab" role="tab" aria-selected="true" data-to="top">Overview</button>
+<button type="button" class="tab" role="tab" aria-selected="false" data-to="workforce">Workforce</button>
+<button type="button" class="tab" role="tab" aria-selected="false" data-to="attendance">Attendance</button>
+<button type="button" class="tab" role="tab" aria-selected="false" data-to="payroll">Payroll</button>
+</div>
+<section class="stats plot-pending" data-plot-frame id="workforce" aria-label="Key figures"><div class="stat"><div class="l">Headcount</div><div class="v" data-tween>1,472</div><div class="d"><span class="up">+12</span> vs last month</div></div><div class="stat"><div class="l">Present today</div><div class="v" data-tween>83.5%</div><div class="d"><span class="down">−1.8 pts</span> vs yesterday</div></div><div class="stat"><div class="l">Saudization</div><div class="v" data-tween>41.2%</div><div class="d"><span class="up">+0.6 pts</span> vs last month</div></div><div class="stat"><div class="l">Pending approvals</div><div class="v" data-tween>18</div><div class="d">6 older than 2 days</div></div></section>
+<section class="card plot-pending mtc" data-plot-frame id="maintenance" aria-label="Maintenance reports">
+<div class="ch"><h2><a href="#maintenance" data-open="mtlist">Maintenance reports <svg data-i="chr" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></h2><span style="display:inline-flex;align-items:center;gap:16px"><button type="button" class="link mtlink" data-open="mtlist">My maintenance reports</button><button type="button" class="btn sm pri" data-open="mtnew"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>New report</button></span></div>
+<div class="mtg">
+<div class="mtcol"><div class="mtl"><span class="v" id="mt-mine-n">2</span><span>My open reports</span></div>
+<ul class="list" id="mt-mine"><li class="li"><span class="rico"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9"/></svg></span><div class="t"><b>AC unit not cooling</b><small>Dental Clinic 3 · Al Farabi Dental Complex</small></div><span class="st req"><i></i><span>In progress</span></span></li><li class="li"><span class="rico"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3M18 10a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></span><div class="t"><b>Autoclave pressure alarm</b><small>Sterilization room · Specialized Care Center</small></div><span class="st wait"><i></i><span>Waiting for parts</span></span></li></ul></div>
+<div class="mtcol"><div class="mtl"><span class="v" style="color:var(--bad)">18</span><span>Overdue</span></div>
+<div class="split" style="margin-top:18px"><span style="flex:3;background:var(--bad)"></span><span style="flex:7;background:var(--warn)"></span><span style="flex:8;background:#E3D3B5"></span></div>
+<div class="legend"><span><i style="background:var(--bad)"></i>Critical <b>3</b></span><span><i style="background:var(--warn)"></i>High <b>7</b></span><span><i style="background:#E3D3B5"></i>Normal <b>8</b></span></div>
+<div class="mtold"><span>Oldest</span><b>X-ray room door lock</b><span class="mono" style="color:var(--bad)">12 days</span></div></div>
+<div class="mtcol"><div class="mtl"><span style="font-size:13px;color:var(--ink2)">Overdue by branch</span></div>
+<div class="mtbr"><div><span>Al Farabi Dental Complex</span><b class="mono">8</b></div><div class="meter"><span style="width:100%;background:var(--acc)"></span></div></div>
+<div class="mtbr"><div><span>Specialized Care Center</span><b class="mono">6</b></div><div class="meter"><span style="width:75%;background:var(--acc)"></span></div></div>
+<div class="mtbr"><div><span>General Administration</span><b class="mono">4</b></div><div class="meter"><span style="width:50%;background:var(--acc)"></span></div></div>
+<div class="mtfoot"><b style="color:var(--good)">64</b> <span>resolved this month</span> · <b>2.6</b> <span>days average fix</span></div></div>
+</div>
+</section>
+<div class="grid">
+<div class="col">
+<section class="card plot-pending" data-plot-frame id="attendance">
+<div class="ch"><h2><a href="#">Attendance rate <svg data-i="chr" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></h2>
+<div class="seg" role="group" aria-label="Range"><button type="button" aria-pressed="false" data-range="7">7D</button><button type="button" aria-pressed="false" data-range="14">14D</button><button type="button" aria-pressed="true" data-range="30">30D</button></div></div>
+<div class="cb">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<div><div class="big" data-tween>83.5%</div><div style="margin-top:8px;font-size:13px;color:var(--ink2)"><span class="down">−1.8 pts vs yesterday</span> · <span id="avg-l">30-day average 87.6%</span></div></div>
+<div style="font-size:12px;color:var(--ink3)" id="rng-l">31 Oct – 29 Nov</div>
+</div>
+<div class="fig" id="fig" role="img" aria-label="Daily attendance rate for the last 30 days. Average 87.6 percent, lowest 80.1 percent on 6 November, today 83.5 percent."><svg id="chart"></svg></div>
+<div class="split" aria-hidden="true"><span style="flex:1184 1 0;background:var(--acc-line)"></span><span style="flex:142 1 0;background:#9AAAC8"></span><span style="flex:92 1 0;background:var(--bad)"></span><span style="flex:54 1 0;background:#C9CBCE"></span></div>
+<div class="legend"><span><i style="background:var(--acc-line)"></i>Present <b>1,184</b></span><span><i style="background:#9AAAC8"></i>On leave <b>142</b></span><span><i style="background:var(--bad)"></i>Absent <b>92</b></span><span><i style="background:#C9CBCE"></i>Inactive <b>54</b></span></div>
+</div>
+</section>
+<section class="card plot-pending" data-plot-frame>
+<div class="ch"><h2><a href="#">November attendance <svg data-i="chr" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></h2><span style="font-size:12px;color:var(--ink3)">Weekends shaded · red below 82%</span></div>
+<div class="cb">
+<div style="display:flex;align-items:baseline;gap:8px"><span class="big" style="font-size:28px" data-tween>87.6%</span><span style="font-size:13px;color:var(--ink2)">average this month</span></div>
+<div class="cal wide"><div class="wd">Sun</div><div class="wd">Mon</div><div class="wd">Tue</div><div class="wd">Wed</div><div class="wd">Thu</div><div class="wd">Fri</div><div class="wd">Sat</div><div class="day" data-tip="1 Nov · 87.8% present"><b>1</b><span>88%</span></div><div class="day" data-tip="2 Nov · 90.3% present"><b>2</b><span>90%</span></div><div class="day" data-tip="3 Nov · 87.4% present"><b>3</b><span>87%</span></div><div class="day" data-tip="4 Nov · 89.7% present"><b>4</b><span>90%</span></div><div class="day" data-tip="5 Nov · 88.9% present"><b>5</b><span>89%</span></div><div class="day we low" data-tip="6 Nov · 80.1% present"><b>6</b><span>80%</span></div><div class="day we" data-tip="7 Nov · 86.1% present"><b>7</b><span>86%</span></div><div class="day" data-tip="8 Nov · 87.2% present"><b>8</b><span>87%</span></div><div class="day" data-tip="9 Nov · 89.2% present"><b>9</b><span>89%</span></div><div class="day" data-tip="10 Nov · 87.4% present"><b>10</b><span>87%</span></div><div class="day" data-tip="11 Nov · 87.5% present"><b>11</b><span>88%</span></div><div class="day" data-tip="12 Nov · 89.2% present"><b>12</b><span>89%</span></div><div class="day we" data-tip="13 Nov · 87.7% present"><b>13</b><span>88%</span></div><div class="day we" data-tip="14 Nov · 84.1% present"><b>14</b><span>84%</span></div><div class="day" data-tip="15 Nov · 88.1% present"><b>15</b><span>88%</span></div><div class="day" data-tip="16 Nov · 90.2% present"><b>16</b><span>90%</span></div><div class="day" data-tip="17 Nov · 91.8% present"><b>17</b><span>92%</span></div><div class="day" data-tip="18 Nov · 89.9% present"><b>18</b><span>90%</span></div><div class="day" data-tip="19 Nov · 89.0% present"><b>19</b><span>89%</span></div><div class="day we" data-tip="20 Nov · 88.4% present"><b>20</b><span>88%</span></div><div class="day we" data-tip="21 Nov · 83.8% present"><b>21</b><span>84%</span></div><div class="day" data-tip="22 Nov · 91.3% present"><b>22</b><span>91%</span></div><div class="day" data-tip="23 Nov · 88.5% present"><b>23</b><span>88%</span></div><div class="day" data-tip="24 Nov · 87.7% present"><b>24</b><span>88%</span></div><div class="day" data-tip="25 Nov · 87.6% present"><b>25</b><span>88%</span></div><div class="day" data-tip="26 Nov · 88.6% present"><b>26</b><span>89%</span></div><div class="day we" data-tip="27 Nov · 87.6% present"><b>27</b><span>88%</span></div><div class="day we" data-tip="28 Nov · 84.4% present"><b>28</b><span>84%</span></div><div class="day today" data-tip="29 Nov · 83.5% present"><b>29</b><span>84%</span></div><div class="day fut" data-tip="30 Nov · tomorrow"><b>30</b><span>–</span></div></div>
+</div>
+</section>
+<section class="card plot-pending" data-plot-frame>
+<div class="ch"><h2><a href="requests.html">Urgent approvals <svg data-i="chr" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></h2><a class="link" href="requests.html">View all requests</a></div>
+<div class="tw"><table style="min-width:720px"><thead><tr><th>ID</th><th>Request</th><th>Employee</th><th>Status</th><th class="r">Actions</th></tr></thead><tbody><tr><td class="mono">ARKs1igzRC</td><td><span style="display:inline-flex;gap:6px"><span class="tag acc">Leave</span><span class="tag">Sick</span></span></td><td><span style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap"><span class="av sm" aria-hidden="true">SM</span>Saeed Al-Mutairi</span></td><td><span class="st req"><i></i><span>Requested</span></span></td><td class="r"><span style="display:inline-flex;gap:8px"><button type="button" class="btn sm ok" data-approve>Approve</button><a class="btn sm" href="requests.html">View</a></span></td></tr><tr><td class="mono">CRUy4kfNZA</td><td><span style="display:inline-flex;gap:6px"><span class="tag acc">Leave</span><span class="tag">Bereavement</span></span></td><td><span style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap"><span class="av sm" aria-hidden="true">AM</span>Ahmad Al-Mansour</span></td><td><span class="st req"><i></i><span>Requested</span></span></td><td class="r"><span style="display:inline-flex;gap:8px"><button type="button" class="btn sm ok" data-approve>Approve</button><a class="btn sm" href="requests.html">View</a></span></td></tr><tr><td class="mono">ETRq7mHsUV</td><td><span style="display:inline-flex;gap:6px"><span class="tag acc">Excuse</span><span class="tag">Full day</span></span></td><td><span style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap"><span class="av sm" aria-hidden="true">FJ</span>Faisal Al-Juhani</span></td><td><span class="st req"><i></i><span>Requested</span></span></td><td class="r"><span style="display:inline-flex;gap:8px"><button type="button" class="btn sm ok" data-approve>Approve</button><a class="btn sm" href="requests.html">View</a></span></td></tr><tr><td class="mono">KQm3xWbT8D</td><td><span style="display:inline-flex;gap:6px"><span class="tag acc">Leave</span><span class="tag">Annual</span></span></td><td><span style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap"><span class="av sm" aria-hidden="true">HR</span>Hassan Al-Rashid</span></td><td><span class="st req"><i></i><span>Requested</span></span></td><td class="r"><span style="display:inline-flex;gap:8px"><button type="button" class="btn sm ok" data-approve>Approve</button><a class="btn sm" href="requests.html">View</a></span></td></tr></tbody></table></div>
+</section>
+<section class="card plot-pending" data-plot-frame id="payroll">
+<div class="ch"><h2><a href="#">Payroll, November 2026 <svg data-i="chr" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></h2><span style="font-size:12px;color:var(--ink3)">Pay date Monday 30 November</span></div>
+<div class="cb">
+<div class="payfig">
+<div style="display:flex;gap:40px;flex-wrap:wrap"><div><div class="l">Net payroll</div><div class="v" data-tween>SAR 12,380,400</div></div><div><div class="l">Employees paid</div><div class="v" data-tween>1,418</div></div></div>
+<button type="button" class="btn pri">Open payroll</button>
+</div>
+<ol class="steps"><li class="done"><div class="bar"><span class="sd"><svg data-i="check" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div><b>Attendance closed</b><small>25 Nov</small></li><li class="done"><div class="bar"><span class="sd"><svg data-i="check" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div><b>Adjustments reviewed</b><small>26 Nov</small></li><li class="now"><div class="bar"><span class="sd"></span></div><b>Manager approval</b><small>Waiting on 2 approvers</small></li><li class=""><div class="bar"><span class="sd"></span></div><b>Bank transfer</b><small>Due 30 Nov</small></li><li class=""><div class="bar"><span class="sd"></span></div><b>Payslips sent</b><small>After transfer</small></li></ol>
+</div>
+</section>
+</div>
+<div class="col">
+<section class="card plot-pending" data-plot-frame>
+<div class="ch"><h2><a href="#">Saudization <svg data-i="chr" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></h2></div>
+<div class="cb"><div style="display:flex;align-items:baseline;gap:8px"><span class="big" style="font-size:28px" data-tween>41.2%</span><span class="up" style="font-size:12.5px">+0.6 pts vs last month</span></div>
+<div class="meter" style="margin-top:16px" role="img" aria-label="41.2 percent of staff are Saudi nationals"><span style="width:41.2%"></span></div></div>
+</section>
+<section class="card plot-pending" data-plot-frame>
+<div class="ch"><h2>Celebrations this week</h2></div>
+<div class="cb" style="padding-top:8px;padding-bottom:8px"><ul class="list"><li class="li"><span class="rico"><svg data-i="gift" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></span><div class="t"><b>Sarah Abdullah Al-Ghamdi</b><small>Birthday</small></div><span class="when">Tue 1 Dec</span></li><li class="li"><span class="rico"><svg data-i="award" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span><div class="t"><b>Mohammed Hafiz Fahmi Mehmood</b><small>5-year work anniversary</small></div><span class="when">Wed 2 Dec</span></li><li class="li"><span class="rico"><svg data-i="gift" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></span><div class="t"><b>Reem Khaled Al-Mutawa</b><small>Birthday</small></div><span class="when">Thu 3 Dec</span></li><li class="li"><span class="rico"><svg data-i="award" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span><div class="t"><b>Khaled Alotaibi</b><small>3-year work anniversary</small></div><span class="when">Fri 4 Dec</span></li></ul></div>
+</section>
+<section class="card plot-pending" data-plot-frame>
+<div class="ch"><h2><a href="requests.html">Needs your action <svg data-i="chr" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></h2><span style="font-size:12px;color:var(--ink3)">18 waiting</span></div>
+<div class="cb" style="padding-top:8px"><ul class="list"><li class="li"><span class="av " aria-hidden="true">SM</span><div class="t"><b>Saeed Al-Mutawa</b><small>Sick leave, 3 days · 2h ago</small></div><button type="button" class="btn sm" data-review="Saeed Al-Mutawa">Review</button></li><li class="li"><span class="av " aria-hidden="true">AM</span><div class="t"><b>Ahmad Al-Mansour</b><small>Resignation · 5h ago</small></div><button type="button" class="btn sm" data-review="Ahmad Al-Mansour">Review</button></li><li class="li"><span class="av " aria-hidden="true">FJ</span><div class="t"><b>Faisal Al-Juhani</b><small>Excuse request, full day · Yesterday</small></div><button type="button" class="btn sm" data-review="Faisal Al-Juhani">Review</button></li><li class="li"><span class="av " aria-hidden="true">HR</span><div class="t"><b>Hassan Al-Rashid</b><small>Annual leave, 10 days · Yesterday</small></div><button type="button" class="btn sm" data-review="Hassan Al-Rashid">Review</button></li><li class="li"><span class="av " aria-hidden="true">RQ</span><div class="t"><b>Reem Al-Qahtani</b><small>Attendance correction · 2 days ago</small></div><button type="button" class="btn sm" data-review="Reem Al-Qahtani">Review</button></li></ul>
+<a class="link" href="requests.html" style="margin-top:12px">View all 18 requests <svg data-i="arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</section>
+<section class="card plot-pending" data-plot-frame>
+<div class="ch"><h2><a href="#">Circulars <svg data-i="chr" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></h2></div>
+<div class="cb" style="padding-top:8px"><ul class="list"><li class="li"><span class="rico"><svg data-i="clock" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="t"><b>Winter working hours</b><small>Hours change to 9:00–18:00 on 1 Dec</small></div><span class="when">Today</span></li><li class="li"><span class="rico"><svg data-i="cal" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div class="t"><b>Leave policy for 2027</b><small>Up to 10 leave days now carry over</small></div><span class="when">27 Nov</span></li><li class="li"><span class="rico"><svg data-i="shield" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><div class="t"><b>Medical insurance renewal</b><small>New cards issued by 15 December</small></div><span class="when">24 Nov</span></li><li class="li"><span class="rico"><svg data-i="file" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg></span><div class="t"><b>Infection control refresher</b><small>20-minute module, due 20 December</small></div><span class="when">20 Nov</span></li></ul><a class="link" href="#" style="margin-top:12px">View all circulars <svg data-i="arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</section>
+</div>
+</div>
+<button type="button" class="plot-replay" id="plot-replay"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button>
+
+</main>
+</div>
+</div>
+
+<div class="mscrim" id="mscrim"></div>
+<div class="modal mtm" id="m-mtnew" role="dialog" aria-modal="true" aria-labelledby="mtnew-t" aria-hidden="true">
+<form id="mt-form" novalidate>
+<div class="mh"><h2 id="mtnew-t">New maintenance report</h2><button type="button" class="ib" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="mb">
+<p class="mp">Tell Technical Services what is broken and where.</p>
+<label class="fl"><span>Location</span><select id="mt-loc"><option>Al Farabi Dental and Orthodontic Complex</option><option>Specialized Care Center</option><option>General Administration</option><option>Head Office, Riyadh</option><option>Jeddah Branch</option></select></label>
+<div class="mt2"><label class="fl"><span>Room or area</span><input id="mt-room" type="text" placeholder="Dental Clinic 3"></label>
+<label class="fl"><span>Category</span><select id="mt-cat"><option>Medical equipment</option><option>Air conditioning</option><option>Electrical</option><option>Plumbing</option><option>IT</option><option>Furniture</option></select></label></div>
+<label class="fl"><span>What needs fixing</span><input id="mt-what" type="text" placeholder="AC unit not cooling" aria-describedby="mt-err"></label>
+<div class="fl"><span>Priority</span><div class="seg mtprio" role="radiogroup" aria-label="Priority"><button type="button" role="radio" aria-checked="false" aria-pressed="false" data-p="Low">Low</button><button type="button" role="radio" aria-checked="true" aria-pressed="true" data-p="Normal">Normal</button><button type="button" role="radio" aria-checked="false" aria-pressed="false" data-p="High">High</button><button type="button" role="radio" aria-checked="false" aria-pressed="false" data-p="Critical">Critical</button></div><small class="mthint">Critical means patient care or safety is affected right now</small></div>
+<label class="fl"><span>Details</span><textarea id="mt-det" rows="3" placeholder="What happened, since when, and anything you already tried"></textarea></label>
+<label class="mtdrop"><input type="file" accept="image/*"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v13H4zM12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><span><b>Add a photo</b><small>A picture helps the technician bring the right part</small></span></label>
+<p class="ferr" id="mt-err" role="alert"></p>
+</div>
+<div class="mf"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn pri">Submit report</button></div>
+</form>
+</div>
+<div class="modal mtm wide" id="m-mtlist" role="dialog" aria-modal="true" aria-labelledby="mtlist-t" aria-hidden="true">
+<div class="mh"><h2 id="mtlist-t">My maintenance reports</h2><button type="button" class="ib" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="mb">
+<div class="seg" role="tablist" aria-label="Report status" style="margin-bottom:8px"><button type="button" role="tab" aria-selected="true" data-g="open">Open <span class="mono" id="mt-open-n">2</span></button><button type="button" role="tab" aria-selected="false" data-g="done">Resolved <span class="mono">3</span></button></div>
+<ul class="list" id="mt-list"><li class="mtrow" data-g="open"><span class="rico"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9"/></svg></span><div class="t"><div class="mtrh"><b>AC unit not cooling</b><span class="mono when">MR-2041</span></div><small>Dental Clinic 3 · Al Farabi Dental Complex</small><div class="mtmeta"><span class="st req"><i></i><span>In progress</span></span><span class="tag"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warn);margin-inline-end:6px"></i>High</span><span class="when">Reported 2 days ago</span></div><div class="mtsteps"><i style="background:var(--ink)"></i><i style="background:var(--ink)"></i><i style="background:var(--ink)"></i><i style="background:var(--step2)"></i></div></div></li><li class="mtrow" data-g="open"><span class="rico"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3M18 10a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></span><div class="t"><div class="mtrh"><b>Autoclave pressure alarm</b><span class="mono when">MR-2017</span></div><small>Sterilization room · Specialized Care Center</small><div class="mtmeta"><span class="st wait"><i></i><span>Waiting for parts</span></span><span class="tag"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bad);margin-inline-end:6px"></i>Critical</span><span class="when">Reported 5 days ago</span></div><div class="mtsteps"><i style="background:var(--ink)"></i><i style="background:var(--ink)"></i><i style="background:var(--ink)"></i><i style="background:var(--step2)"></i></div></div></li><li class="mtrow" data-g="done"><span class="rico"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div class="t"><div class="mtrh"><b>Flickering lights in corridor</b><span class="mono when">MR-1988</span></div><small>Level 2 · General Administration</small><div class="mtmeta"><span class="st ok"><i></i><span>Resolved</span></span><span class="tag"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#C9B48A;margin-inline-end:6px"></i>Normal</span><span class="when">Fixed 9 Nov</span></div><div class="mtsteps"><i style="background:var(--good)"></i><i style="background:var(--good)"></i><i style="background:var(--good)"></i><i style="background:var(--good)"></i></div></div></li><li class="mtrow" data-g="done"><span class="rico"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg></span><div class="t"><div class="mtrh"><b>Printer jam on reception</b><span class="mono when">MR-1952</span></div><small>Reception · Head Office, Riyadh</small><div class="mtmeta"><span class="st ok"><i></i><span>Resolved</span></span><span class="tag"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#A8ABB0;margin-inline-end:6px"></i>Low</span><span class="when">Fixed 3 Nov</span></div><div class="mtsteps"><i style="background:var(--good)"></i><i style="background:var(--good)"></i><i style="background:var(--good)"></i><i style="background:var(--good)"></i></div></div></li><li class="mtrow" data-g="done"><span class="rico"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z"/></svg></span><div class="t"><div class="mtrh"><b>Leaking sink</b><span class="mono when">MR-1930</span></div><small>Staff room · Specialized Care Center</small><div class="mtmeta"><span class="st ok"><i></i><span>Resolved</span></span><span class="tag"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#C9B48A;margin-inline-end:6px"></i>Normal</span><span class="when">Fixed 28 Oct</span></div><div class="mtsteps"><i style="background:var(--good)"></i><i style="background:var(--good)"></i><i style="background:var(--good)"></i><i style="background:var(--good)"></i></div></div></li></ul>
+</div>
+<div class="mf"><button type="button" class="btn" data-close>Close</button><button type="button" class="btn pri" id="mt-list-new"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>New report</button></div>
+</div>
+
+<div class="modal" id="m-pw" role="dialog" aria-modal="true" aria-labelledby="pw-t" aria-hidden="true">
+<form id="pw-form" novalidate>
+<div class="mh"><h2 id="pw-t">Reset password</h2><button type="button" class="ib" data-close aria-label="Close"><svg data-i="x" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="mb">
+<p class="mp">Choose a new password for gm@farabiclinics.com. You stay signed in on this device.</p>
+<label class="fl"><span>Current password</span><span class="pwi"><input type="password" id="pw-cur" autocomplete="current-password" required><button type="button" class="eye" aria-label="Show password"><svg data-i="eye" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<label class="fl"><span>New password</span><span class="pwi"><input type="password" id="pw-new" autocomplete="new-password" required><button type="button" class="eye" aria-label="Show password"><svg data-i="eye" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<ul class="rules" id="pw-rules"><li data-r="len">At least 8 characters</li><li data-r="num">A number</li><li data-r="case">Upper and lower case letters</li><li data-r="diff">Different from the current password</li></ul>
+<label class="fl"><span>Confirm new password</span><span class="pwi"><input type="password" id="pw-con" autocomplete="new-password" required><button type="button" class="eye" aria-label="Show password"><svg data-i="eye" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<p class="ferr" id="pw-err" role="alert"></p>
+</div>
+<div class="mf"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn pri">Update password</button></div>
+</form>
+</div>
+<div class="modal sm" id="m-out" role="dialog" aria-modal="true" aria-labelledby="out-t" aria-hidden="true">
+<div class="mh"><h2 id="out-t">Log out of Farabi HR?</h2><button type="button" class="ib" data-close aria-label="Close"><svg data-i="x" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="mb"><p class="mp">You’ll need your email and password to sign in again.</p></div>
+<div class="mf"><button type="button" class="btn" data-close>Stay signed in</button><button type="button" class="btn pri" id="do-out">Log out</button></div>
+</div>
+<div class="outscreen" id="outscreen" hidden><div><img src="data:image/png;base64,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" alt="Farabi"><h2>You’re signed out</h2><p>Sign in again to get back to Farabi HR</p><button type="button" class="btn pri" onclick="location.reload()">Sign in again</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* smooth scroll */
+let lenis = null;
+if (!reduce && window.Lenis) {
+  lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+}
+const scrollToEl = el => lenis ? lenis.scrollTo(el, { offset: -80 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+
+/* sticky top bar state */
+const top = $('.top');
+const onScroll = () => top.classList.toggle('stuck', scrollY > 4);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* one entrance on load */
+$$('.page > *').forEach((el, i) => { el.classList.add('in-up'); el.style.animationDelay = Math.min(i, 6) * 50 + 'ms'; });
+
+/* number tween when it comes into view */
+const tween = el => {
+  const txt = el.textContent; const m = txt.match(/[\d,]+(?:\.\d+)?/); if (!m || reduce) return;
+  const target = parseFloat(m[0].replace(/,/g, '')); const dec = (m[0].split('.')[1] || '').length; const comma = m[0].includes(',');
+  const pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length); const t0 = performance.now();
+  const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / 900)); const v = target * (1 - Math.pow(1 - p, 3));
+    el.textContent = pre + (comma ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec)) + post;
+    if (p < 1) requestAnimationFrame(step); else el.textContent = txt; };
+  requestAnimationFrame(step);
+};
+const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { tween(e.target); tio.unobserve(e.target); } }), { threshold: .4 });
+$$('[data-tween]').forEach(el => tio.observe(el));
+
+/* tooltip */
+const tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+const showTip = (text, x, y) => { tip.textContent = text; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.classList.add('on'); };
+const hideTip = () => tip.classList.remove('on');
+document.addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (!t) return; const r = t.getBoundingClientRect(); showTip(t.dataset.tip, r.left + r.width / 2, r.top); });
+document.addEventListener('mouseout', e => { if (e.target.closest('[data-tip]')) hideTip(); });
+
+/* toast with optional undo */
+const toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status');
+toast.innerHTML = '<span></span><button type="button" hidden>Undo</button>'; document.body.appendChild(toast);
+let tt, undoFn = null;
+toast.querySelector('button').addEventListener('click', () => { if (undoFn) undoFn(); undoFn = null; toast.classList.remove('on'); });
+const say = (msg, undo) => { toast.firstChild.textContent = msg; undoFn = undo || null; toast.querySelector('button').hidden = !undo;
+  toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), undo ? 4500 : 2400); };
+
+/* pages that are not designed yet */
+$$('[data-soon]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); say(a.dataset.soon + ' isn’t designed yet'); }));
+$$('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+/* ⌘K focuses search */
+addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { const s = $('[data-search]') || $('.top-s input'); if (s) { e.preventDefault(); s.focus(); } } });
+
+/* account menu */
+const acctBtn = $('#acct-btn'), acctMenu = $('#acct-menu');
+const acctItems = () => $$('a,button', acctMenu);
+const setAcct = on => { acctMenu.classList.toggle('on', on); acctBtn.setAttribute('aria-expanded', on); if (on) setTimeout(() => acctItems()[0].focus(), 30); };
+acctBtn.addEventListener('click', e => { e.stopPropagation(); setAcct(!acctMenu.classList.contains('on')); });
+document.addEventListener('click', e => { if (!e.target.closest('.acct')) setAcct(false); });
+acctMenu.addEventListener('keydown', e => { const it = acctItems(), i = it.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); it[(i + 1) % it.length].focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+  if (e.key === 'Escape') { setAcct(false); acctBtn.focus(); } });
+/* modals */
+const mscrim = $('#mscrim'); let mOpen = null, mBack = null;
+const openM = id => { setAcct(false); mBack = acctBtn; mOpen = $('#m-' + id); mOpen.classList.add('on'); mOpen.setAttribute('aria-hidden', 'false'); mscrim.classList.add('on'); lenis && lenis.stop(); setTimeout(() => { const f = mOpen.querySelector('input,button.pri'); f && f.focus(); }, 60); };
+const closeM = () => { if (!mOpen) return; mOpen.classList.remove('on'); mOpen.setAttribute('aria-hidden', 'true'); mscrim.classList.remove('on'); mOpen = null; lenis && lenis.start(); mBack && mBack.focus(); };
+$$('[data-open]').forEach(b => b.addEventListener('click', () => openM(b.dataset.open)));
+$$('[data-close]').forEach(b => b.addEventListener('click', closeM)); mscrim.addEventListener('click', closeM);
+addEventListener('keydown', e => { if (e.key === 'Escape' && mOpen) { e.stopPropagation(); closeM(); } }, true);
+$$('.eye').forEach(b => b.addEventListener('click', () => { const i = b.previousElementSibling, show = i.type === 'password'; i.type = show ? 'text' : 'password'; b.setAttribute('aria-pressed', show); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); }));
+const pwc = $('#pw-cur'), pwn = $('#pw-new'), pwk = $('#pw-con'), perr = $('#pw-err');
+const rules = () => { const v = pwn.value, r = { len: v.length >= 8, num: /\d/.test(v), case: /[a-z]/.test(v) && /[A-Z]/.test(v), diff: !!v && v !== pwc.value };
+  $$('#pw-rules li').forEach(li => li.classList.toggle('ok', r[li.dataset.r])); return Object.values(r).every(Boolean); };
+[pwc, pwn, pwk].forEach(i => i.addEventListener('input', () => { rules(); perr.textContent = ''; i.removeAttribute('aria-invalid'); }));
+$('#pw-form').addEventListener('submit', e => { e.preventDefault();
+  if (!pwc.value) { perr.textContent = 'Enter your current password'; pwc.setAttribute('aria-invalid', 'true'); pwc.focus(); return; }
+  if (!rules()) { perr.textContent = 'The new password doesn’t meet all the rules yet'; pwn.setAttribute('aria-invalid', 'true'); pwn.focus(); return; }
+  if (pwk.value !== pwn.value) { perr.textContent = 'The passwords don’t match'; pwk.setAttribute('aria-invalid', 'true'); pwk.focus(); return; }
+  closeM(); e.target.reset(); rules(); say('Password updated'); });
+$('#do-out').addEventListener('click', () => { closeM(); try { localStorage.removeItem('origin-auth'); sessionStorage.removeItem('origin-auth'); sessionStorage.removeItem('origin-opened'); } catch (e) {} location.href = 'login.html?out=1'; });
+
+/* sliding tab indicator helper */
+const tabIndicator = (list, sel) => {
+  const ind = document.createElement('span'); ind.className = 'tab-ind'; list.appendChild(ind);
+  const move = () => { const t = list.querySelector(sel); if (!t) return; ind.style.width = t.offsetWidth + 'px'; ind.style.transform = `translateX(${t.offsetLeft}px)`; };
+  addEventListener('resize', move); document.fonts && document.fonts.ready.then(move); move(); return move;
+};
+
+
+const I18N = (() => {
+  const DICT = {"Maintenance reports": "بلاغات الصيانة", "My maintenance reports": "بلاغات الصيانة الخاصة بي", "New report": "بلاغ جديد", "My open reports": "بلاغاتي المفتوحة", "Overdue": "متأخرة", "Critical": "حرجة", "High": "عالية", "Normal": "عادية", "Low": "منخفضة", "Oldest": "الأقدم", "X-ray room door lock": "قفل باب غرفة الأشعة", "12 days": "12 يومًا", "Overdue by branch": "المتأخرة حسب الفرع", "Al Farabi Dental Complex": "مجمع الفارابي لطب الأسنان", "resolved this month": "تم حلها هذا الشهر", "days average fix": "يوم متوسط الإصلاح", "New maintenance report": "بلاغ صيانة جديد", "Tell Technical Services what is broken and where.": "أخبر الخدمات الفنية بما تعطّل ومكانه.", "Room or area": "الغرفة أو المنطقة", "What needs fixing": "ما الذي يحتاج إلى إصلاح", "Category": "الفئة", "Medical equipment": "معدات طبية", "Electrical": "كهرباء", "Plumbing": "سباكة", "Air conditioning": "تكييف", "IT": "تقنية المعلومات", "Furniture": "أثاث", "Priority": "الأولوية", "Critical means patient care or safety is affected right now": "الحرجة تعني أن رعاية المرضى أو السلامة متأثرة الآن", "Details": "التفاصيل", "Add a photo": "أضف صورة", "A picture helps the technician bring the right part": "تساعد الصورة الفني على إحضار القطعة المناسبة", "Submit report": "إرسال البلاغ", "Open": "مفتوحة", "Resolved": "تم الحل", "Reported": "تم الإبلاغ", "In progress": "قيد التنفيذ", "Waiting for parts": "بانتظار قطع الغيار", "AC unit not cooling": "وحدة التكييف لا تبرّد", "Autoclave pressure alarm": "إنذار ضغط جهاز التعقيم", "Flickering lights in corridor": "إضاءة متقطعة في الممر", "Printer jam on reception": "انحشار الورق في طابعة الاستقبال", "Leaking sink": "تسريب في المغسلة", "Reported 2 days ago": "أُبلغ عنه قبل يومين", "Reported 5 days ago": "أُبلغ عنه قبل 5 أيام", "Fixed 9 Nov": "أُصلح في 9 نوفمبر", "Fixed 3 Nov": "أُصلح في 3 نوفمبر", "Fixed 28 Oct": "أُصلح في 28 أكتوبر", "Dental Clinic 3 · Al Farabi Dental Complex": "عيادة الأسنان 3 · مجمع الفارابي لطب الأسنان", "Sterilization room · Specialized Care Center": "غرفة التعقيم · مركز الرعاية التخصصية", "Level 2 · General Administration": "الطابق 2 · الإدارة العامة", "Reception · Head Office, Riyadh": "الاستقبال · المكتب الرئيسي، الرياض", "Staff room · Specialized Care Center": "غرفة الموظفين · مركز الرعاية التخصصية", "Report status": "حالة البلاغ", "Al Farabi Dental and Orthodontic Complex": "مجمع الفارابي لطب وتقويم الأسنان", "Head Office, Riyadh": "المكتب الرئيسي، الرياض", "Jeddah Branch": "فرع جدة", "Hamdan Ghanem Hamad": "حمدان غانم حمد", "Basim Hamdan Ghanem Almasri": "باسم حمدان غانم المصري", "Mohammed Ahmed Abdulqader Abu Alola": "محمد أحمد عبدالقادر أبو العلا", "Moustafa Elsayed Mohamed Elnaggar": "مصطفى السيد محمد النجار", "Ahmed Kamal Sayed Mohammed": "أحمد كمال سيد محمد", "Khaled Alotaibi": "خالد العتيبي", "Mohammed Hafiz Fahmi Mehmood": "محمد حافظ فهمي محمود", "Sarah Abdullah Al-Ghamdi": "سارة عبدالله الغامدي", "Sarah Al-Ghamdi": "سارة الغامدي", "Reem Khaled Al-Mutawa": "ريم خالد المطوع", "Noura Saad Al-Zahrani": "نورة سعد الزهراني", "Noura Al-Zahrani": "نورة الزهراني", "Saeed Al-Mutawa": "سعيد المطوع", "Saeed Al-Mutairi": "سعيد المطيري", "Ahmad Al-Mansour": "أحمد المنصور", "Faisal Al-Juhani": "فيصل الجهني", "Hassan Al-Rashid": "حسن الراشد", "Reem Al-Qahtani": "ريم القحطاني", "Majed Al-Harbi": "ماجد الحربي", "Tariq Haddad": "طارق حداد", "Lina Haddad": "لينا حداد", "Sara": "سارة", "Hamdan": "حمدان", "Saeed": "سعيد", "Ahmad": "أحمد", "Faisal": "فيصل", "Hassan": "حسن", "Reem": "ريم", "Majed": "ماجد", "Noura": "نورة", "Sarah": "سارة", "Lina": "لينا", "Khaled": "خالد", "Tariq": "طارق", "Basim": "باسم", "Mohammed": "محمد", "Farabi HR": "فارابي للموارد البشرية", "Farabi": "فارابي", "Farabi HR home": "الصفحة الرئيسية لفارابي للموارد البشرية", "Main": "القائمة الرئيسية", "Breadcrumb": "مسار التنقل", "HR management": "إدارة الموارد البشرية", "Time & scheduling": "الوقت والجدولة", "Payroll & finance": "الرواتب والمالية", "Dashboard": "لوحة التحكم", "User": "المستخدمون", "Users": "المستخدمون", "Requests": "الطلبات", "Tasks": "المهام", "Shifts": "الورديات", "Scheduler": "الجدولة", "Attendance": "الحضور", "Attendance clarification": "توضيح الحضور", "Medical maintenance": "الصيانة الطبية", "Payroll": "مسير الرواتب", "Employee benefits": "مزايا الموظفين", "Salaries": "الرواتب", "Loans": "القروض", "Settings": "الإعدادات", "Profile": "الملف الشخصي", "Search": "بحث", "Search Farabi HR": "البحث في فارابي للموارد البشرية", "Dark mode": "الوضع الداكن", "Notifications": "الإشعارات", "Account settings": "إعدادات الحساب", "Reset password": "إعادة تعيين كلمة المرور", "Change to Cream version": "التبديل إلى نسخة كريم", "Log out": "تسجيل الخروج", "Menu": "القائمة", "Choose a new password for gm@farabiclinics.com. You stay signed in on this device.": "اختر كلمة مرور جديدة للحساب gm@farabiclinics.com. ستبقى مسجلًا للدخول على هذا الجهاز.", "Current password": "كلمة المرور الحالية", "New password": "كلمة المرور الجديدة", "Confirm new password": "تأكيد كلمة المرور الجديدة", "At least 8 characters": "8 أحرف على الأقل", "A number": "رقم واحد على الأقل", "Upper and lower case letters": "أحرف كبيرة وصغيرة", "Different from the current password": "مختلفة عن كلمة المرور الحالية", "Cancel": "إلغاء", "Update password": "تحديث كلمة المرور", "Show password": "إظهار كلمة المرور", "Hide password": "إخفاء كلمة المرور", "Close": "إغلاق", "Enter your current password": "أدخل كلمة المرور الحالية", "The new password doesn’t meet all the rules yet": "كلمة المرور الجديدة لا تستوفي جميع الشروط بعد", "The passwords don’t match": "كلمتا المرور غير متطابقتين", "Password updated": "تم تحديث كلمة المرور", "Log out of Farabi HR?": "تسجيل الخروج من فارابي للموارد البشرية؟", "You’ll need your email and password to sign in again.": "ستحتاج إلى بريدك الإلكتروني وكلمة المرور لتسجيل الدخول مجددًا.", "Stay signed in": "البقاء مسجلًا", "You’re signed out": "تم تسجيل خروجك", "Sign in again to get back to Farabi HR": "سجّل الدخول مجددًا للعودة إلى فارابي للموارد البشرية", "Sign in again": "تسجيل الدخول مجددًا", "Previous page": "الصفحة السابقة", "Next page": "الصفحة التالية", "Previous": "السابق", "Next": "التالي", "Actions": "الإجراءات", "Dashboard_ Origin": "لوحة التحكم_ أوريجن", "Users_ Origin": "المستخدمون_ أوريجن", "Requests_ Origin": "الطلبات_ أوريجن", "Profile_ Origin": "الملف الشخصي_ أوريجن", "Settings_ Origin": "الإعدادات_ أوريجن", "Origin": "أوريجن", "Origin design system": "نظام تصميم أوريجن", "Marhaban, Hamdan": "مرحبًا، حمدان", "All branches": "جميع الفروع", "Export": "تصدير", "Create request": "إنشاء طلب", "Jump to section": "الانتقال إلى قسم", "Overview": "نظرة عامة", "Workforce": "القوى العاملة", "Key figures": "الأرقام الرئيسية", "Headcount": "عدد الموظفين", "Present today": "الحاضرون اليوم", "Saudization": "السعودة", "Pending approvals": "الموافقات المعلقة", "6 older than 2 days": "6 منها أقدم من يومين", "vs last month": "مقارنة بالشهر الماضي", "vs yesterday": "مقارنة بالأمس", "Attendance rate": "معدل الحضور", "Range": "النطاق", "7D": "7 أيام", "14D": "14 يومًا", "30D": "30 يومًا", "Daily attendance rate for the last 30 days. Average 87.6 percent, lowest 80.1 percent on 6 November, today 83.5 percent.": "معدل الحضور اليومي لآخر 30 يومًا. المتوسط 87.6 بالمئة، والأدنى 80.1 بالمئة في 6 نوفمبر، واليوم 83.5 بالمئة.", "Present": "حاضر", "On leave": "في إجازة", "Absent": "غائب", "Inactive": "غير نشط", "November attendance": "حضور نوفمبر", "Weekends shaded · red below 82%": "عطلات نهاية الأسبوع مظللة · الأحمر أقل من 82%", "average this month": "متوسط هذا الشهر", "Needs your action": "بحاجة إلى إجراء منك", "Review": "مراجعة", "View all 18 requests": "عرض جميع الطلبات الـ 18", "Sick leave, 3 days": "إجازة مرضية، 3 أيام", "Resignation": "استقالة", "Excuse request, full day": "طلب استئذان، يوم كامل", "Annual leave, 10 days": "إجازة سنوية، 10 أيام", "Attendance correction": "تصحيح الحضور", "Shift swap with Tariq Haddad": "تبديل وردية مع طارق حداد", "Maternity leave, 70 days": "إجازة أمومة، 70 يومًا", "Urgent approvals": "الموافقات العاجلة", "View all requests": "عرض جميع الطلبات", "ID": "المعرّف", "Request": "الطلب", "Employee": "الموظف", "Status": "الحالة", "Leave": "إجازة", "Sick": "مرضية", "Bereavement": "وفاة", "Excuse": "استئذان", "Full day": "يوم كامل", "Annual": "سنوية", "Requested": "مطلوب", "Approve": "موافقة", "Approved": "تمت الموافقة", "View": "عرض", "Reject": "رفض", "Rejected": "مرفوض", "Cancelled": "ملغى", "Undo": "تراجع", "Payroll, November 2026": "مسير رواتب نوفمبر 2026", "Net payroll": "صافي الرواتب", "Employees paid": "الموظفون المدفوع لهم", "Open payroll": "فتح مسير الرواتب", "Attendance closed": "إقفال الحضور", "Adjustments reviewed": "مراجعة التعديلات", "Manager approval": "موافقة المدير", "Waiting on 2 approvers": "بانتظار معتمدَين", "Bank transfer": "التحويل البنكي", "Due 30 Nov": "مستحق في 30 نوفمبر", "Payslips sent": "إرسال قسائم الرواتب", "After transfer": "بعد التحويل", "41.2 percent of staff are Saudi nationals": "41.2 بالمئة من الموظفين مواطنون سعوديون", "Today’s action items": "مهام اليوم", "All done": "تم إنجاز الكل", "Review 4 probation period renewals": "مراجعة تجديد 4 فترات تجربة", "Due today, 5:00 PM": "مستحق اليوم، 5:00 م", "Audit Q4 health insurance tier updates": "تدقيق تحديثات فئات التأمين الصحي للربع الرابع", "Benefits committee": "لجنة المزايا", "Sign off mid-month salary adjustments": "اعتماد تعديلات رواتب منتصف الشهر", "Celebrations this week": "مناسبات هذا الأسبوع", "Birthday": "عيد ميلاد", "5-year work anniversary": "مرور 5 سنوات على العمل", "3-year work anniversary": "مرور 3 سنوات على العمل", "Circulars": "التعاميم", "Winter working hours": "ساعات العمل الشتوية", "Hours change to 9:00–18:00 on 1 Dec": "تتغير الساعات إلى 9:00–18:00 في 1 ديسمبر", "Leave policy for 2027": "سياسة الإجازات لعام 2027", "Up to 10 leave days now carry over": "يُرحَّل الآن حتى 10 أيام إجازة", "Medical insurance renewal": "تجديد التأمين الطبي", "New cards issued by 15 December": "إصدار بطاقات جديدة بحلول 15 ديسمبر", "Infection control refresher": "تحديث مكافحة العدوى", "20-minute module, due 20 December": "وحدة مدتها 20 دقيقة، مستحقة في 20 ديسمبر", "View all circulars": "عرض جميع التعاميم", "Employee directory, roles, nationality, contact details and account status": "دليل الموظفين والأدوار والجنسية وبيانات التواصل وحالة الحساب", "Send invitation": "إرسال دعوة", "Create user": "إنشاء مستخدم", "Accounts": "الحسابات", "Total users": "إجمالي المستخدمين", "All registered employees": "جميع الموظفين المسجلين", "Active accounts": "الحسابات النشطة", "Inactive or suspended": "غير نشط أو موقوف", "Deactivated or pending review": "معطّل أو بانتظار المراجعة", "Pending invitations": "دعوات معلقة", "Awaiting activation": "بانتظار التفعيل", "Staffing by department": "التوظيف حسب القسم", "Select a department to filter the directory": "اختر قسمًا لتصفية الدليل", "people": "موظفًا", "Open positions": "الوظائف الشاغرة", "approved, unfilled": "معتمدة وغير مشغولة", "General Administration": "الإدارة العامة", "Administration": "الإدارة", "Al Farabi Dental and Orthodontic Complex": "مجمع الفارابي لطب الأسنان والتقويم", "Specialized Care Center": "مركز الرعاية التخصصية", "Filled, 1 square = 5 people": "مشغول، المربع الواحد = 5 أشخاص", "Open position": "وظيفة شاغرة", "Account status": "حالة الحساب", "All users": "جميع المستخدمين", "Active": "نشط", "Search users": "البحث عن المستخدمين", "Search name, job or phone": "ابحث بالاسم أو الوظيفة أو الهاتف", "Department": "القسم", "All departments": "جميع الأقسام", "Nationality": "الجنسية", "All nationalities": "جميع الجنسيات", "Name": "الاسم", "Job title": "المسمى الوظيفي", "Phone": "الهاتف", "You": "أنت", "Not on file": "غير مسجّل", "No users match": "لا يوجد مستخدمون مطابقون", "Try another name, or clear the filters": "جرّب اسمًا آخر أو امسح عوامل التصفية", "Clear department filter": "مسح تصفية القسم", "Employee profile": "ملف الموظف", "Close profile": "إغلاق الملف", "View full profile": "عرض الملف الكامل", "Deactivate": "إيقاف", "Reactivate": "إعادة تفعيل", "Active account": "حساب نشط", "Inactive account": "حساب غير نشط", "Employee no.": "الرقم الوظيفي", "Invitation sent to 12 pending users": "تم إرسال الدعوة إلى 12 مستخدمًا معلقًا", "This preview holds the first page of users": "تعرض هذه المعاينة الصفحة الأولى من المستخدمين", "This preview holds the first page of requests": "تعرض هذه المعاينة الصفحة الأولى من الطلبات", "Technical Services Consultant": "استشاري الخدمات الفنية", "Worker": "عامل", "Investor Relations Specialist": "أخصائي علاقات المستثمرين", "HR Operations Specialist": "أخصائي عمليات الموارد البشرية", "Doctor": "طبيب", "Senior Payroll Accountant": "محاسب رواتب أول", "Clinical Quality Officer": "مسؤول الجودة السريرية", "Patient Coordinator": "منسق المرضى", "Palestine": "فلسطين", "Egypt": "مصر", "Saudi Arabia": "المملكة العربية السعودية", "Jordan": "الأردن", "Syria": "سوريا", "Lebanon": "لبنان", "Yemen": "اليمن", "Sudan": "السودان", "Pakistan": "باكستان", "India": "الهند", "Philippines": "الفلبين", "Bangladesh": "بنغلاديش", "Leave, excuse, shift swap and attendance requests from every branch": "طلبات الإجازة والاستئذان وتبديل الورديات والحضور من جميع الفروع", "Request views": "طرق عرض الطلبات", "My requests": "طلباتي", "My approvals": "موافقاتي", "Request figures": "أرقام الطلبات", "Approved this month": "الموافَق عليها هذا الشهر", "Rejected this month": "المرفوضة هذا الشهر", "Average response": "متوسط الاستجابة", "Who’s away, next three weeks": "الغائبون خلال الأسابيع الثلاثة القادمة", "People away": "الغائبون", "Waiting for approval": "بانتظار الموافقة", "Shift swap": "تبديل وردية", "Weekend": "عطلة نهاية الأسبوع", "Select a bar to open the request": "اختر شريطًا لفتح الطلب", "November – December": "نوفمبر – ديسمبر", "All": "الكل", "Search ID, name or type": "ابحث بالمعرّف أو الاسم أو النوع", "Dates": "التواريخ", "Requested on": "تاريخ الطلب", "Select": "تحديد", "No requests here": "لا توجد طلبات هنا", "Try another search or status": "جرّب بحثًا أو حالة أخرى", "Select a row to see its details ·": "اختر صفًا لعرض تفاصيله ·", "to move between requests": "للتنقل بين الطلبات", "Bulk actions": "إجراءات جماعية", "Clear": "مسح", "Requests you raised": "الطلبات التي قدّمتها", "Track where each one is and who it is waiting on": "تابع مرحلة كل طلب ومن ينتظره", "New request": "طلب جديد", "Search your requests": "ابحث في طلباتك", "Waiting on": "بانتظار", "Requests where you are the HR approver": "طلبات تعتمدها بصفتك مسؤول الموارد البشرية", "Waiting for you": "بانتظارك", "Decided": "تم البت فيها", "Search approvals": "ابحث في الموافقات", "Waiting since": "بالانتظار منذ", "Nothing waiting for you": "لا شيء بانتظارك", "With Tariq Haddad": "مع طارق حداد", "Missed check-out": "نسيان تسجيل الانصراف", "Maternity": "أمومة", "Unpaid": "بدون راتب", "Partial": "جزئي", "30 days notice": "إشعار 30 يومًا", "Letter": "خطاب", "Salary certificate": "شهادة راتب", "Complaint": "شكوى", "Medical and dental material": "مستلزمات طبية وسنية", "Hajj": "حج", "Experience letter": "شهادة خبرة", "Sick leave": "إجازة مرضية", "Bereavement leave": "إجازة وفاة", "Full-day excuse": "استئذان ليوم كامل", "Annual leave": "إجازة سنوية", "Partial excuse": "استئذان جزئي", "Maternity leave": "إجازة أمومة", "Unpaid leave": "إجازة بدون راتب", "Salary certificate letter": "خطاب شهادة راتب", "Medical and dental material complaint": "شكوى مستلزمات طبية وسنية", "Hajj leave": "إجازة حج", "Addressed to Al Rajhi Bank": "موجّه إلى مصرف الراجحي", "Orthodontic wire stock": "مخزون أسلاك التقويم", "To whom it may concern": "إلى من يهمه الأمر", "Copy request ID": "نسخ معرّف الطلب", "Previous request": "الطلب السابق", "Next request": "الطلب التالي", "Previous · K": "السابق · K", "Next · J": "التالي · J", "More actions": "إجراءات أخرى", "Print or save as PDF": "طباعة أو حفظ بصيغة PDF", "Duplicate request": "تكرار الطلب", "Close request details": "إغلاق تفاصيل الطلب", "Request sections": "أقسام الطلب", "Details": "التفاصيل", "Approvers": "المعتمدون", "Request ID": "معرّف الطلب", "Request type": "نوع الطلب", "Duration": "المدة", "Created by": "أنشأه", "Reason": "السبب", "Comments": "التعليقات", "Comment": "تعليق", "Write a comment": "اكتب تعليقًا", "Send": "إرسال", "No comments yet": "لا توجد تعليقات بعد", "Line manager": "المدير المباشر", "HR manager": "مدير الموارد البشرية", "Waiting for a decision": "بانتظار القرار", "Not started": "لم يبدأ", "Skipped": "تم التخطي", "Requests move to the next approver once the current one approves. A rejection ends the request.": "ينتقل الطلب إلى المعتمد التالي بعد موافقة المعتمد الحالي. والرفض يُنهي الطلب.", "Cancel request": "إلغاء الطلب", "Approved · no action needed": "تمت الموافقة · لا يلزم إجراء", "Rejected · no action needed": "مرفوض · لا يلزم إجراء", "Cancelled · no action needed": "ملغى · لا يلزم إجراء", "Request details aren’t designed yet": "تفاصيل الطلب لم تُصمَّم بعد", "Only requests waiting for approval can be changed": "يمكن تغيير الطلبات التي بانتظار الموافقة فقط", "Fever and throat infection. The sick note from the clinic is attached.": "حمى والتهاب في الحلق. التقرير الطبي من العيادة مرفق.", "I can bring the original note on Thursday": "يمكنني إحضار التقرير الأصلي يوم الخميس", "Death of my grandfather. Travelling to Jeddah for the funeral.": "وفاة جدي. مسافر إلى جدة لحضور الجنازة.", "Iqama renewal appointment at the Jawazat office at 9:00.": "موعد تجديد الإقامة في مكتب الجوازات الساعة 9:00.", "Family trip, taken from my annual balance.": "رحلة عائلية، تُخصم من رصيدي السنوي.", "Approved. Please hand over the open tickets to Majed": "تمت الموافقة. يُرجى تسليم التذاكر المفتوحة إلى ماجد", "Parent meeting at my son’s school.": "اجتماع أولياء الأمور في مدرسة ابني.", "Tariq takes my Thursday morning shift and I take his Sunday evening shift.": "يغطي طارق ورديتي صباح الخميس وأغطي ورديته مساء الأحد.", "Forgot to check out on Sunday. I left at 17:05.": "نسيت تسجيل الانصراف يوم الأحد. غادرت الساعة 17:05.", "Maternity leave. Expected due date is 18 December.": "إجازة أمومة. موعد الولادة المتوقع 18 ديسمبر.", "Moving back to Amman for family reasons.": "العودة إلى عمّان لأسباب عائلية.", "The notice period in your contract is 60 days. Please resubmit with the correct date": "فترة الإشعار في عقدك 60 يومًا. يُرجى إعادة التقديم بالتاريخ الصحيح", "Personal matter. No longer needed.": "أمر شخصي. لم يعد مطلوبًا.", "Needed for a car finance application.": "مطلوب لطلب تمويل سيارة.", "Forwarded to payroll for the salary figures": "تمت الإحالة إلى الرواتب لإضافة بيانات الراتب", "The last batch of orthodontic wire arrived with damaged packaging. Photos are attached.": "وصلت الدفعة الأخيرة من أسلاك التقويم بتغليف تالف. الصور مرفقة.", "Performing Hajj with my family.": "أداء فريضة الحج مع عائلتي.", "Raised by mistake.": "قُدّم بالخطأ.", "Car service appointment.": "موعد صيانة السيارة.", "Thursday is month-end close. Please pick another morning": "الخميس هو موعد إقفال نهاية الشهر. يُرجى اختيار صباح آخر", "Open": "فتح", "Test": "اختبار", "Back to users": "العودة إلى المستخدمين", "Employee summary": "ملخص الموظف", "Change profile photo": "تغيير صورة الملف", "Add photo": "إضافة صورة", "Change": "تغيير", "Sync device": "مزامنة الجهاز", "Syncing": "جارٍ المزامنة", "Print profile": "طباعة الملف", "Copy profile link": "نسخ رابط الملف", "Deactivate account": "إيقاف الحساب", "Reactivate account": "إعادة تفعيل الحساب", "Email": "البريد الإلكتروني", "Mobile": "الجوال", "Device": "الجهاز", "Not synced yet": "لم تتم المزامنة بعد", "just now": "الآن", "Fingerprint device synced": "تمت مزامنة جهاز البصمة", "Profile sections": "أقسام الملف", "User information": "معلومات المستخدم", "Job information": "المعلومات الوظيفية", "Finance & salary": "المالية والراتب", "Contract details": "تفاصيل العقد", "Leaves": "الإجازات", "Assets": "الأصول", "HR settings": "إعدادات الموارد البشرية", "Personal details": "البيانات الشخصية", "Full name (English)": "الاسم الكامل (بالإنجليزية)", "Full name (Arabic)": "الاسم الكامل (بالعربية)", "Date of birth": "تاريخ الميلاد", "Gender": "الجنس", "Marital status": "الحالة الاجتماعية", "Religion": "الديانة", "Country of residence": "بلد الإقامة", "Contact": "التواصل", "Identity documents": "وثائق الهوية", "Document type": "نوع الوثيقة", "Document number": "رقم الوثيقة", "Border number": "رقم الحدود", "National ID": "الهوية الوطنية", "Iqama": "الإقامة", "Passport": "جواز السفر", "Address": "العنوان", "Building no.": "رقم المبنى", "Street": "الشارع", "District": "الحي", "City": "المدينة", "Postal code": "الرمز البريدي", "Additional number": "الرقم الإضافي", "Emergency contacts": "جهات الاتصال للطوارئ", "Emergency contact": "جهة اتصال للطوارئ", "Relationship": "صلة القرابة", "Add contact": "إضافة جهة اتصال", "Save contact": "حفظ جهة الاتصال", "Emergency contact added": "تمت إضافة جهة اتصال للطوارئ", "No emergency contact": "لا توجد جهة اتصال للطوارئ", "Someone HR can call if something happens at work": "شخص يمكن للموارد البشرية الاتصال به إذا حدث طارئ في العمل", "No address on file": "لا يوجد عنوان مسجّل", "Needed for official letters and the national address record": "مطلوب للخطابات الرسمية وسجل العنوان الوطني", "Add address": "إضافة عنوان", "Save address": "حفظ العنوان", "Edit": "تعديل", "Add": "إضافة", "+ Add": "+ إضافة", "Save changes": "حفظ التغييرات", "Choose": "اختر", "· optional": "· اختياري", "optional": "اختياري", "Male": "ذكر", "Female": "أنثى", "Single": "أعزب", "Married": "متزوج", "Divorced": "مطلق", "Widowed": "أرمل", "Muslim": "مسلم", "Christian": "مسيحي", "Other": "أخرى", "Prefer not to say": "أفضّل عدم الإجابة", "Spouse": "الزوج/الزوجة", "Parent": "أحد الوالدين", "Sibling": "أخ/أخت", "Child": "ابن/ابنة", "Friend": "صديق", "Role": "الدور", "Branch": "الفرع", "Employment type": "نوع التوظيف", "Joining date": "تاريخ الالتحاق", "Work schedule": "جدول العمل", "Full time": "دوام كامل", "Part time": "دوام جزئي", "Contractor": "متعاقد", "Intern": "متدرب", "Bank details": "البيانات البنكية", "Bank": "البنك", "IBAN": "الآيبان", "Payment method": "طريقة الدفع", "Salary": "الراتب", "Basic salary (SAR)": "الراتب الأساسي (ر.س)", "Housing allowance (SAR)": "بدل السكن (ر.س)", "Transport allowance (SAR)": "بدل النقل (ر.س)", "Bank transfer (WPS)": "تحويل بنكي (حماية الأجور)", "Cheque": "شيك", "Cash": "نقدًا", "Al Rajhi Bank": "مصرف الراجحي", "Saudi National Bank": "البنك الأهلي السعودي", "Riyad Bank": "بنك الرياض", "SAB": "البنك السعودي الأول", "Alinma Bank": "مصرف الإنماء", "Bank Albilad": "بنك البلاد", "Contract": "العقد", "Contract type": "نوع العقد", "Start date": "تاريخ البدء", "End date": "تاريخ الانتهاء", "Probation ends": "انتهاء فترة التجربة", "Notice period": "فترة الإشعار", "Unlimited": "غير محدد المدة", "Fixed term": "محدد المدة", "Temporary": "مؤقت", "No leave policy assigned": "لم تُسنَد سياسة إجازات", "Assign a leave policy to show annual, sick and other balances here, along with upcoming and past leave.": "أسند سياسة إجازات لعرض أرصدة الإجازات السنوية والمرضية وغيرها هنا، مع الإجازات القادمة والسابقة.", "Assign leave policy": "إسناد سياسة إجازات", "No attendance records yet": "لا توجد سجلات حضور بعد", "Check-ins appear here once this employee’s fingerprint device is synced.": "تظهر سجلات الحضور هنا بعد مزامنة جهاز البصمة لهذا الموظف.", "No assets assigned": "لا توجد أصول مُسندة", "Laptops, phones, badges and other company property assigned to this employee will be listed here.": "ستظهر هنا أجهزة الحاسوب والهواتف والبطاقات وغيرها من ممتلكات الشركة المُسندة لهذا الموظف.", "Assign asset": "إسناد أصل", "Policies": "السياسات", "Attendance policy": "سياسة الحضور", "Shift": "الوردية", "Overtime eligible": "مؤهل للعمل الإضافي", "Excuse policy": "سياسة الاستئذان", "Yes": "نعم", "No": "لا", "Personal profile": "الملف الشخصي", "complete": "مكتمل", "Everything HR needs is on file": "كل ما تحتاجه الموارد البشرية مسجّل", "Profile photo": "صورة الملف", "Country": "الدولة", "Shortcuts": "اختصارات", "Sync fingerprint device": "مزامنة جهاز البصمة", "Profile photo updated": "تم تحديث صورة الملف", "Profile link copied": "تم نسخ رابط الملف", "Account deactivated": "تم إيقاف الحساب", "Account reactivated": "تمت إعادة تفعيل الحساب", "Riyadh": "الرياض", "Personal details saved": "تم حفظ البيانات الشخصية", "Search settings": "البحث في الإعدادات", "Search settings, for example GOSI, holidays or fingerprint": "ابحث في الإعدادات، مثل التأمينات أو العطل أو البصمة", "Frequently used": "الأكثر استخدامًا", "Setting categories": "فئات الإعدادات", "Categories": "الفئات", "No settings match": "لا توجد إعدادات مطابقة", "Try another word, like “leave” or “bank”": "جرّب كلمة أخرى، مثل «إجازة» أو «بنك»", "45 settings across payroll, leave, requests, organization, operations, notifications and locations": "45 إعدادًا في الرواتب والإجازات والطلبات والمنظمة والعمليات والإشعارات والمواقع", "How salaries, allowances and deductions are calculated": "كيفية احتساب الرواتب والبدلات والاستقطاعات", "Leave types, balances and public holidays": "أنواع الإجازات وأرصدتها والعطل الرسمية", "What people can ask for and who approves it": "ما يمكن طلبه ومن يعتمده", "Employee records, policies, files and access": "سجلات الموظفين والسياسات والملفات والصلاحيات", "Devices, imports, reports and the audit trail": "الأجهزة والاستيراد والتقارير وسجل التدقيق", "Alerts sent to employees and managers": "التنبيهات المرسلة إلى الموظفين والمديرين", "Where Farabi operates and how teams are structured": "أين تعمل فارابي وكيف تُنظَّم الفرق", "Requests & approvals": "الطلبات والموافقات", "Organization": "المنظمة", "Operations": "العمليات", "Regions & locations": "المناطق والمواقع", "Banks": "البنوك", "Social insurance": "التأمينات الاجتماعية", "Attendance policies": "سياسات الحضور", "Violations": "المخالفات", "Overtime": "العمل الإضافي", "Salary components & transaction types": "مكونات الراتب وأنواع الحركات", "Flight ticket benefits": "مزايا تذاكر الطيران", "Payroll inputs": "مدخلات الرواتب", "Payroll settings": "إعدادات الرواتب", "Payroll custom headers": "عناوين مخصصة للرواتب", "Included allowances": "البدلات المشمولة", "Stopped salaries": "الرواتب الموقوفة", "Attendance exemptions": "إعفاءات الحضور", "Leave types": "أنواع الإجازات", "Holidays": "العطل", "Letters": "الخطابات", "Employee profile fields": "حقول ملف الموظف", "Asset types": "أنواع الأصول", "Finance types": "أنواع التمويل", "Loan types": "أنواع القروض", "Flight ticket prices": "أسعار تذاكر الطيران", "Excuse policies": "سياسات الاستئذان", "Forgot punch policy": "سياسة نسيان البصمة", "File manager": "مدير الملفات", "Roles & permissions": "الأدوار والصلاحيات", "Lab users": "مستخدمو المختبر", "End of service settings": "إعدادات نهاية الخدمة", "Devices": "الأجهزة", "Security alerts": "تنبيهات الأمان", "Bulk import & export": "الاستيراد والتصدير الجماعي", "All reports": "جميع التقارير", "Reports history": "سجل التقارير", "Bulk update": "التحديث الجماعي", "Audit logs": "سجلات التدقيق", "Late attendance policy": "سياسة التأخر في الحضور", "Late return notice settings": "إعدادات إشعار التأخر في العودة", "Branches": "الفروع", "Departments": "الأقسام", "Department chart": "الهيكل التنظيمي للأقسام", "Regions": "المناطق", "Areas": "النطاقات", "Business units": "وحدات الأعمال", "Farabi HR · Design system · v1.0": "فارابي للموارد البشرية · نظام التصميم · الإصدار 1.0", "All previews": "جميع المعاينات", "Copy tokens": "نسخ الرموز", "Design system": "نظام التصميم", "Open Dashboard_ Origin": "فتح لوحة التحكم_ أوريجن", "A calm, exact interface for Farabi’s HR desk. Quiet chrome, one strong moment per page, and figures set like a well-kept ledger. Everything on this page is the live CSS used by Dashboard_ Origin.": "واجهة هادئة ودقيقة لمكتب الموارد البشرية في فارابي. إطار هادئ، ولحظة قوية واحدة في كل صفحة، وأرقام مرتبة كدفتر حسابات منظم. كل ما في هذه الصفحة هو أنماط CSS الحية المستخدمة في لوحة التحكم_ أوريجن.", "Voice": "النبرة", "Calm, exact, a little warm": "هادئة، دقيقة، دافئة قليلًا", "Idea": "الفكرة", "A payroll ledger: hairlines, mono figures, one blue ink": "دفتر رواتب: خطوط رفيعة وأرقام بخط أحادي وحبر أزرق واحد", "Moments": "اللحظات", "Attendance curve, staffing seats, away timeline": "منحنى الحضور، ومقاعد التوظيف، والجدول الزمني للغياب", "Colour": "اللون", "Color": "الألوان", "Graphite neutrals, ledger blue, green and red for meaning": "رماديات محايدة، وأزرق الدفتر، والأخضر والأحمر للدلالة", "Type": "الخط", "Geist, Geist Mono, Newsreader titles": "Geist وGeist Mono وعناوين Newsreader", "Foundations": "الأساسيات", "Components": "المكونات", "Patterns": "الأنماط", "Principles": "المبادئ", "Typography": "الطباعة", "Spacing & layout": "المسافات والتخطيط", "Radius & elevation": "الزوايا والارتفاع", "Motion": "الحركة", "Icons": "الأيقونات", "Buttons": "الأزرار", "Inputs": "حقول الإدخال", "Tabs & segmented": "التبويبات والمقاطع", "Tags, status, avatars": "الوسوم والحالة والصور الرمزية", "Cards & stats": "البطاقات والإحصاءات", "Lists & tables": "القوائم والجداول", "Menus & overlays": "القوائم والطبقات", "Page patterns": "أنماط الصفحات", "Charts & data": "المخططات والبيانات", "Content rules": "قواعد المحتوى", "Do and don’t": "افعل ولا تفعل", "Tokens": "الرموز", "Six rules that decide every screen. When in doubt, the quieter option wins.": "ست قواعد تحكم كل شاشة. وعند الشك، يفوز الخيار الأهدأ.", "Quiet chrome": "إطار هادئ", "Navigation, buttons and borders stay neutral. Colour is saved for meaning and for the page’s one moment.": "يبقى التنقل والأزرار والحدود محايدة. ويُحتفظ باللون للدلالة وللحظة الصفحة الوحيدة.", "One moment per page": "لحظة واحدة لكل صفحة", "Each page has one rich element people remember: a chart, a seat map, a timeline. Everything else supports it.": "لكل صفحة عنصر غني واحد يتذكره الناس: مخطط أو خريطة مقاعد أو جدول زمني. وكل ما عداه يدعمه.", "Figures you can trust": "أرقام موثوقة", "Numbers, IDs and phone numbers use tabular mono figures and one format everywhere.": "تستخدم الأرقام والمعرّفات وأرقام الهواتف أرقامًا جدولية بخط أحادي وتنسيقًا واحدًا في كل مكان.", "The next step, not a dash": "الخطوة التالية بدلًا من شرطة", "Missing data shows an Add action. Empty states say what will appear and how to get it there.": "تُظهر البيانات الناقصة إجراء إضافة. وتوضح الحالات الفارغة ما سيظهر وكيف يُضاف.", "Motion that explains": "حركة توضّح", "Hover is a colour change, a press scales down slightly, a number tweens. Nothing loops or bounces.": "التمرير تغيير في اللون، والضغط يصغّر قليلًا، والرقم يتدرج. لا شيء يتكرر أو يرتد.", "4px rhythm": "إيقاع 4 بكسل", "Every space is a multiple of 4. Space inside a group is smaller than space between groups.": "كل مسافة من مضاعفات 4. والمسافة داخل المجموعة أصغر من المسافة بين المجموعات.", "One neutral ramp carries the interface. Ledger blue marks selection, focus and the data that matters. Green and red only ever mean good and bad.": "تدرج محايد واحد يحمل الواجهة. ويميّز أزرق الدفتر التحديد والتركيز والبيانات المهمة. ولا يعني الأخضر والأحمر إلا الجيد والسيئ.", "Neutrals": "المحايدات", "Accent": "لون التمييز", "Meaning": "الدلالة", "Lines": "الخطوط", "Page background": "خلفية الصفحة", "Cards, menus, inputs": "البطاقات والقوائم والحقول", "Sidebar": "الشريط الجانبي", "Hover fill, segmented track, tags": "تعبئة التمرير ومسار المقاطع والوسوم", "Sidebar hover": "تمرير الشريط الجانبي", "Primary text, primary button": "النص الأساسي والزر الأساسي", "Secondary text": "النص الثانوي", "Muted text, labels, icons": "النص الخافت والتسميات والأيقونات", "Selection, focus ring, today": "التحديد وحلقة التركيز واليوم", "Accent used as text and links": "لون التمييز للنصوص والروابط", "Charts, filled seats, approved bars": "المخططات والمقاعد المشغولة والأشرطة الموافَق عليها", "Selected rows, accent tags, pending bars": "الصفوف المحددة ووسوم التمييز والأشرطة المعلقة", "Approved, positive change": "موافَق عليه وتغير إيجابي", "Active pill": "شارة النشاط", "Rejected, negative change, alerts": "مرفوض وتغير سلبي وتنبيهات", "Error fill": "تعبئة الخطأ", "Requested, waiting (dots only)": "مطلوب أو بالانتظار (نقاط فقط)", "Hairlines, card borders": "الخطوط الرفيعة وحدود البطاقات", "Control borders, stronger dividers": "حدود عناصر التحكم والفواصل الأقوى", "Geist for the interface, Geist Mono for figures and labels, Newsreader for page and dialog titles. Noto Sans Arabic sets Arabic names. Weights stay at 400 and 500.": "خط Geist للواجهة، وGeist Mono للأرقام والتسميات، وNewsreader لعناوين الصفحات والنوافذ. ويُكتب النص العربي بخطي Noto Sans Arabic وNoto Naskh Arabic. وتبقى الأوزان عند 400 و500.", "Page title": "عنوان الصفحة", "Dialog and sheet title": "عنوان النافذة واللوحة", "Key figure": "رقم رئيسي", "Section heading": "عنوان القسم", "Body": "النص", "Small": "صغير", "Caption": "تعليق", "Label": "تسمية", "Figures and IDs": "الأرقام والمعرّفات", "Waiting on Hamdan Ghanem Hamad": "بانتظار حمدان غانم حمد", "+12 vs last month": "+12 مقارنة بالشهر الماضي", "A 4px grid. Compact areas use 8–16, cards 20–24, page edges 32.": "شبكة 4 بكسل. تستخدم المناطق المضغوطة 8–16، والبطاقات 20–24، وحواف الصفحة 32.", "248px, sticky, Settings pinned to the bottom": "248 بكسل، ثابت، والإعدادات مثبتة في الأسفل", "Top bar": "الشريط العلوي", "64px, sticky, breadcrumbs left, account right": "64 بكسل، ثابت، مسار التنقل في جهة والحساب في الأخرى", "Content": "المحتوى", "Max 1320px, 32px padding, 24px between sections": "بحد أقصى 1320 بكسل، وحشو 32 بكسل، و24 بكسل بين الأقسام", "Grids": "الشبكات", "Main column plus 320–340px rail, 16px gap": "عمود رئيسي مع عمود جانبي 320–340 بكسل وفجوة 16 بكسل", "Controls": "عناصر التحكم", "36px default, 32px small, 44px touch targets": "36 بكسل افتراضيًا، و32 بكسل للصغير، و44 بكسل لأهداف اللمس", "Rows": "الصفوف", "Nav 34px, list 56px, table 60–64px": "التنقل 34 بكسل، والقائمة 56 بكسل، والجدول 60–64 بكسل", "Below 900px": "أقل من 900 بكسل", "Sidebar becomes a top strip, rails stack, tables scroll": "يتحول الشريط الجانبي إلى شريط علوي، وتتكدس الأعمدة الجانبية، وتُمرَّر الجداول", "Inner radius equals outer radius minus the padding between them. On light surfaces depth comes from hairlines first, soft neutral shadows second.": "الزاوية الداخلية تساوي الخارجية ناقص الحشو بينهما. وعلى الأسطح الفاتحة يأتي العمق من الخطوط الرفيعة أولًا ثم من الظلال المحايدة الناعمة.", "Radius": "الزوايا", "Elevation": "الارتفاع", "Tags, keycaps": "الوسوم ومفاتيح لوحة المفاتيح", "Menus, inner boxes": "القوائم والصناديق الداخلية", "Cards": "البطاقات", "Dialogs": "النوافذ", "Pills, avatars": "الشارات والصور الرمزية", "Resting card": "بطاقة في السكون", "hairline only": "خط رفيع فقط", "Card hover": "تمرير البطاقة", "Dialog, toast": "النافذة والإشعار", "One easing curve for everything. Short for feedback, a little longer for things that enter. All motion switches off when the device asks for reduced motion.": "منحنى تسارع واحد لكل شيء. قصير للاستجابة، وأطول قليلًا لما يدخل. وتتوقف الحركة كلها عندما يطلب الجهاز تقليل الحركة.", "Easing and duration": "التسارع والمدة", "Play": "تشغيل", "Sidebar icons": "أيقونات الشريط الجانبي", "Each icon has its own small hover motion: the clock turns, the calendar flips, the shield pulses. Hover the rows.": "لكل أيقونة حركة تمرير صغيرة خاصة بها: الساعة تدور، والتقويم ينقلب، والدرع ينبض. مرّر فوق الصفوف.", "One line set at 16px with a 1.5 stroke, coloured by the text role around it. Click an icon to copy its name.": "مجموعة خطية واحدة بمقاس 16 بكسل وسُمك 1.5، تأخذ لون دور النص المحيط بها. انقر على أيقونة لنسخ اسمها.", "One primary action per area, in ink. Secondary actions are outlined. Approve and reject carry their meaning only in the outline and text until hovered.": "إجراء أساسي واحد لكل منطقة باللون الداكن. والإجراءات الثانوية بإطار فقط. ويحمل زرا الموافقة والرفض دلالتهما في الإطار والنص فقط حتى التمرير.", "Variants": "الأنواع", "Primary, secondary, small, approve, reject, disabled, icon button, text link, add field": "أساسي، ثانوي، صغير، موافقة، رفض، معطّل، زر أيقونة، رابط نصي، إضافة حقل", "Disabled": "معطّل", "40px fields with a visible label above. Optional fields say so. Focus shows a ledger-blue ring, errors turn the border red and explain in words.": "حقول بارتفاع 40 بكسل مع تسمية ظاهرة أعلاها. والحقول الاختيارية توضح ذلك. ويُظهر التركيز حلقة زرقاء، وتحوّل الأخطاء الإطار إلى الأحمر وتشرحها بالكلمات.", "Fields": "الحقول", "Text, select, error, search with shortcut, password with show and hide, comment box": "نص، قائمة اختيار، خطأ، بحث مع اختصار، كلمة مرور مع إظهار وإخفاء، مربع تعليق", "Tabs & segmented controls": "التبويبات وعناصر التحكم المقطعية", "Underline tabs switch views of a page, and the indicator slides between them. Segmented controls filter what is inside one card and carry counts in mono.": "تبدّل التبويبات ذات الخط السفلي طرق عرض الصفحة، وينزلق المؤشر بينها. وتصفّي عناصر التحكم المقطعية محتوى البطاقة الواحدة وتحمل الأعداد بخط أحادي.", "Navigation controls": "عناصر التنقل", "Tags name a type in mono. Status is a dot plus a word, never a colour alone. Avatars are initials on a neutral circle.": "تسمّي الوسوم النوع بخط أحادي. والحالة نقطة مع كلمة، وليست لونًا وحده أبدًا. والصور الرمزية أحرف أولى على دائرة محايدة.", "Labels and identity": "التسميات والهوية", "Cards are white with a hairline and a 52px header holding a mono label. Stat strips are numbers only: label, figure, and what the change compares to.": "البطاقات بيضاء بخط رفيع وترويسة 52 بكسل تحمل تسمية بخط أحادي. وشرائط الإحصاء أرقام فقط: التسمية والرقم وما يُقارَن به التغير.", "Stat strip and card": "شريط الإحصاء والبطاقة", "No sparklines or icons inside stats": "لا خطوط مصغرة ولا أيقونات داخل الإحصاءات", "Rows highlight on hover, selected rows take the accent tint. IDs are mono, actions sit on the right, and the footer says how much is showing.": "تتميّز الصفوف عند التمرير، وتأخذ الصفوف المحددة لون التمييز. والمعرّفات بخط أحادي، والإجراءات في طرف الصف، والتذييل يوضح عدد المعروض.", "List rows, table, pagination": "صفوف القوائم والجدول والترقيم", "Menus drop 8px below their trigger. Toasts confirm an action and offer Undo. Dialogs centre on a dimmed page. Esc closes all of them.": "تنسدل القوائم على بُعد 8 بكسل أسفل زرها. وتؤكد الإشعارات الإجراء وتتيح التراجع. وتتوسط النوافذ صفحة معتمة. ومفتاح Esc يغلقها جميعًا.", "Account menu, toast, tooltip, dialog": "قائمة الحساب والإشعار والتلميح والنافذة", "Show toast": "إظهار إشعار", "Hover for tooltip": "مرّر لإظهار التلميح", "Tooltips are dark, short and appear above": "التلميحات داكنة وقصيرة وتظهر في الأعلى", "Open dialog": "فتح نافذة", "Detail sheet": "لوحة التفاصيل", "Opens from the right over a dimmed page, 420–520px wide. Header holds the ID with copy, previous/next and close. Footer actions change with the record’s state. Esc closes, J/K move between records.": "تنفتح من الجانب فوق صفحة معتمة بعرض 420–520 بكسل. تحمل الترويسة المعرّف مع النسخ والسابق والتالي والإغلاق. وتتغير إجراءات التذييل بحسب حالة السجل. ومفتاح Esc يغلق، وJ/K للتنقل بين السجلات.", "The shell every page shares, and the patterns that make data entry forgiving.": "الإطار المشترك بين كل الصفحات، والأنماط التي تجعل إدخال البيانات متسامحًا.", "Sticky, gains a hairline and soft shadow once the page scrolls": "ثابت، ويكتسب خطًا رفيعًا وظلًا ناعمًا عند تمرير الصفحة", "Empty state and profile completeness": "الحالة الفارغة واكتمال الملف", "Every empty area names what belongs there and offers the action": "كل منطقة فارغة تسمّي ما ينتمي إليها وتقدّم الإجراء", "One main chart per page, drawn with care. One accent per chart, everything else in neutral steps. Muted grid, mono labels, sentence case.": "مخطط رئيسي واحد لكل صفحة، مرسوم بعناية. لون تمييز واحد لكل مخطط، وكل ما عداه بدرجات محايدة. شبكة خافتة وتسميات بخط أحادي.", "Area chart": "مخطط مساحي", "Accent line with a fading fill, dashed average, the latest point marked": "خط بلون التمييز مع تعبئة متلاشية ومتوسط متقطع وتمييز آخر نقطة", "Example area chart": "مثال على مخطط مساحي", "Seat map and timeline bars": "خريطة المقاعد وأشرطة الجدول الزمني", "Filled versus open uses fill versus outline. Approved is solid, waiting is a tinted outline": "المشغول مقابل الشاغر يُميَّز بالتعبئة مقابل الإطار. والموافَق عليه مصمت، والمنتظر إطار ملوّن", "Short, specific words that could only belong to Farabi HR.": "كلمات قصيرة ومحددة لا تنتمي إلا لفارابي للموارد البشرية.", "Rule": "القاعدة", "Write": "اكتب", "Avoid": "تجنّب", "Case": "حالة الأحرف", "Sentence case for every label, button and heading": "حرف كبير في أول الجملة فقط لكل تسمية وزر وعنوان", "PENDING APPROVALS": "الموافقات المعلقة!!", "Punctuation": "علامات الترقيم", "No exclamation marks, no full stop on short strings": "لا علامات تعجب، ولا نقطة في نهاية العبارات القصيرة", "Password updated!": "تم تحديث كلمة المرور!", "Changes": "التغيرات", "Always say what a change compares to": "اذكر دائمًا ما يُقارَن به التغير", "+12 ↑": "+12 ↑", "Weekday, day, short month. Year only when it differs": "اليوم ثم التاريخ ثم الشهر مختصرًا. والسنة فقط عند اختلافها", "Money": "المبالغ", "SAR before the amount, comma thousands, tabular figures": "رمز العملة مع المبلغ، وفاصلة للآلاف، وأرقام جدولية", "12380400 SR": "12380400 ريال", "Phones": "الهواتف", "One format, grouped, with country code": "تنسيق واحد، مجمّع، مع رمز الدولة", "Missing data": "البيانات الناقصة", "Offer the next step instead of a dash": "اعرض الخطوة التالية بدلًا من شرطة", "+ Add nationality": "+ إضافة الجنسية", "Nationality: –": "الجنسية: –", "Empty states": "الحالات الفارغة", "Say what will appear and how to get it": "وضّح ما سيظهر وكيف يُضاف", "No data found": "لم يتم العثور على بيانات", "Greetings": "التحية", "Title names the context. Greeting goes in the subline": "العنوان يسمّي السياق، والتحية في السطر التالي", "Sunday 29 November": "الأحد 29 نوفمبر", "Welcome back, Hamdan! 👋": "أهلًا بعودتك يا حمدان! 👋", "Do": "افعل", "Don’t": "لا تفعل", "Keep one primary button per area": "زر أساسي واحد لكل منطقة", "Put colour into data and status, not into chrome": "ضع اللون في البيانات والحالة، لا في الإطار", "Show the change and what it compares to": "اعرض التغير وما يُقارَن به", "Use mono for IDs, phones and money": "استخدم الخط الأحادي للمعرّفات والهواتف والمبالغ", "Offer Add instead of a dash": "اعرض «إضافة» بدلًا من شرطة", "Give every icon-only button a label": "أعطِ كل زر أيقونة تسمية", "Respect reduced motion": "احترم تقليل الحركة", "Gradient text, glows, coloured shadows or colour blobs": "نصوص متدرجة أو توهج أو ظلال ملونة أو بقع لونية", "Uppercase tracked labels or bold 700+ headings": "تسميات بأحرف كبيرة متباعدة أو عناوين بوزن 700 فأكثر", "Emoji as icons or decoration": "رموز تعبيرية كأيقونات أو زينة", "Sparklines inside stat cards": "خطوط مصغرة داخل بطاقات الإحصاء", "Exclamation marks or greeting headlines": "علامات تعجب أو عناوين ترحيبية", "Looping, bouncing or parallax motion": "حركة متكررة أو مرتدة أو متوازية", "Red and green as the only difference between states": "الأحمر والأخضر كفارق وحيد بين الحالات", "Drop these variables into any page to start from Origin.": "ضع هذه المتغيرات في أي صفحة لتبدأ من أوريجن.", "Copy code": "نسخ الشيفرة", "Code": "الشيفرة", "Tokens copied": "تم نسخ الرموز", "Close the month on time": "أقفل الشهر في موعده", "Geist 400 · 12": "Geist 400 · 12", "1.0:1 on white": "1.0:1 على الأبيض", "Matches “": "يطابق “", "S": "س", "M": "ن", "T": "ث", "W": "ر", "F": "ج", "J": "J", "K": "K", "cubic-bezier(.2,.7,.2,1) · 150ms feedback · 200–320ms enter · 400–500ms tab indicator and chart reveal": "cubic-bezier(.2,.7,.2,1) · 150ms للاستجابة · 200–320ms للدخول · 400–500ms لمؤشر التبويب وظهور المخطط", "Geist 400 · 28–36 · −0.02em · tabular": "Geist 400 · 28–36 · −0.02em · أرقام جدولية", "Geist Mono 500 · 12 · sentence case": "Geist Mono 500 · 12 · حرف كبير في البداية فقط", "Marhaban": "مرحبًا", "Administrative circular": "تعميم إداري", "When HR publishes a circular": "عند نشر الموارد البشرية لتعميم", "Waiting for your approval": "طلب بانتظار موافقتك", "When a request reaches an approver": "عند وصول الطلب إلى المعتمد", "Leave approved": "الموافقة على الإجازة", "When the last approver approves leave": "عند موافقة آخر معتمد على الإجازة", "Payslip ready": "قسيمة الراتب جاهزة", "When payroll is transferred": "عند تحويل الرواتب", "Welcome to Farabi": "أهلًا بك في الفارابي", "When a new user is invited": "عند دعوة مستخدم جديد", "Password reset": "إعادة تعيين كلمة المرور", "When someone asks to reset a password": "عند طلب إعادة تعيين كلمة المرور", "Email templates": "قوالب البريد", "Email templates_ Origin": "قوالب البريد_ أوريجن", "Messages Farabi HR sends to employees, in Arabic and English": "الرسائل التي يرسلها فارابي للموارد البشرية إلى الموظفين، بالعربية والإنجليزية", "Send test email": "إرسال بريد تجريبي", "Copy HTML": "نسخ HTML", "Templates": "القوالب", "Merge fields": "حقول الدمج", "Filled in for each employee when the email is sent. Select one to copy it": "تُعبّأ لكل موظف عند إرسال البريد. اختر حقلًا لنسخه", "Email language": "لغة البريد", "Preview width": "عرض المعاينة", "Desktop": "سطح المكتب", "Open in new tab": "فتح في تبويب جديد", "From": "من", "Subject": "الموضوع", "Preview": "المعاينة", "Email preview": "معاينة البريد", "HTML copied": "تم نسخ HTML", "Test email sent to gm@farabiclinics.com": "تم إرسال بريد تجريبي إلى gm@farabiclinics.com", "Today, 9:01 PM": "اليوم، 9:01 م", "Today, 8:12 AM": "اليوم، 8:12 ص", "Yesterday, 4:40 PM": "أمس، 4:40 م", "30 Nov, 10:00 AM": "30 نوفمبر، 10:00 ص", "29 Nov, 11:20 AM": "29 نوفمبر، 11:20 ص", "Today, 6:48 PM": "اليوم، 6:48 م", "Welcome, Ozeer Ahmed": "مرحبًا، عذير أحمد", "Replay": "إعادة التشغيل", "18 waiting": "18 بانتظارك", "Sign in · Farabi HR": "تسجيل الدخول · فارابي للموارد البشرية", "Sign in": "تسجيل الدخول", "Use your Farabi work email and password": "استخدم بريدك الإلكتروني الوظيفي في فارابي وكلمة المرور", "You’re signed out. Sign in again to get back to your desk.": "تم تسجيل خروجك. سجّل الدخول مجددًا للعودة إلى مكتبك.", "Work email": "البريد الإلكتروني الوظيفي", "Password": "كلمة المرور", "Forgot password?": "نسيت كلمة المرور؟", "Caps Lock is on": "مفتاح الأحرف الكبيرة مفعّل", "Keep me signed in on this device": "إبقائي مسجلًا على هذا الجهاز", "New to Farabi HR?": "جديد في فارابي للموارد البشرية؟", "Ask HR for an invitation": "اطلب دعوة من الموارد البشرية", "Back to sign in": "العودة إلى تسجيل الدخول", "Account security": "أمان الحساب", "Reset your password": "إعادة تعيين كلمة المرور", "We’ll email you a link to choose a new one. The link works for 30 minutes.": "سنرسل إليك رابطًا لاختيار كلمة مرور جديدة. الرابط صالح لمدة 30 دقيقة.", "Send reset link": "إرسال رابط إعادة التعيين", "Check your email": "تحقق من بريدك الإلكتروني", "We sent a reset link to": "أرسلنا رابط إعادة التعيين إلى", "It works for 30 minutes.": "وهو صالح لمدة 30 دقيقة.", "Didn’t get it? Check your spam folder, or": "لم يصلك؟ تحقق من مجلد الرسائل غير المرغوب فيها، أو", "send it again": "أعد إرساله", "© 2026 Alfarabi Medical Group": "© 2026 مجموعة الفارابي الطبية", "Privacy": "الخصوصية", "Terms": "الشروط", "Help": "المساعدة", "Today": "اليوم", "Hijri": "الهجري", "Every morning starts as a draft": "كل صباح يبدأ مسودة", "Sign in and today’s attendance, approvals and payroll fill in": "سجّل الدخول لتكتمل أرقام الحضور والموافقات والرواتب لهذا اليوم", "Enter your work email": "أدخل بريدك الإلكتروني الوظيفي", "That email doesn’t look right": "يبدو أن البريد الإلكتروني غير صحيح", "Enter your password": "أدخل كلمة المرور", "Signing in": "جارٍ تسجيل الدخول", "Sending": "جارٍ الإرسال", "Reset link sent again": "تمت إعادة إرسال الرابط", "HR": "HR", "attendance · 30 days": "الحضور · 30 يومًا", "Opening the ledger": "فتح دفتر اليوم", "Counting 1,472 employees": "عدّ 1,472 موظفًا", "Checking 18 approvals": "مراجعة 18 موافقة", "Balancing November payroll": "موازنة رواتب نوفمبر", "Ready": "جاهز", "present today": "حاضرون اليوم", "30 Nov": "30 نوفمبر"};
+  let lang = 'en'; try { lang = localStorage.getItem('origin-lang') === 'ar' ? 'ar' : 'en'; } catch (e) {}
+  const DAYS = { Sun: 'الأحد', Mon: 'الاثنين', Tue: 'الثلاثاء', Wed: 'الأربعاء', Thu: 'الخميس', Fri: 'الجمعة', Sat: 'السبت', Sunday: 'الأحد', Monday: 'الاثنين', Tuesday: 'الثلاثاء', Wednesday: 'الأربعاء', Thursday: 'الخميس', Friday: 'الجمعة', Saturday: 'السبت' };
+  const MONTHS = { Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر',
+    January: 'يناير', February: 'فبراير', March: 'مارس', April: 'أبريل', June: 'يونيو', July: 'يوليو', August: 'أغسطس', September: 'سبتمبر', October: 'أكتوبر', November: 'نوفمبر', December: 'ديسمبر' };
+  const WORDS = Object.assign({ Today: 'اليوم', Yesterday: 'أمس', today: 'اليوم', until: 'حتى', TODAY: 'اليوم' }, DAYS, MONTHS);
+  const date = s => { const w = s.match(/[A-Za-z]+/g); if (!w || !w.every(x => WORDS[x])) return null; return s.replace(/[A-Za-z]+/g, x => WORDS[x]); };
+  const T = s => { if (s == null || lang !== 'ar') return s; const k = String(s).trim(); return DICT[k] ?? pat(k) ?? date(k) ?? s; };
+  const num = n => n;
+  const P = [
+    [/^(\d+)h ago$/, m => `منذ ${m[1]} ساعات`],
+    [/^(\d+) days ago$/, m => `منذ ${m[1]} أيام`],
+    [/^1 day$/, () => 'يوم واحد'], [/^2 days$/, () => 'يومان'], [/^(\d+) days$/, m => `${m[1]} ${+m[1] <= 10 ? 'أيام' : 'يومًا'}`],
+    [/^(\d+) days notice$/, m => `إشعار ${m[1]} يومًا`],
+    [/^1 hour$/, () => 'ساعة واحدة'], [/^(\d+) hours$/, m => `${m[1]} ساعات`],
+    [/^1 shift$/, () => 'وردية واحدة'], [/^1 entry$/, () => 'قيد واحد'],
+    [/^(\d+) years$/, m => `${m[1]} سنة`],
+    [/^Showing 1–(\d+) of ([\d,]+) requests$/, m => `عرض 1–${m[1]} من ${m[2]} طلبًا`],
+    [/^Showing 1–(\d+) of ([\d,]+) users$/, m => `عرض 1–${m[1]} من ${m[2]} مستخدمًا`],
+    [/^(\d+) matching on this page$/, m => `${m[1]} نتيجة مطابقة في هذه الصفحة`],
+    [/^(\d+) requests?$/, m => `${m[1]} ${+m[1] === 1 ? 'طلب' : 'طلبات'}`],
+    [/^(\d+) requests? waiting for you$/, m => `${m[1]} طلبات بانتظارك`],
+    [/^(\d+) requests (approved|rejected)$/, m => `${m[2] === 'approved' ? 'تمت الموافقة على' : 'تم رفض'} ${m[1]} طلبات`],
+    [/^(\S+) approved$/, m => `تمت الموافقة على ${m[1]}`], [/^(\S+) rejected$/, m => `تم رفض ${m[1]}`], [/^(\S+) cancelled$/, m => `تم إلغاء ${m[1]}`],
+    [/^(\d+) selected$/, m => `تم تحديد ${m[1]}`],
+    [/^(\d+) of (\d+) (still )?open$/, m => `${m[1]} من ${m[2]} مفتوحة`],
+    [/^(\d+) of ([\d,]+)$/, m => `${m[1]} من ${m[2]}`],
+    [/^(\d+) settings$/, m => `${m[1]} إعدادات`],
+    [/^(\d+) waiting$/, m => `${m[1]} بالانتظار`],
+    [/^(\d+) open$/, m => `${m[1]} شاغرة`],
+    [/^(\d+)% staffed$/, m => `مشغولة بنسبة ${m[1]}%`],
+    [/^of ([\d,]+) seats$/, m => `من ${m[1]} مقعدًا`],
+    [/^([\d.]+)% present$/, m => `${m[1]}% حضور`],
+    [/^(\d+)-day average ([\d.]+)%$/, m => `متوسط ${m[1]} يومًا ${m[2]}%`],
+    [/^SAR ([\d,]+(?:\.\d+)?)$/, m => `${m[1]} ر.س`],
+    [/^No\. (\d+)$/, m => `رقم ${m[1]}`],
+    [/^Employee no\. (\d+)$/, m => `الرقم الوظيفي ${m[1]}`],
+    [/^· (\d+) missing$/, m => `· ${m[1]} ناقصة`],
+    [/^Batch (.+)$/, m => `الدفعة ${m[1]}`],
+    [/^Pay date (.+)$/, m => `موعد الصرف ${T(m[1])}`],
+    [/^Waiting on (.+)$/, m => `بانتظار ${T(m[1])}`],
+    [/^with (.+)$/, m => `لدى ${T(m[1])}`],
+    [/^Requested · with (.+)$/, m => `مطلوب · لدى ${T(m[1])}`],
+    [/^Visible to your approvers$/, () => 'يراه المعتمدون لديك'],
+    [/^Visible to (\S+) and the approvers$/, m => `يراه ${T(m[1])} والمعتمدون`],
+    [/^Withdrawn by (\S+)$/, m => `سحبه ${T(m[1])}`],
+    [/^(.+) isn’t designed yet$/, m => `«${T(m[1])}» لم تُصمَّم بعد`],
+    [/^(.+) copied$/, m => `تم نسخ ${T(m[1])}`],
+    [/^Opening (.+)’s request$/, m => `جارٍ فتح طلب ${T(m[1])}`],
+    [/^(.+) (deactivated|reactivated)$/, m => `${m[2] === 'deactivated' ? 'تم إيقاف حساب' : 'تمت إعادة تفعيل حساب'} ${T(m[1])}`],
+    [/^(.+) removed$/, m => `تمت إزالة ${T(m[1])}`],
+    [/^(.+) saved$/, m => `تم حفظ ${T(m[1])}`],
+    [/^(.+) is required$/, m => `${T(m[1])} مطلوب`],
+    [/^(.+) doesn’t look right$/, m => `${T(m[1])} غير صحيح`],
+    [/^Matches “(.+)”$/, m => `يطابق «${m[1]}»`],
+    [/^Copy (.+)$/, m => DICT['Copy ' + m[1]] ?? `نسخ ${T(m[1])}`],
+    [/^Open (.+)$/, m => DICT['Open ' + m[1]] ?? `فتح ${T(m[1])}`],
+    [/^Select (\S+)$/, m => `تحديد ${m[1]}`],
+    [/^Remove (.+)$/, m => `إزالة ${T(m[1])}`],
+    [/^Synced (.+)$/, m => `تمت المزامنة ${T(m[1])}`],
+    [/^Account: (.+), (.+)$/, m => `الحساب: ${T(m[1])}، ${m[2]}`],
+    [/^Notifications, (\d+) unread$/, m => `الإشعارات، ${m[1]} غير مقروءة`],
+    [/^(\d+) unread$/, m => `${m[1]} غير مقروءة`],
+    [/^(.+): ([\d,]+) of ([\d,]+) seats filled, (\d+) open\. Filter the directory$/, m => `${T(m[1])}: ${m[2]} من ${m[3]} مقعدًا مشغولًا، ${m[4]} شاغرة. تصفية الدليل`],
+    [/^([+−-]?[\d.]+) h$/, m => `${m[1]} س`],
+    [/^([+−-]?[\d.]+) pts$/, m => `${m[1]} نقطة`],
+    [/^([+−-]?[\d.]+)( pts)? vs (last month|yesterday)$/, m => `${m[1]}${m[2] ? ' نقطة' : ''} ${T('vs ' + m[3])}`],
+    [/^(\d+) missing$/, m => `${m[1]} ناقصة`],
+    [/^([\d.]+)% of the workforce$/, m => `${m[1]}% من القوى العاملة`],
+    [/^([\d.]+:1) on white$/, m => `${m[1]} على الأبيض`],
+    [/^([\d,]+) of ([\d,]+) active$/, m => `${m[1]} من ${m[2]} نشط`],
+    [/^([\d,]+) employees$/, m => `${m[1]} موظفًا`],
+    [/^Most away: (\d+) people on (.+)$/, m => `الأكثر غيابًا: ${m[1]} ${+m[1] === 1 ? 'شخص' : 'أشخاص'} يوم ${T(m[2])}`],
+    [/^(.+) – (.+)$/, m => { const a = T(m[1]), b = T(m[2]); return a !== m[1] || b !== m[2] ? `${a} – ${b}` : null; }],
+    [/^(.+?), (.+)$/, m => { if (!/^[A-Z]/.test(m[0])) return null; const parts = m[0].split(', '); const out = parts.map(p => T(p)); return out.some((p, i) => p !== parts[i]) ? out.join('، ') : null; }],
+    [/^(.+) ·$/, m => { const a = T(m[1]); return a !== m[1] ? a + ' ·' : null; }],
+    [/^(.+) · (.+)$/, m => { const parts = m[0].split(' · '); const out = parts.map(p => T(p)); return out.some((p, i) => p !== parts[i]) ? out.join(' · ') : null; }],
+  ];
+  function pat(s) { for (const [re, f] of P) { const m = s.match(re); if (m) { const r = f(m); if (r != null) return r; } } return null; }
+  function tr(str) {
+    const m = str.match(/^(\s*)([\s\S]*?)(\s*)$/); const core = m[2]; if (!core || !/[A-Za-z]/.test(core)) return null;
+    let out = DICT[core]; if (out == null) out = pat(core); if (out == null) out = date(core);
+    return out == null || out === core ? null : m[1] + out + m[3];
+  }
+  const ATTRS = ['placeholder', 'aria-label', 'title', 'data-tip', 'alt'];
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'PRE', 'CODE', 'TEXTAREA']);
+  function node(n) {
+    if (n.__i18n === n.nodeValue) return; const p = n.parentElement; if (!p || p.closest('[data-noi18n]') || SKIP.has(p.tagName)) return;
+    const t = tr(n.nodeValue); if (t != null) n.nodeValue = t; n.__i18n = n.nodeValue;
+    if (/^\s*\+?[\d\s()–-]{7,}\s*$/.test(n.nodeValue) && p.childNodes.length === 1) p.setAttribute('dir', 'ltr');
+  }
+  function attrs(el) { for (const a of ATTRS) { if (!el.hasAttribute || !el.hasAttribute(a)) continue; const v = el.getAttribute(a); if (el['__i18n_' + a] === v) continue; const t = tr(v); if (t != null) el.setAttribute(a, t); el['__i18n_' + a] = el.getAttribute(a); } }
+  function walk(root) {
+    if (root.nodeType === 3) return node(root);
+    if (root.nodeType !== 1) return; if (root.closest && root.closest('[data-noi18n]')) return;
+    attrs(root); root.querySelectorAll('*').forEach(attrs);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) node(n);
+  }
+  let busy = false;
+  function start() {
+    $$('.langbtn .lb').forEach(e => e.textContent = lang === 'ar' ? 'English' : 'العربية');
+    $$('.langbtn').forEach(b => { b.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'); b.setAttribute('lang', lang === 'ar' ? 'en' : 'ar'); b.onclick = toggle; });
+    if (lang === 'ar') {
+      walk(document.body); document.title = T(document.title);
+      new MutationObserver(ms => { if (busy) return; busy = true; try { for (const m of ms) { if (m.type === 'characterData') node(m.target); else if (m.type === 'attributes') attrs(m.target); else m.addedNodes.forEach(walk); } } finally { busy = false; } })
+        .observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+      requestAnimationFrame(() => dispatchEvent(new Event('resize')));
+      document.fonts && document.fonts.ready.then(() => dispatchEvent(new Event('resize')));
+    }
+    document.documentElement.classList.remove('i18n-wait');
+  }
+  function toggle() { try { localStorage.setItem('origin-lang', lang === 'ar' ? 'en' : 'ar'); } catch (e) {} location.reload(); }
+  return { start, t: T, get lang() { return lang; }, toggle };
+})();
+window.I18N = I18N;
+
+
+/* first-load preloader: a bilingual greeting for the hour, both calendars rolling into today, and the page opening along one ruled line */
+window.preloadDone = new Promise(done => {
+  const pre = document.getElementById('pre');
+  if (!document.documentElement.classList.contains('pre-on') || !pre) return done();
+  try { sessionStorage.setItem('origin-opened', '1'); } catch (e) {}
+  const now = new Date(), tz = 'Asia/Riyadh';
+  const h = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: tz }).format(now);
+  const [ar, en] = h < 12 ? ['صباح الخير', 'Good morning'] : h < 17 ? ['طاب يومك', 'Good afternoon'] : ['مساء الخير', 'Good evening'];
+  document.getElementById('pre-ar').textContent = ar + ' يا عذير';
+  document.getElementById('pre-en').innerHTML = en + ', <em>Ozeer</em>';
+  const isAr = localStorage.getItem('origin-lang') === 'ar';
+  document.getElementById('pre-gl').textContent = isAr ? 'ميلادي' : 'Gregorian';
+  document.getElementById('pre-hl').textContent = isAr ? 'هجري' : 'Hijri';
+  const parts = (cal) => Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-' + cal + '-nu-latn', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: tz }).formatToParts(now).map(x => [x.type, x.value]));
+  const gp = parts('gregory'), hp = parts('islamic-umalqura');
+  const odo = (el, str) => { el.innerHTML = [...str].map(ch => /\d/.test(ch) ? `<span class="c"><i>${[...Array(10)].map((_, k) => `<b>${k}</b>`).join('')}</i></span>` : `<span class="s">${ch}</span>`).join('');
+    return [...el.querySelectorAll('.c i')].map((col, k) => [col, +str.replace(/\D/g, '')[k]]); };
+  const cols = [...odo(document.getElementById('odo-g'), `${gp.day}.${gp.month}.${gp.year}`), ...odo(document.getElementById('odo-h'), `${hp.day}.${hp.month}.${String(hp.year).replace(/\D/g, '')}`)];
+  cols.forEach(([col], k) => { col.style.transition = 'none'; col.style.transform = `translateY(-${(k * 3 + 7) % 10}em)`; });
+  requestAnimationFrame(() => requestAnimationFrame(() => cols.forEach(([col, d], k) => { col.style.transition = ''; col.style.transitionDelay = (480 + k * 38) + 'ms'; col.style.transform = `translateY(-${d}em)`; })));
+  setTimeout(() => { pre.classList.add('out'); done(); }, 2250);
+  setTimeout(() => { pre.remove(); document.documentElement.classList.remove('pre-on'); }, 3050);
+});
+
+
+const Plot = (() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const TEMPO = 1.15, STAGGER = 420, LEAD = 480;
+  const EASE = 'cubic-bezier(0.22,0.8,0.24,1)', ERASE_EASE = 'cubic-bezier(0.5,0,0.75,0.6)', WRITE_EASE = 'cubic-bezier(0.45,0,0.55,1)';
+  const MORPH = { move: 700, sweep: 650, handoff: 0.15, ease: 'cubic-bezier(0.77,0,0.175,1)', draw: 2000 };
+  const T = { guideSpread: 260, guideDraw: 420, blocks: 160, blockStep: 90, blockDraw: 400, frame: 90, frameDraw: 520, dims: 280, items: 280, itemStagger: 50, draw: 300,
+    itemJitter: 260, regionPause: 110, detailStep: 26, shapeDraw: 280, pathDraw: 520, jitter: 300, lateChance: 0.14, late: 360 };
+  const HIFI = { beat: 300, fade: 300, surface: 280, clear: 240, rest: 320 };
+  const AUTO = '.ch,.cb>*,.stat,.fig,.split,.legend,.cal,.meter,.list>li,thead tr,tbody tr,.steps>li,.payfig,h1,.head p,.btn,.tab,.seg,.langbtn';
+  const FIG = '[data-tween],.legend b,.cal .day span';
+  const FLAT = '#chart path';
+  const TYPE = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontVariantNumeric', 'fontFeatureSettings', 'letterSpacing', 'wordSpacing', 'textTransform'];
+  const NUM = /\d[\d,]*(?:\.\d+)?/g;
+  const rnd = seed => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  let FR = null;
+  const vis = el => { if (el.checkVisibility && !el.checkVisibility()) return false; for (let e = el; e && e !== FR; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.opacity === '0' || cs.visibility === 'hidden') return false; } return true; };
+  const clear = c => c === 'transparent' || c === 'rgba(0, 0, 0, 0)' || /[/,]\s*0\)$/.test(c);
+  const side = (cs, s) => parseFloat(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none' && !clear(cs['border' + s + 'Color']);
+  const zero = s => s.replace(NUM, n => n.includes('.') ? '0.' + '0'.repeat(n.split('.')[1].length) : '0');
+  const countUp = (from, to) => {
+    const a = from.match(NUM) || [], b = to.match(NUM) || [];
+    if (a.length !== b.length || from.replace(NUM, '#') !== to.replace(NUM, '#')) return null;
+    const parts = to.split(NUM), val = n => parseFloat(n.replace(/,/g, ''));
+    return p => parts.reduce((out, part, i) => { if (i === 0) return part; const tg = b[i - 1], dec = (tg.split('.')[1] || '').length, f = val(a[i - 1]);
+      const v = f + ((val(tg) - f + 1) ** p - 1); return out + (tg.includes(',') ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec)) + part; }, '');
+  };
+  const pathData = el => { const n = a => parseFloat(el.getAttribute(a) || 0);
+    switch (el.tagName.toLowerCase()) {
+      case 'path': return el.getAttribute('d');
+      case 'circle': { const cx = n('cx'), cy = n('cy'), r = n('r'); return `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`; }
+      case 'ellipse': { const cx = n('cx'), cy = n('cy'), rx = n('rx'), ry = n('ry'); return `M${cx - rx} ${cy} a${rx} ${ry} 0 1 0 ${2 * rx} 0 a${rx} ${ry} 0 1 0 ${-2 * rx} 0`; }
+      case 'rect': return `M${n('x')} ${n('y')} h${n('width')} v${n('height')} h${-n('width')} Z`;
+      case 'line': return `M${n('x1')} ${n('y1')} L${n('x2')} ${n('y2')}`;
+      case 'polyline': case 'polygon': { const p = (el.getAttribute('points') || '').trim(); return p ? `M${p.replace(/\s+/g, ' L')}${el.tagName === 'polygon' ? ' Z' : ''}` : null; }
+    } return null; };
+  // The generic version of a line: every point at the average height, the baseline of a filled area kept.
+  const flatten = d => { const ys = [...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m => +m[2]); if (ys.length < 3) return d;
+    const closed = /Z\s*$/.test(d), base = Math.max(...ys), data = closed ? ys.filter(y => y < base - .5) : ys; const avg = data.reduce((a, b) => a + b, 0) / data.length;
+    return d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (m, x, y) => closed && +y >= base - .5 ? m : `${x},${avg.toFixed(1)}`); };
+
+  const measure = F => {
+    FR = F;
+    const o = F.getBoundingClientRect(), L = r => ({ x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height });
+    const items = [...F.querySelectorAll(AUTO)].filter(vis).map(el => { const r = L(el.getBoundingClientRect()); if (r.w < 6 || r.h < 6) return null;
+      return { ...r, el, radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, leaf: !el.querySelector(AUTO), text: /^(H1|H2|P)$/.test(el.tagName) }; }).filter(Boolean);
+    const details = [];
+    for (const el of F.querySelectorAll('*')) {
+      if (el instanceof SVGElement || !vis(el)) continue; const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+      const cs = getComputedStyle(el), R = L(r), rad = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, R.h / 2);
+      const fill = !clear(cs.backgroundColor) || cs.backgroundImage !== 'none' || el.tagName === 'IMG', all = side(cs, 'Top') && side(cs, 'Bottom');
+      let sketch = null;
+      if (el.parentElement.matches('.split')) { const pr = L(el.parentElement.getBoundingClientRect()), k = [...el.parentElement.children], i = k.indexOf(el); sketch = { ...R, x: pr.x + pr.w / k.length * i, w: pr.w / k.length - 1 }; }
+      if (el.parentElement.matches('.meter')) { const pr = L(el.parentElement.getBoundingClientRect()); sketch = { ...R, w: pr.w * .5, x: getComputedStyle(F).direction === 'rtl' ? pr.x + pr.w * .5 : R.x }; }
+      if (fill || all) details.push({ kind: 'shape', ...R, radius: rad, el, sketch });
+      else for (const [s, d] of [['Bottom', `M${R.x} ${R.y + R.h} H${R.x + R.w}`], ['Top', `M${R.x} ${R.y} H${R.x + R.w}`], ['Left', `M${R.x} ${R.y} V${R.y + R.h}`], ['Right', `M${R.x + R.w} ${R.y} V${R.y + R.h}`]])
+        if (side(cs, s)) details.push({ kind: 'path', d, transform: '', x: R.x, y: R.y, el });
+    }
+    for (const el of F.querySelectorAll('path,circle,ellipse,rect,line,polyline,polygon')) {
+      if (el.closest('defs,clipPath,mask,pattern') || !vis(el)) continue; const d = pathData(el), m = el.getScreenCTM(); if (!d || !m) continue;
+      const b = L(el.getBoundingClientRect());
+      details.push({ kind: 'path', d, sketch: el.matches(FLAT) ? flatten(d) : null, transform: `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e - o.left} ${m.f - o.top})`, x: b.x, y: b.y, el });
+    }
+    const w = document.createTreeWalker(F, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const raw = n.textContent, text = raw.trim(), p = n.parentElement; if (!text || !p || !vis(p)) continue;
+      const s0 = raw.indexOf(text), rg = document.createRange(); rg.setStart(n, s0); rg.setEnd(n, s0 + text.length); const r = rg.getBoundingClientRect(); if (r.width < 1) continue;
+      const cs = getComputedStyle(p), fig = p.matches(FIG) || p.closest(FIG);
+      details.push({ kind: 'text', text, sketch: fig ? zero(text) : null, type: Object.fromEntries(TYPE.map(k => [k, cs[k]])), rtl: cs.direction === 'rtl', el: p, ...L(r) });
+    }
+    return { frame: { w: F.offsetWidth, h: F.offsetHeight, radius: parseFloat(getComputedStyle(F).borderTopLeftRadius) || 0 }, items, details };
+  };
+
+  const schedule = (P, rand) => {
+    const { w: W, h: H } = P.frame, items = P.items, n = Math.max(1, items.length);
+    const rank = []; items.map((it, i) => ({ i, k: Math.round(it.y / 8) * 1e4 + it.x })).sort((a, b) => a.k - b.k).forEach(({ i }, r) => rank[i] = r);
+    const inside = (a, b) => a !== b && a.x >= b.x - 1 && a.y >= b.y - 1 && a.x + a.w <= b.x + b.w + 1 && a.y + a.h <= b.y + b.h + 1;
+    const top = items.filter(a => !items.some(b => inside(a, b)));
+    const left = Math.min(...items.map(i => i.x), W * .06), right = Math.max(...items.map(i => i.x + i.w), W * .94);
+    const bands = []; [...top].sort((a, b) => a.y - b.y).forEach(it => { const l = bands.at(-1); if (l && it.y <= l.y1 + 10) l.y1 = Math.max(l.y1, it.y + it.h); else bands.push({ y0: it.y, y1: it.y + it.h }); });
+    const blocks = bands.map((b, i) => ({ x: left - 4, y: b.y0 - 4, w: right - left + 8, h: b.y1 - b.y0 + 8, t: T.blocks + i * T.blockStep + rand() * 120, dur: T.blockDraw * (.7 + rand() * .6) }));
+    const uniq = v => v.sort((a, b) => a - b).filter((x, i, a) => i === 0 || x - a[i - 1] > 3), ext = 40;
+    const cols = uniq([0, left, ...[1, 2, 3].map(k => left + (right - left) * k / 4), right, W]), rows = uniq([0, ...bands.flatMap(b => [b.y0, b.y1]), H]);
+    const guides = [...cols.map(x => `M${x.toFixed(1)} ${-ext} V${H + ext}`), ...rows.map(y => `M${-ext} ${y.toFixed(1)} H${W + ext}`)].map(d => ({ d, t: rand() * T.guideSpread, dur: T.guideDraw * (.7 + rand() * .6) }));
+    const stagger = Math.min(T.itemStagger, Math.max(10, 1100 / n));
+    const itemAt = items.map((_, i) => Math.max(T.items, T.items + rank[i] * stagger + (rand() - .45) * T.itemJitter)), itemDraw = items.map(() => T.draw * (.6 + rand() * .8));
+    const ready = items.map((_, i) => itemAt[i] + itemDraw[i] + rand() * T.regionPause);
+    const has = (it, x, y) => x >= it.x - 2 && x <= it.x + it.w + 2 && y >= it.y - 2 && y <= it.y + it.h + 2;
+    const region = (x, y) => { let at = T.frame + T.frameDraw, best = Infinity, near = -1; items.forEach((it, i) => { if (has(it, x, y)) at = Math.max(at, ready[i]); const d = Math.abs(it.y + it.h / 2 - y) + Math.abs(it.x + it.w / 2 - x) * .25; if (d < best) { best = d; near = i; } }); return near >= 0 ? Math.max(at, ready[near] - 80) : at; };
+    const D = P.details, local = [], seen = new Map();
+    D.map((d, i) => ({ i, k: Math.round(d.y / 6) * 1e4 + d.x })).sort((a, b) => a.k - b.k).forEach(({ i }) => { const r = Math.round(region(D[i].x + 1, D[i].y + 1)), c = seen.get(r) || 0; local[i] = c; seen.set(r, c + 1); });
+    const detailAt = D.map((d, i) => { const lag = rand() < T.lateChance ? T.late * (.6 + rand() * .8) : 0; return Math.max(T.frame + 200, region(d.x + 1, d.y + 1) + Math.min(local[i], 40) * T.detailStep + (rand() - .4) * T.jitter + lag); });
+    const detailDraw = D.map(d => (d.kind === 'path' ? T.pathDraw : d.kind === 'text' ? Math.min(420, 120 + d.w * 1.4) : T.shapeDraw) * (.6 + rand() * .7));
+    const hatchOut = items.map((_, i) => ready[i] + 160);
+    const itemsEnd = items.reduce((m, _, i) => Math.max(m, itemAt[i] + itemDraw[i]), T.items);
+    const drawnAt = Math.max(D.reduce((m, t, i) => Math.max(m, detailAt[i] + detailDraw[i] * .6), itemsEnd * .9), T.frame + T.frameDraw);
+    const surfaceAt = T.frame + T.frameDraw * .6;
+    const boxDone = (x, y) => items.reduce((m, it, k) => has(it, x, y) ? Math.max(m, itemAt[k] + itemDraw[k]) : m, T.frame + T.frameDraw);
+    const own = D.map((d, i) => Math.max(surfaceAt + HIFI.surface, boxDone(d.x + 1, d.y + 1), detailAt[i] + detailDraw[i]));
+    const all = new Map(); D.forEach((d, i) => all.set(d.el, Math.max(all.get(d.el) || 0, own[i])));
+    const revealAt = D.map(d => all.get(d.el) + HIFI.beat * (.15 + rand() * .7)), revealDur = D.map(() => HIFI.fade * (.7 + rand() * .6));
+    const itemOut = items.map((it, i) => { let l = -1; D.forEach((d, k) => { if (has(it, d.x + 1, d.y + 1)) l = Math.max(l, revealAt[k]); }); return l >= 0 ? l + 40 : itemAt[i] + itemDraw[i] + HIFI.beat * (.5 + rand()); });
+    const lastReveal = revealAt.reduce((m, t, i) => Math.max(m, t + revealDur[i] * .6), surfaceAt);
+    const sorted = [...revealAt].sort((a, b) => a - b), mid = sorted[Math.floor(sorted.length / 2)] ?? surfaceAt, restAt = Math.max(mid, lastReveal - HIFI.rest * .5);
+    return { guides, blocks, itemAt, itemDraw, hatchOut, detailAt, detailDraw, surfaceAt, revealAt, revealDur, itemOut, guideOut: guides.map(() => mid + rand() * (restAt - mid)),
+      blockOut: blocks.map(() => mid + rand() * (restAt - mid)), restAt, drawnAt, end: Math.max(restAt + HIFI.rest + 260, lastReveal, ...itemOut.map(t => t + 520)) };
+  };
+
+  const KF = { draw: [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], fade: [{ opacity: 0 }, { opacity: 1 }], write: [{ clipPath: 'inset(-4px 100% -4px -2px)' }, { clipPath: 'inset(-4px -2px -4px -2px)' }] };
+  const KF_RTL = [{ clipPath: 'inset(-4px -2px -4px 100%)' }, { clipPath: 'inset(-4px -2px -4px -2px)' }];
+  const ERASE = { draw: [{ strokeDashoffset: 0 }, { strokeDashoffset: -1 }], wipe: [{ clipPath: 'inset(-3px -3px -3px -3px)' }, { clipPath: 'inset(-3px -3px -3px 100%)' }], wipeR: [{ clipPath: 'inset(-3px -3px -3px -3px)' }, { clipPath: 'inset(-3px 100% -3px -3px)' }] };
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+  const stroke = (e, a, t, d, out) => { e.dataset.a = a; e.dataset.t = Math.round(t); if (d) e.dataset.d = Math.round(d); if (out != null) e.dataset.out = Math.round(out); if (a === 'draw') { e.setAttribute('pathLength', 1); e.setAttribute('stroke-dasharray', 1); } return e; };
+  const rectAttrs = r => ({ x: r.x, y: r.y, width: Math.max(0, r.w), height: Math.max(0, r.h) });
+
+  let seq = 0;
+  const run = F => {
+    const P = measure(F), rand = rnd(Math.round(P.frame.w * 31 + P.frame.h * 17 + P.details.length * 7)), S = schedule(P, rand);
+    const { w: W, h: H, radius } = P.frame, uid = 'pl' + (++seq), rtl = getComputedStyle(F).direction === 'rtl';
+    const morph = P.details.some(d => d.sketch);
+    const pace = morph ? TEMPO * (MORPH.draw / S.drawnAt) : TEMPO;
+    const o = F.getBoundingClientRect(), ov = document.createElement('div'); ov.className = 'plot-ov'; ov.setAttribute('aria-hidden', 'true');
+    Object.assign(ov.style, { left: o.left + scrollX + 'px', top: o.top + scrollY + 'px', width: W + 'px', height: H + 'px' });
+    const svg = mk('svg', { fill: 'none', stroke: 'currentColor' }, ov), words = document.createElement('div'); words.className = 'pw'; ov.appendChild(words);
+    const defs = mk('defs', {}, svg);
+    const pat = mk('pattern', { id: uid + 'h', width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
+    mk('line', { x1: 0, y1: 0, x2: 0, y2: 5, stroke: 'currentColor', 'stroke-opacity': .22 }, pat);
+    const flt = mk('filter', { id: uid + 'g', filterUnits: 'userSpaceOnUse', x: -90, y: -90, width: W + 180, height: H + 180, 'color-interpolation-filters': 'sRGB' }, defs);
+    mk('feTurbulence', { type: 'fractalNoise', baseFrequency: .7, numOctaves: 2, seed: 7, result: 'grain' }, flt);
+    mk('feDisplacementMap', { in: 'SourceGraphic', in2: 'grain', scale: 1.8, xChannelSelector: 'R', yChannelSelector: 'G', result: 'w' }, flt);
+    mk('feColorMatrix', { in: 'grain', type: 'matrix', values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 0.15', result: 'wear' }, flt);
+    mk('feComposite', { in: 'w', in2: 'wear', operator: 'in' }, flt);
+    const g = mk('g', { filter: `url(#${uid}g)` }, svg);
+    S.guides.forEach((s, i) => stroke(mk('path', { d: s.d, 'stroke-opacity': .3, 'stroke-width': .8, 'data-guide': i }, g), 'draw', s.t, s.dur));
+    S.blocks.forEach((b, i) => stroke(mk('rect', { ...rectAttrs(b), 'stroke-opacity': .4, 'stroke-width': .9, 'data-block': i }, g), 'draw', b.t, b.dur));
+    const crop = [[0, 0, -1, -1], [W, 0, 1, -1], [W, H, 1, 1], [0, H, -1, 1]].map(([cx, cy, ox, oy]) => `M${cx + ox * 18} ${cy} H${cx + ox * 6} M${cx} ${cy + oy * 18} V${cy + oy * 6}`).join(' ');
+    stroke(mk('path', { d: crop, 'stroke-opacity': .6 }, g), 'fade', 0, 260);
+    stroke(mk('rect', { x: 0, y: 0, width: W, height: H, rx: radius, 'stroke-opacity': .75, 'stroke-width': 1.1 }, g), 'draw', T.frame, T.frameDraw);
+    stroke(mk('path', { d: `M0 -19 v9 M0 -14.5 H${W} M${W} -19 v9 M-19 0 h9 M-14.5 0 V${H} M-19 ${H} h9`, 'stroke-opacity': .6 }, g), 'draw', T.dims, 560);
+    const note = (x, y, txt, t) => { const s = document.createElement('span'); s.className = 'plot-note'; s.textContent = txt; s.style.left = x + 'px'; s.style.top = y + 'px'; s.dataset.a = 'fade'; s.dataset.t = Math.round(t); s.dataset.d = 300; words.appendChild(s); };
+    note(W / 2, -14.5, Math.round(W), T.dims + 300); note(-14.5, H / 2, Math.round(H), T.dims + 360);
+    P.items.forEach((it, i) => { const t = S.itemAt[i], gi = mk('g', { 'data-item': i }, g);
+      if (it.leaf && !it.text) stroke(mk('rect', { ...rectAttrs(it), rx: it.radius, fill: `url(#${uid}h)`, stroke: 'none' }, gi), 'fade', t + 200, 300, S.hatchOut[i]);
+      stroke(mk('rect', { ...rectAttrs(it), rx: it.radius, 'stroke-opacity': it.text ? .5 : .7 }, gi), 'draw', t, S.itemDraw[i]); });
+    P.details.forEach((d, i) => { const t = S.detailAt[i], dur = S.detailDraw[i];
+      if (d.kind === 'shape') { const r = d.sketch || d; stroke(mk('rect', { ...rectAttrs(r), rx: d.radius, 'stroke-opacity': .85, 'data-detail': i }, g), 'draw', t, dur); }
+      else if (d.kind === 'path') { const p = mk('path', { d: d.sketch || d.d, 'stroke-opacity': .9, 'stroke-width': 1.2, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke', 'data-detail': i }, g); if (d.transform) p.setAttribute('transform', d.transform); stroke(p, 'draw', t, dur); }
+      else { const s = document.createElement('span'); s.className = 'plot-words'; s.textContent = d.sketch || d.text; s.dataset.detail = i; s.dataset.rtl = d.rtl ? 1 : '';
+        Object.assign(s.style, d.type, { top: d.y + 'px', height: d.h + 'px', lineHeight: d.h + 'px' }); if (d.rtl) { s.style.right = (W - d.x - d.w) + 'px'; s.dir = 'rtl'; } else s.style.left = d.x + 'px';
+        s.dataset.a = 'write'; s.dataset.t = Math.round(t); s.dataset.d = Math.round(dur); words.appendChild(s); } });
+    document.body.appendChild(ov);
+
+    const runs = [];
+    const real = [F, ...new Set(P.details.map(d => d.el))];
+    real.forEach(el => runs.push(el.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1e9, fill: 'both' })));
+    F.classList.remove('plot-pending');
+    [...svg.querySelectorAll('[data-a]'), ...words.children].forEach(el => { const a = el.dataset.a, t = +el.dataset.t, d = +el.dataset.d || (a === 'draw' ? T.draw : 300);
+      runs.push(el.animate(a === 'write' && el.dataset.rtl ? KF_RTL : KF[a], { delay: t * pace, duration: d * pace, easing: a === 'fade' ? 'ease' : a === 'write' ? WRITE_EASE : EASE, fill: 'both' }));
+      if (el.dataset.out) runs.push(el.animate(ERASE.wipe, { delay: +el.dataset.out * pace, duration: 320 * pace, easing: ERASE_EASE, fill: 'forwards' })); });
+
+    const timers = [], frames = [];
+    const hifi = startAt => {
+      const first = Math.min(...S.revealAt), at = morph ? t => startAt + Math.max(0, (t - first) * TEMPO * .5) : t => t * TEMPO;
+      const show = (el, t, d) => runs.push(el.animate([{ opacity: 0 }, { opacity: 1 }], { delay: at(t), duration: d * TEMPO, easing: 'ease-out', fill: 'forwards' }));
+      const erased = new Set();
+      const erase = (root, t, spread = 90) => { const marks = [...(root.matches && root.matches('[data-a]') ? [root] : []), ...root.querySelectorAll('[data-a]')].filter(m => !erased.has(m) && !m.dataset.out);
+        marks.forEach((m, k) => { erased.add(m); const a = m.dataset.a, fr = a === 'draw' ? ERASE.draw : (m.dataset.rtl ? ERASE.wipeR : ERASE.wipe), dr = +m.dataset.d || HIFI.clear;
+          runs.push(m.animate(fr, { delay: at(t) + ((k * 37) % 7) * (spread / 7) * TEMPO, duration: Math.max(140, Math.min(420, dr * .6)) * TEMPO, easing: ERASE_EASE, fill: 'forwards' })); }); };
+      show(F, morph ? first - 200 : S.surfaceAt, HIFI.surface);
+      const arrive = new Map(); P.details.forEach((d, i) => { const p = arrive.get(d.el); if (!p || S.revealAt[i] > p.t) arrive.set(d.el, { t: S.revealAt[i], i }); });
+      arrive.forEach(({ t, i }, el) => show(el, t, S.revealDur[i]));
+      P.details.forEach((d, i) => { const t = arrive.get(d.el).t; ov.querySelectorAll(`[data-detail="${i}"]`).forEach(el => erase(el, t, 0)); });
+      P.items.forEach((_, i) => svg.querySelectorAll(`[data-item="${i}"]`).forEach(el => erase(el, S.itemOut[i])));
+      S.guides.forEach((_, i) => svg.querySelectorAll(`[data-guide="${i}"]`).forEach(el => erase(el, S.guideOut[i], 0)));
+      S.blocks.forEach((_, i) => svg.querySelectorAll(`[data-block="${i}"]`).forEach(el => erase(el, S.blockOut[i], 0)));
+      erase(svg, S.restAt, HIFI.rest * .6); erase(words, S.restAt, HIFI.rest * .6);
+      timers.push(setTimeout(stop, at(S.end) + 60));
+    };
+    // Morph: sketch geometry and zeroed figures move to the real ones, sweeping top to bottom, numbers counting up with their move.
+    const doMorph = () => { let end = 0; const counters = [];
+      const move = (el, from, to, y) => { const delay = Math.max(0, Math.min(1, y / H)) * MORPH.sweep * TEMPO; end = Math.max(end, delay + MORPH.move * TEMPO);
+        const r = el.animate([from, to], { delay, duration: MORPH.move * TEMPO, easing: MORPH.ease, fill: 'forwards' }); runs.push(r); return r; };
+      P.details.forEach((d, i) => { if (!d.sketch) return;
+        if (d.kind === 'shape') svg.querySelectorAll(`rect[data-detail="${i}"]`).forEach(r => move(r, { x: d.sketch.x + 'px', width: d.sketch.w + 'px' }, { x: d.x + 'px', width: d.w + 'px' }, d.y));
+        else if (d.kind === 'path') svg.querySelectorAll(`path[data-detail="${i}"]`).forEach(p => move(p, { d: `path("${d.sketch}")` }, { d: `path("${d.d}")` }, d.y));
+        else words.querySelectorAll(`[data-detail="${i}"]`).forEach(w => { const r = move(w, { opacity: 1 }, { opacity: 1 }, d.y); counters.push({ w, r, f: countUp(d.sketch, d.text) || (p => p < .5 ? d.sketch : d.text) }); }); });
+      const tick = () => { let moving = false; counters.forEach(({ w, r, f }) => { const p = r.effect.getComputedTiming().progress ?? (r.playState === 'finished' ? 1 : 0); w.textContent = f(p); moving = moving || p < 1; }); if (moving) frames.push(requestAnimationFrame(tick)); };
+      if (counters.length) frames.push(requestAnimationFrame(tick));
+      timers.push(setTimeout(() => hifi(0), Math.max(0, end - MORPH.move * MORPH.handoff * TEMPO)));
+    };
+    if (morph) timers.push(setTimeout(doMorph, S.drawnAt * pace)); else hifi(0);
+    function stop() { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); runs.forEach(r => r.cancel()); ov.remove(); F._plotStop = null; }
+    F._plotStop = stop;
+  };
+
+  let io, last = -Infinity;
+  const queue = F => { if (F._plotQueued) return; F._plotQueued = true; const now = performance.now(), lead = F.closest('.head,.tabs') ? 0 : LEAD;
+    const at = Math.max(now + lead, last + (F.closest('.head,.tabs') ? 120 : STAGGER)); last = at; F._plotT = setTimeout(() => run(F), at - now); };
+  const start = () => {
+    const frames = $$('[data-plot-frame]');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { frames.forEach(f => f.classList.remove('plot-pending')); return; }
+    io = new IntersectionObserver(es => { es.filter(e => e.isIntersecting).map(e => e.target).sort((a, b) => { const A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); const ky = Math.round(A.top / 60) - Math.round(B.top / 60);
+      return ky || (document.dir === 'rtl' || document.documentElement.dir === 'rtl' ? B.right - A.right : A.left - B.left); }).forEach(f => { io.unobserve(f); queue(f); }); }, { rootMargin: '0px 0px -8% 0px' });
+    frames.forEach(f => io.observe(f));
+    // Frames the reader scrolled past without seeing just appear: no sketch for what nobody watched.
+    const skip = () => frames.forEach(f => { if (!f._plotQueued && f.classList.contains('plot-pending') && f.getBoundingClientRect().bottom < 0) { io.unobserve(f); f._plotQueued = true; f.classList.remove('plot-pending'); } });
+    removeEventListener('scroll', Plot._skip || (() => {})); addEventListener('scroll', skip, { passive: true }); Plot._skip = skip;
+  };
+  const replay = () => { if (io) io.disconnect(); last = -Infinity;
+    $$('[data-plot-frame]').forEach(f => { clearTimeout(f._plotT); f._plotQueued = false; if (f._plotStop) f._plotStop(); f.classList.add('plot-pending'); });
+    lenis ? lenis.scrollTo(0, { immediate: true }) : scrollTo(0, 0); requestAnimationFrame(() => requestAnimationFrame(start)); };
+  const boot = () => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => requestAnimationFrame(() => requestAnimationFrame(start)));
+  const api = { boot, replay }; return api;
+})();
+
+const VALS = [85.1, 87.8, 90.3, 87.4, 89.7, 88.9, 80.1, 86.1, 87.2, 89.2, 87.4, 87.5, 89.2, 87.7, 84.1, 88.1, 90.2, 91.8, 89.9, 89.0, 88.4, 83.8, 91.3, 88.5, 87.7, 87.6, 88.6, 87.6, 84.4, 83.5];
+const dateOf = i => new Date(2026, 9, 31 + i);
+const fmtD = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+/* section tabs */
+const tablist = $('.tabs'); const tabs = $$('.tab', tablist); const moveInd = tabIndicator(tablist, '[aria-selected=true]');
+const pick = t => { tabs.forEach(b => b.setAttribute('aria-selected', b === t)); moveInd(); };
+let lock = 0;
+tabs.forEach(t => t.addEventListener('click', () => { pick(t); lock = Date.now(); const id = t.dataset.to; if (id === 'top') { lenis ? lenis.scrollTo(0) : scrollTo({ top: 0, behavior: 'smooth' }); } else scrollToEl(document.getElementById(id)); }));
+const spy = new IntersectionObserver(es => { if (Date.now() - lock < 1200 || scrollY < 120) return; es.forEach(e => { if (e.isIntersecting) { const t = tabs.find(b => b.dataset.to === e.target.id); if (t) pick(t); } }); }, { rootMargin: '-30% 0px -60% 0px' });
+['workforce', 'attendance', 'payroll'].forEach(id => spy.observe(document.getElementById(id)));
+addEventListener('scroll', () => { if (scrollY < 40 && Date.now() - lock > 1200) pick(tabs[0]); }, { passive: true });
+
+/* attendance chart, drawn at real pixel size */
+const fig = $('#fig'), svg = $('#chart');
+let n = 30, drawnIn = false, hoverI = null;
+const lo = 76, hi = 92;
+const path = p => { let d = `M${p[0][0]},${p[0][1]}`; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+  d += ` C${b[0] + (c[0] - a[0]) / 6},${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6},${c[1] - (e[1] - b[1]) / 6} ${c[0]},${c[1]}`; } return d; };
+const draw = () => {
+  const W = fig.clientWidth, H = fig.clientHeight, R = W < 520 ? 0 : 44, B = 24, cw = W - R, chh = H - B;
+  const data = VALS.slice(-n), off = VALS.length - n;
+  const y = v => chh - (v - lo) / (hi - lo) * chh, x = i => i / (data.length - 1) * cw;
+  const pts = data.map((v, i) => [+x(i).toFixed(1), +y(v).toFixed(1)]);
+  const d = path(pts);
+  const avg = data.reduce((a, b) => a + b, 0) / data.length;
+  $('#avg-l').textContent = `${n}-day average ${avg.toFixed(1)}%`;
+  $('#rng-l').textContent = `${fmtD(dateOf(off))} – ${fmtD(dateOf(VALS.length - 1))}`;
+  const grid = [80, 84, 88, 92].map(g => `<line x1="0" x2="${cw}" y1="${y(g)}" y2="${y(g)}" stroke="rgba(22,24,29,.07)"/>` + (R ? `<text x="${W}" y="${y(g) + 4}" text-anchor="end" font-family="Geist Mono, monospace" font-size="11" fill="#6E727A">${g}%</text>` : '')).join('');
+  const ticks = [0, .25, .5, .75, 1].map((f, k) => { const i = Math.round(f * (data.length - 1)); const lab = k === 4 ? 'Today' : fmtD(dateOf(off + i));
+    return (W < 520 && k % 2) ? '' : `<text x="${x(i)}" y="${H - 4}" text-anchor="${k === 0 ? 'start' : k === 4 ? 'end' : 'middle'}" font-family="Geist Mono, monospace" font-size="11" fill="${k === 4 ? '#16181D' : '#6E727A'}">${lab}</text>`; }).join('');
+  const last = pts[pts.length - 1];
+  svg.innerHTML = `<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F7BC4" stop-opacity=".22"/><stop offset="1" stop-color="#4F7BC4" stop-opacity="0"/></linearGradient>
+    <clipPath id="cl"><rect id="clr" x="-4" y="-10" height="${H + 20}" width="${drawnIn || reduce ? cw + 8 : 0}"/></clipPath></defs>${grid}
+    <line x1="0" x2="${cw}" y1="${y(avg)}" y2="${y(avg)}" stroke="#16181D" stroke-opacity=".45" stroke-dasharray="3 4"/>
+    <g clip-path="url(#cl)"><path d="${d} L${cw},${chh} L0,${chh} Z" fill="url(#fa)"/><path d="${d}" fill="none" stroke="#4F7BC4" stroke-width="2" stroke-linejoin="round"/></g>
+    <line id="xh" x1="0" x2="0" y1="0" y2="${chh}" stroke="rgba(22,24,29,.18)" opacity="0"/>
+    <circle id="pt" cx="${last[0]}" cy="${last[1]}" r="4.5" fill="#fff" stroke="#3D5F99" stroke-width="2"/>${ticks}`;
+  fig._m = { pts, data, off, cw, chh };
+};
+const ro = new ResizeObserver(draw); ro.observe(fig);
+const reveal = () => { if (reduce) return; const r = $('#clr'); const cw = fig._m.cw + 8; const t0 = performance.now();
+  const s = t => { const p = Math.max(0, Math.min(1, (t - t0) / 1000)); r.setAttribute('width', cw * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(s); else drawnIn = true; }; requestAnimationFrame(s); };
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { reveal(); o.disconnect(); } }, { threshold: .35 }).observe(fig);
+$$('[data-range]').forEach(b => b.addEventListener('click', () => { n = +b.dataset.range; $$('[data-range]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawnIn = false; draw(); reveal(); }));
+fig.addEventListener('mousemove', e => { const m = fig._m; if (!m) return; const r = fig.getBoundingClientRect(); const i = Math.max(0, Math.min(m.data.length - 1, Math.round((e.clientX - r.left) / m.cw * (m.data.length - 1))));
+  const [px, py] = m.pts[i]; const xh = $('#xh'), pt = $('#pt'); xh.setAttribute('x1', px); xh.setAttribute('x2', px); xh.setAttribute('opacity', 1); pt.setAttribute('cx', px); pt.setAttribute('cy', py);
+  showTip(`${fmtD(dateOf(m.off + i))} · ${m.data[i].toFixed(1)}% present`, r.left + px, r.top + py); });
+fig.addEventListener('mouseleave', () => { hideTip(); const m = fig._m; const l = m.pts[m.pts.length - 1]; $('#xh').setAttribute('opacity', 0); $('#pt').setAttribute('cx', l[0]); $('#pt').setAttribute('cy', l[1]); });
+
+/* approvals */
+$$('[data-approve]').forEach(b => b.addEventListener('click', () => {
+  const tr = b.closest('tr'), st = tr.querySelector('.st'), id = tr.cells[0].textContent;
+  const set = ok => { st.className = 'st ' + (ok ? 'ok' : 'req'); st.lastChild.textContent = ok ? 'Approved' : 'Requested'; b.disabled = ok; b.textContent = ok ? 'Approved' : 'Approve'; };
+  set(true); say(`${id} approved`, () => set(false));
+}));
+$$('[data-review]').forEach(b => b.addEventListener('click', () => location.href = 'requests.html'));
+
+window.preloadDone.then(Plot.boot);
+$('#plot-replay').addEventListener('click', Plot.replay);
+
+I18N.start();
+}
+</script>
+<script id="mt-js">
+(function(){
+  var $ = function(q, r){ return (r || document).querySelector(q); }, $$ = function(q, r){ return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
+  var ar = false; try { ar = localStorage.getItem('origin-lang') === 'ar'; } catch (e) {}
+  var A = function(en, a){ return ar ? a : en; };
+  var prio = 'Normal';
+  $$('.mtprio button').forEach(function(b){ b.addEventListener('click', function(){ prio = b.dataset.p; $$('.mtprio button').forEach(function(x){ var on = x === b; x.setAttribute('aria-pressed', on); x.setAttribute('aria-checked', on); }); }); });
+  $$('#m-mtlist .seg [data-g]').forEach(function(b){ b.addEventListener('click', function(){ $$('#m-mtlist .seg [data-g]').forEach(function(x){ x.setAttribute('aria-selected', x === b); }); $$('#mt-list .mtrow').forEach(function(r){ r.classList.toggle('hide', r.dataset.g !== b.dataset.g); }); }); });
+  $$('#mt-list .mtrow').forEach(function(r){ r.classList.toggle('hide', r.dataset.g !== 'open'); });
+  var opener = $('#maintenance [data-open="mtnew"]');
+  $('#mt-list-new').addEventListener('click', function(){ var c = $('#m-mtlist [data-close]'); c && c.click(); setTimeout(function(){ opener && opener.click(); }, 220); });
+  var n = 2042, what = $('#mt-what'), err = $('#mt-err');
+  what.addEventListener('input', function(){ what.removeAttribute('aria-invalid'); err.textContent = ''; });
+  var PC = { Critical: 'var(--bad)', High: 'var(--warn)', Normal: '#C9B48A', Low: '#A8ABB0' };
+  var esc = function(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+  $('#mt-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var t = what.value.trim();
+    if (!t) { what.setAttribute('aria-invalid', 'true'); err.textContent = A('Describe the issue in a few words', 'صف المشكلة بكلمات قليلة'); what.focus(); return; }
+    var ref = 'MR-' + (n++), room = $('#mt-room').value.trim(), loc = $('#mt-loc').value, place = esc((room ? room + ' · ' : '') + loc);
+    var icon = '<span class="rico"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>';
+    var st = '<span class="st new"><i></i><span>' + A('Reported', 'تم الإبلاغ') + '</span></span>';
+    var mine = $('#mt-mine'); mine.insertAdjacentHTML('afterbegin', '<li class="li">' + icon + '<div class="t"><b>' + esc(t) + '</b><small>' + place + '</small></div>' + st + '</li>');
+    while (mine.children.length > 3) mine.removeChild(mine.lastElementChild);
+    $('#mt-list').insertAdjacentHTML('afterbegin', '<li class="mtrow" data-g="open">' + icon + '<div class="t"><div class="mtrh"><b>' + esc(t) + '</b><span class="mono when">' + ref + '</span></div><small>' + place + '</small><div class="mtmeta">' + st + '<span class="tag"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:' + PC[prio] + ';margin-inline-end:6px"></i>' + A(prio, { Low: 'منخفضة', Normal: 'عادية', High: 'عالية', Critical: 'حرجة' }[prio]) + '</span><span class="when">' + A('Reported just now', 'أُبلغ عنه الآن') + '</span></div><div class="mtsteps"><i style="background:var(--ink)"></i><i style="background:var(--step2)"></i><i style="background:var(--step2)"></i><i style="background:var(--step2)"></i></div></div></li>');
+    var c = +$('#mt-mine-n').textContent + 1; $('#mt-mine-n').textContent = c; $('#mt-open-n').textContent = c;
+    this.reset(); prio = 'Normal'; $$('.mtprio button').forEach(function(x){ var on = x.dataset.p === 'Normal'; x.setAttribute('aria-pressed', on); x.setAttribute('aria-checked', on); });
+    var cl = $('#m-mtnew [data-close]'); cl && cl.click();
+    var toast = $('body > .toast');
+    if (toast) { toast.querySelector('span').textContent = ref + A(' sent to Technical Services', ' أُرسل إلى الخدمات الفنية'); var u = toast.querySelector('button'); if (u) u.hidden = true; toast.classList.add('on'); clearTimeout(window.__mtT); window.__mtT = setTimeout(function(){ toast.classList.remove('on'); }, 3600); }
+  });
+})();
+</script></body>
+</html>

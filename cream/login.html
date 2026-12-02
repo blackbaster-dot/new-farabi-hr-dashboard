@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Farabi HR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Caveat:wght@500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@600;700&family=Aref+Ruqaa+Ink:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f4f2ee;--card:#fff;--fill:#f3f2ef;--fill-2:#f7f6f3;
+  --ink:#14161c;--ink-2:#374151;--ink-3:#4b5563;--ink-4:#6b7280;--ink-5:#9aa0a8;
+  --line-control:#e3e0da;--line-card:#e8e5df;--line-row:#f0eeea;--line-strong:#d6d2ca;
+  --ok:#0f766e;--ok-bg:#e8f5ee;--bad:#b42318;--bad-bg:#fdf0ee;--warn:#8a5a00;--warn-bg:#fdf3dc;
+  --blue:#3b6fe0;--teal:#0f8a7a;--purple:#7c4ddb;--orange:#e8590c;
+  --ui:'Bricolage Grotesque',system-ui,sans-serif;--head:'Newsreader',Georgia,serif;--hand:'Caveat',cursive;
+  --dark:linear-gradient(180deg,#4a4a52 0%,#1b1b20 52%,#0d0d11 100%);
+}
+html[dir=rtl]{--ui:'IBM Plex Sans Arabic','Bricolage Grotesque',sans-serif;--head:'Noto Naskh Arabic','Newsreader',serif;--hand:'Aref Ruqaa Ink','Caveat',cursive}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--canvas);color:var(--ink);font:400 14px/1.45 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+.page{min-height:100%;display:grid;grid-template-columns:minmax(420px,560px) 1fr;gap:16px;padding:16px;transition:opacity .4s,transform .4s}
+.page.leaving{opacity:0;transform:scale(.985)}
+
+/* ---------- form side ---------- */
+.side{display:flex;flex-direction:column;padding:16px 40px 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.mark{width:44px;height:44px;border-radius:14px;background:var(--dark);display:grid;place-items:center;color:#fff;font:700 22px/1 'Noto Naskh Arabic',serif;box-shadow:0 1px 2px rgba(10,10,13,.3),inset 0 1px 0 rgba(255,255,255,.14);padding-bottom:4px}
+.brand-t{display:flex;flex-direction:column;line-height:1.1}
+.brand-ar{font:700 18px/1.2 'Noto Naskh Arabic',serif}
+.brand-en{font:600 10.5px/1.3 'Bricolage Grotesque',sans-serif;letter-spacing:1.6px;color:var(--ink-4);text-transform:uppercase}
+.lang{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--line-control);background:var(--card);border-radius:10px;cursor:pointer;font-weight:600;font-size:13px;box-shadow:0 1px 1px rgba(20,22,28,.03)}
+.lang:hover{background:#faf8f5}
+.lang .ar{font-family:'IBM Plex Sans Arabic',sans-serif}
+
+.form-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:400px;width:100%;margin:0 auto;padding:40px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:12px;color:var(--ink-4);margin-bottom:14px}
+.eyebrow i{width:7px;height:7px;border-radius:3px;background:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+h1{font:500 40px/1.08 var(--head);letter-spacing:-.8px;margin-bottom:10px}
+html[dir=rtl] h1{font-weight:700;font-size:34px;letter-spacing:0;line-height:1.35}
+.sub{color:var(--ink-4);font-size:14.5px;margin-bottom:32px;max-width:340px}
+
+.field{margin-bottom:18px}
+.label{display:flex;align-items:center;gap:4px;font-weight:600;font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.label b{color:var(--bad);font-weight:600}
+.ctl{position:relative;display:flex;align-items:center;height:46px;border:1px solid var(--line-control);border-radius:12px;background:var(--card);transition:border-color .15s,box-shadow .15s}
+.ctl:hover{border-color:var(--line-strong)}
+.ctl:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(20,22,28,.07)}
+.ctl.err{border-color:var(--bad);box-shadow:0 0 0 4px var(--bad-bg)}
+.ctl svg.lead{position:absolute;inset-inline-start:14px;color:var(--ink-5);pointer-events:none}
+.ctl input{flex:1;height:100%;border:0;outline:0;background:transparent;padding:0 14px 0 42px;font-size:14.5px;border-radius:12px;min-width:0}
+html[dir=rtl] .ctl input{padding:0 42px 0 14px}
+.ctl input::placeholder{color:var(--ink-5)}
+.ctl input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:var(--ink)}
+.eye{width:40px;height:40px;margin-inline-end:3px;border:0;background:transparent;border-radius:9px;display:grid;place-items:center;color:var(--ink-4);cursor:pointer}
+.eye:hover{background:var(--fill);color:var(--ink)}
+.eye:focus-visible,.lang:focus-visible,.link:focus-visible,.btn:focus-visible,.check input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.msg{display:none;align-items:center;gap:6px;margin-top:7px;font-size:12.5px;font-weight:500;color:var(--bad)}
+.msg.show{display:flex}
+.msg.caps{color:var(--warn)}
+
+.row{display:flex;align-items:center;justify-content:space-between;margin:4px 0 26px}
+.check{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;color:var(--ink-3);user-select:none}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.check span{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line-strong);background:#fff;display:grid;place-items:center;transition:.15s}
+.check span svg{opacity:0;transform:scale(.6);transition:.15s}
+.check input:checked+span{background:var(--ink);border-color:var(--ink)}
+.check input:checked+span svg{opacity:1;transform:none}
+.link{border:0;background:none;padding:2px 0;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
+.link:hover{text-decoration-color:var(--ink)}
+
+.btn{position:relative;width:100%;height:48px;border-radius:12px;border:1px solid #0a0a0d;background:var(--dark);color:#fff;font-weight:600;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 1px 2px rgba(10,10,13,.3),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .1s,filter .15s;overflow:hidden}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(1px)}
+.btn .arrow{transition:transform .2s}
+.btn:hover .arrow{transform:translateX(3px)}
+html[dir=rtl] .btn .arrow{transform:scaleX(-1)}
+html[dir=rtl] .btn:hover .arrow{transform:scaleX(-1) translateX(3px)}
+.btn .spin{display:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .7s linear infinite}
+.btn.loading .spin{display:block}.btn.loading .arrow{display:none}
+.btn.done{background:var(--ok);border-color:#0b5f58}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.alt{margin-top:22px;display:flex;align-items:center;gap:10px;color:var(--ink-4);font-size:13px}
+.alt kbd{font:600 11.5px/1 var(--ui);border:1px solid var(--line-control);border-bottom-width:2px;background:var(--fill-2);border-radius:6px;padding:4px 6px;color:var(--ink-3)}
+
+.view{display:none}.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.sent{display:none;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--ok-bg);color:var(--ok);font-weight:500;font-size:13.5px;gap:10px;align-items:flex-start}
+.sent.show{display:flex}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:22px}
+html[dir=rtl] .back svg{transform:scaleX(-1)}
+
+.foot{display:flex;justify-content:space-between;gap:12px;color:var(--ink-5);font-size:12px}
+
+/* ---------- visual side ---------- */
+.stage{position:relative;border-radius:28px;background:#fff;border:1px solid var(--line-card);overflow:hidden;min-height:620px;
+  background-image:radial-gradient(circle,#ebe8e1 1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 55%,transparent 40%,rgba(255,255,255,.95) 100%);pointer-events:none}
+.stage-top{position:absolute;inset:24px 28px auto 28px;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
+.clock{display:flex;flex-direction:column;gap:2px}
+.clock .t{font:500 30px/1 var(--head);letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+html[dir=rtl] .clock .t{font-family:'Newsreader',serif}
+.clock .d{font-size:12.5px;color:var(--ink-4);font-weight:500}
+.live{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--line-control);background:#fff;font-size:12px;font-weight:600;color:var(--ink-3)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);position:relative}
+.live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--ok);opacity:0;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{opacity:.7;transform:scale(.5)}100%{opacity:0;transform:scale(1.6)}}
+
+.bld{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.bld svg{width:min(80%,660px);height:auto;max-height:78%;overflow:visible;margin-top:-10px}
+.fl{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .6s;cursor:pointer}
+.fl.pre{opacity:0;transform:translateY(-60px)}
+.person{transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.person.pre{opacity:0;transform:translateY(-8px)}
+.flabel{font:600 12.5px var(--ui);fill:var(--ink)}
+.fnum{font:500 12px var(--ui);fill:var(--ink-4)}
+
+.card{position:absolute;z-index:3;background:#fff;border:1px solid var(--line-card);border-radius:18px;box-shadow:0 18px 40px -18px rgba(20,22,28,.22),0 1px 2px rgba(20,22,28,.04);padding:14px 16px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.card.on{opacity:1;transform:none}
+.c-present{left:28px;bottom:96px;width:226px}
+html[dir=rtl] .c-present{left:auto;right:28px}
+.c-present .k{font-size:12px;color:var(--ink-4);font-weight:500}
+.c-present .v{font:500 30px/1.1 var(--head);letter-spacing:-.5px;margin:4px 0 8px;font-family:'Newsreader',serif}
+.c-present .bar{height:6px;border-radius:3px;background:var(--fill);overflow:hidden}
+.c-present .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--ok);transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s}
+.c-present .s{font-size:12px;color:var(--ink-4);margin-top:7px}
+.c-ok{right:28px;bottom:96px;width:300px;display:flex;gap:12px;align-items:flex-start}
+html[dir=rtl] .c-ok{right:auto;left:28px}
+.c-ok .ic{flex:none;width:34px;height:34px;border-radius:11px;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center}
+.c-ok b{display:block;font-weight:600;font-size:13.5px}
+.c-ok span{font-size:12.5px;color:var(--ink-4)}
+.c-ok .tm{margin-inline-start:auto;font-size:11.5px;color:var(--ink-5);white-space:nowrap}
+.note{position:absolute;z-index:3;right:9%;top:132px;font:600 25px/1 var(--hand);color:var(--ink-2);transform:rotate(-4deg);opacity:0;transition:opacity .8s 2.4s}
+html[dir=rtl] .note{right:auto;left:13%;font-size:24px;transform:rotate(3deg)}
+.note.on{opacity:1}
+.note svg{position:absolute;right:100%;top:-30px;margin-right:4px}
+html[dir=rtl] .note svg{right:auto;left:100%;margin:0 0 0 4px;transform:scaleX(-1)}
+.strip{position:absolute;z-index:3;left:28px;right:28px;bottom:22px;display:flex;gap:28px;padding-top:16px;border-top:1px solid var(--line-row);font-size:12.5px;color:var(--ink-4)}
+.strip b{color:var(--ink);font-weight:600;margin-inline-end:5px;font-variant-numeric:tabular-nums}
+
+@media (max-width:1100px){.c-ok{display:none}}
+@media (max-width:900px){
+  .page{grid-template-columns:1fr;padding:12px}
+  .side{padding:8px 4px 16px}
+  .stage{min-height:300px}
+  .alt{display:none}
+  .form-wrap{padding:28px 0 32px}
+  #bld text{display:none}
+  .c-present,.note,.strip{display:none}
+  .bld svg{width:70%;margin-top:40px}
+  h1{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!--FPL-->
+<style id="fpl-css">
+#fpl{position:fixed;inset:0;z-index:2147483000;background:#f4f2ee;display:grid;place-items:center;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#14161c;
+  background-image:radial-gradient(circle,#e6e2da 1px,transparent 1.2px);background-size:22px 22px;transition:clip-path .75s cubic-bezier(.7,0,.2,1),opacity .4s .5s;clip-path:circle(150% at 50% 46%)}
+#fpl::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 50% 46%,transparent 30%,#f4f2ee 95%);pointer-events:none}
+#fpl.out{clip-path:circle(0% at 50% 46%);opacity:0}
+#fpl .w{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+#fpl.out .w{transform:translateY(-24px) scale(1.08)}
+#fpl svg.b{width:250px;height:auto;overflow:visible}
+#fpl .sl{transform:translateY(-140px);opacity:0}
+#fpl.go .sl{animation:fplDrop var(--d,.55s) cubic-bezier(.3,1.35,.5,1) forwards;animation-delay:var(--t)}
+@keyframes fplDrop{0%{transform:translateY(-140px);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
+#fpl .pp{opacity:0;transform:translateY(-6px)}
+#fpl.go .pp{animation:fplPop .35s cubic-bezier(.3,1.8,.5,1) forwards;animation-delay:var(--t)}
+@keyframes fplPop{to{opacity:1;transform:none}}
+#fpl .sh{transform-origin:center;transform:scale(.4);opacity:0}
+#fpl.go .sh{animation:fplSh .9s ease forwards}
+@keyframes fplSh{to{transform:none;opacity:1}}
+#fpl .bob{animation:fplBob 2.6s ease-in-out infinite 1.6s}
+@keyframes fplBob{50%{transform:translateY(-5px)}}
+#fpl .brand{margin-top:26px;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(6px);transition:.5s .25s}
+#fpl.go .brand{opacity:1;transform:none}
+#fpl .mk{width:30px;height:30px;border-radius:10px;background:linear-gradient(180deg,#4a4a52,#1b1b20 52%,#0d0d11);color:#fff;display:grid;place-items:center;font:700 15px/1 'Noto Naskh Arabic',serif;padding-bottom:3px}
+#fpl .nm{font:700 17px/1 'Noto Naskh Arabic',serif}
+#fpl .en{font-weight:600;font-size:10px;letter-spacing:1.6px;color:#6b7280;text-transform:uppercase;margin-inline-start:2px}
+#fpl .st{margin-top:18px;height:28px;position:relative;width:320px;text-align:center;overflow:hidden}
+#fpl .st span{position:absolute;inset:0;font:600 22px/28px 'Caveat',cursive;color:#374151;transition:transform .45s cubic-bezier(.3,1,.4,1),opacity .35s;transform:translateY(100%);opacity:0}
+html[dir=rtl] #fpl .st span{font:400 19px/28px 'Aref Ruqaa Ink','Caveat',serif}
+#fpl .st span.on{transform:none;opacity:1}
+#fpl .st span.gone{transform:translateY(-100%);opacity:0}
+#fpl .pr{margin-top:14px;display:flex;align-items:center;gap:12px;width:220px}
+#fpl .tr{flex:1;height:3px;border-radius:2px;background:#e6e2da;overflow:hidden}
+#fpl .tr i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#e8590c,#7c4ddb,#0f8a7a,#3b6fe0)}
+#fpl .pc{font:500 12px/1 'Bricolage Grotesque',sans-serif;color:#6b7280;font-variant-numeric:tabular-nums;min-width:32px;text-align:end}
+#fpl.quick .brand,#fpl.quick .st{display:none}
+#fpl.quick svg.b{width:120px}
+@media (prefers-reduced-motion:reduce){#fpl{display:none}}
+</style>
+<div id="fpl" aria-hidden="true"><div class="w">
+<svg class="b" id="fpl-b" viewBox="0 0 300 340"></svg>
+<div class="brand"><span class="mk">ف</span><span class="nm">الفارابي</span><span class="en">Farabi HR</span></div>
+<div class="st" id="fpl-st"></div>
+<div class="pr"><span class="tr"><i id="fpl-bar"></i></span><span class="pc" id="fpl-pc">0%</span></div>
+</div></div>
+<script>
+(function(){
+var root=document.getElementById('fpl');if(!root)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){root.remove();return}
+var ss={};try{ss=sessionStorage}catch(e){}
+var full=!(ss.getItem&&ss.getItem('farabiBooted'));try{ss.setItem('farabiBooted','1')}catch(e){}
+var ar=false;try{ar=localStorage.getItem('farabiLang')==='ar'}catch(e){}
+if(!full)root.classList.add('quick');
+var K=full?1:.35;
+// isometric stack
+var svg=document.getElementById('fpl-b'),NS='http://www.w3.org/2000/svg',W=6,D=4,H=1.7,T=.32,s=22,C=.866,OX=150-((W-D)*C*s)/2,OY=209;
+function P(x,y,z){return[OX+(x-y)*C*s,OY+(x+y)*.5*s-z*s]}
+function pts(a){return a.map(function(p){return P(p[0],p[1],p[2]).map(function(v){return v.toFixed(1)}).join(',')}).join(' ')}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function sh(h,a){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return'rgb('+Math.round(r+(255-r)*a)+','+Math.round(g+(255-g)*a)+','+Math.round(b+(255-b)*a)+')'}
+el('ellipse',{cx:P(W/2,D/2,0)[0],cy:P(W/2,D/2,0)[1]+4,rx:100,ry:36,fill:'#14161c','fill-opacity':.08,class:'sh'});
+var bob=el('g',{class:'bob'});
+var COL=['#e8590c','#7c4ddb','#0f8a7a','#3b6fe0',null];
+COL.forEach(function(c,i){var z=i*H,g=el('g',{class:'sl'},bob);g.style.setProperty('--t',(i*.17*K)+'s');g.style.setProperty('--d',(.55*Math.max(K,.6))+'s');
+ var roof=!c;
+ if(!roof){el('polygon',{points:pts([[0,0,z+T],[W,0,z+T],[W,0,z+H],[0,0,z+H]]),fill:sh(c,.88),opacity:.7,stroke:sh(c,.55),'stroke-width':.7},g);
+  el('polygon',{points:pts([[0,0,z+T],[0,D,z+T],[0,D,z+H],[0,0,z+H]]),fill:sh(c,.84),opacity:.7,stroke:sh(c,.55),'stroke-width':.7},g);}
+ el('polygon',{points:pts([[0,D,z],[W,D,z],[W,D,z+T],[0,D,z+T]]),fill:roof?'#d9d5cd':sh(c,.12)},g);
+ el('polygon',{points:pts([[W,0,z],[W,D,z],[W,D,z+T],[W,0,z+T]]),fill:roof?'#cbc6bc':c},g);
+ el('polygon',{points:pts([[0,0,z+T],[W,0,z+T],[W,D,z+T],[0,D,z+T]]),fill:roof?'#fbfaf8':'#fdfcfb',stroke:'#e3e0da','stroke-width':.8},g);
+ if(!roof){for(var k=0;k<5;k++){var x=.9+k*1.1,y=1.2+(k%2)*1.5,p=P(x,y,z+T),pp=el('g',{class:'pp'},g),hh=9+(k*3+i)%3*1.6;pp.style.setProperty('--t',(.45*K+i*.17*K+k*.05)+'s');
+   var open=(k+i)%4===3;
+   if(open){el('rect',{x:p[0]-2.4,y:p[1]-hh,width:4.8,height:hh,rx:2.4,fill:'none',stroke:c,'stroke-width':.9,'stroke-dasharray':'1.6 1.4'},pp)}
+   else{el('rect',{x:p[0]-2.4,y:p[1]-hh,width:4.8,height:hh,rx:2.4,fill:c},pp);el('circle',{cx:p[0],cy:p[1]-hh-2.8,r:2.2,fill:'#2b2f38'},pp)}}}
+});
+// status lines
+var L=ar?['نفتح الطوابق…','نعدّ 1,472 موظفًا…','نراجع 18 طلبًا بانتظار الموافقة…','نجهّز لوحة التحكم…']:['opening the floors…','counting 1,472 people…','checking 18 approvals…','setting out your dashboard…'];
+var st=document.getElementById('fpl-st'),spans=L.map(function(t){var e=document.createElement('span');e.textContent=t;st.appendChild(e);return e}),si=0;
+if(full){spans[0].classList.add('on');var iv=setInterval(function(){if(si>=spans.length-1){clearInterval(iv);return}spans[si].classList.remove('on');spans[si].classList.add('gone');si++;spans[si].classList.add('on')},560)}
+requestAnimationFrame(function(){root.classList.add('go')});
+// progress
+var MIN=full?2300:650,t0=performance.now(),loaded=document.readyState==='complete',done=false,bar=document.getElementById('fpl-bar'),pc=document.getElementById('fpl-pc');
+window.addEventListener('load',function(){loaded=true});setTimeout(function(){loaded=true},6000);
+(function f(n){var k=Math.min(1,(n-t0)/MIN),e=1-Math.pow(1-k,2.2),v=loaded?e:Math.min(e,.9);bar.style.width=(v*100)+'%';pc.textContent=Math.round(v*100)+'%';
+ if(k>=1&&loaded&&!done){done=true;setTimeout(function(){root.classList.add('out');setTimeout(function(){root.remove()},1000)},full?220:60);return}
+ if(!done)requestAnimationFrame(f)})(t0);
+})();
+</script>
+<!--/FPL-->
+
+<div class="page" id="page">
+  <section class="side">
+    <div class="top">
+      <a class="brand" href="../index.html" aria-label="Farabi HR">
+        <span class="mark">ف</span>
+        <span class="brand-t"><span class="brand-ar">الفارابي</span><span class="brand-en">Farabi · Since 1990</span></span>
+      </a>
+      <button class="lang" id="lang" type="button" aria-label="Language">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c1 4 3 7 7 9M12 5c-1 4-3 7-7 9M14 20l4-9 4 9M15.3 17h5.4"/></svg>
+        <span id="langTxt" class="ar">عربي</span>
+      </button>
+    </div>
+
+    <div class="form-wrap">
+      <!-- sign in -->
+      <div class="view on" id="vLogin">
+        <div class="eyebrow"><i></i><span data-i="eyebrow">Please sign in</span></div>
+        <h1 data-i="title">Sign in to Farabi HR</h1>
+        <p class="sub" data-i="sub">People, requests and payroll for every Farabi branch, in one place</p>
+        <form id="fLogin" novalidate>
+          <div class="field">
+            <label class="label" for="email"><span data-i="email">Email</span><b aria-hidden="true">*</b></label>
+            <div class="ctl" id="cEmail">
+              <svg class="lead" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+              <input id="email" type="email" autocomplete="username" placeholder="name@farabiclinics.com" required aria-describedby="eEmail">
+            </div>
+            <div class="msg" id="eEmail" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span></span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="pw"><span data-i="password">Password</span><b aria-hidden="true">*</b></label>
+            <div class="ctl" id="cPw">
+              <svg class="lead" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input id="pw" type="password" autocomplete="current-password" data-ph="pwph" placeholder="Enter your password" required aria-describedby="ePw">
+              <button class="eye" id="eye" type="button" aria-label="Show password" aria-pressed="false">
+                <svg id="eyeOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="eyeOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+              </button>
+            </div>
+            <div class="msg" id="ePw" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span></span></div>
+            <div class="msg caps" id="caps"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l7 8h-4v4H9v-4H5zM9 20h6"/></svg><span data-i="caps">Caps Lock is on</span></div>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="remember"><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><em style="font-style:normal" data-i="remember">Remember me</em></label>
+            <button class="link" type="button" id="toForgot" data-i="forgot">Forgot?</button>
+          </div>
+          <button class="btn" id="go" type="submit"><span id="goTxt" data-i="login">Login</span><span class="spin"></span><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <div class="alt"><kbd>Enter</kbd><span data-i="enter">to sign in</span></div>
+        </form>
+      </div>
+
+      <!-- forgot -->
+      <div class="view" id="vForgot">
+        <button class="link back" type="button" id="toLogin"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i="back">Back to sign in</span></button>
+        <h1 data-i="rtitle">Reset your password</h1>
+        <p class="sub" data-i="rsub">We'll email you a link to choose a new password. It works for 30 minutes</p>
+        <form id="fForgot" novalidate>
+          <div class="field">
+            <label class="label" for="remail"><span data-i="email">Email</span><b aria-hidden="true">*</b></label>
+            <div class="ctl" id="cREmail">
+              <svg class="lead" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+              <input id="remail" type="email" autocomplete="username" placeholder="name@farabiclinics.com">
+            </div>
+            <div class="msg" id="eREmail" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span></span></div>
+          </div>
+          <button class="btn" type="submit" style="margin-top:8px"><span data-i="send">Send reset link</span><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <div class="sent" id="sent" role="status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M5 12l5 5 9-10"/></svg><span id="sentTxt"></span></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="foot"><span data-i="copy">© 2026 Alfarabi Medical Group</span><span data-i="secure">Secured sign-in</span></div>
+  </section>
+
+  <section class="stage" aria-hidden="true">
+    <div class="stage-top">
+      <div class="clock"><span class="t" id="clk">09:00</span><span class="d" id="clkD">Riyadh</span></div>
+      <span class="live"><i></i><span data-i="live">Live across 3 branches</span></span>
+    </div>
+    <div class="bld"><svg id="bld" viewBox="0 0 720 640"></svg></div>
+    <div class="card c-ok" id="cOk">
+      <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+      <div><b data-i="okT">Leave request approved</b><span data-i="okS">Hassan Al-Rashid · Annual · 6–10 Dec</span></div>
+      <span class="tm" data-i="now">just now</span>
+    </div>
+    <div class="card c-present" id="cPresent">
+      <div class="k" data-i="present">Present today</div>
+      <div class="v"><span id="pct">0</span>%</div>
+      <div class="bar"><i id="pbar"></i></div>
+      <div class="s" data-i="presentS">1,184 of 1,418 active</div>
+    </div>
+    <div class="note" id="note"><svg width="58" height="44" viewBox="0 0 58 44" fill="none" stroke="#374151" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M55 38C40 40 18 34 8 8"/><path d="M3 14l5-7 7 4"/></svg><span data-i="note">every floor, one sign-in</span></div>
+    <div class="strip"><span><b>1,472</b><span data-i="people">people</span></span><span><b>258</b><span data-i="open">open positions</span></span><span><b>18</b><span data-i="pending">requests waiting on approvers</span></span></div>
+  </section>
+</div>
+
+<script>
+(function(){
+const KEY='farabiLang';
+const AR={eyebrow:'يرجى تسجيل الدخول',title:'تسجيل الدخول إلى الموارد البشرية',sub:'الموظفون والطلبات والرواتب لجميع فروع الفارابي، في مكان واحد',email:'البريد الإلكتروني',password:'كلمة المرور',pwph:'أدخل كلمة المرور',caps:'مفتاح الأحرف الكبيرة مفعّل',remember:'تذكرني',forgot:'نسيت كلمة المرور؟',login:'تسجيل الدخول',enter:'لتسجيل الدخول',back:'العودة لتسجيل الدخول',rtitle:'إعادة تعيين كلمة المرور',rsub:'سنرسل لك رابطًا لاختيار كلمة مرور جديدة، صالحًا لمدة 30 دقيقة',send:'إرسال الرابط',copy:'© 2026 مجموعة الفارابي الطبية',secure:'تسجيل دخول آمن',live:'مباشر في 3 فروع',okT:'تمت الموافقة على طلب الإجازة',okS:'حسن الرشيد · سنوية · 6–10 ديسمبر',now:'الآن',present:'الحضور اليوم',presentS:'1,184 من 1,418 نشط',note:'كل الطوابق، بتسجيل دخول واحد',people:'موظفًا',open:'وظيفة شاغرة',pending:'طلبًا بانتظار الموافقة',f0:'عيادات الأسنان',f1:'العيادات التخصصية',f2:'الموارد البشرية والرواتب',f3:'الإدارة',
+ eEmpty:'أدخل بريدك الإلكتروني',eBad:'صيغة البريد الإلكتروني غير صحيحة',pEmpty:'أدخل كلمة المرور',signing:'جارٍ تسجيل الدخول…',done:'تم تسجيل الدخول',sent:'تحقق من بريدك. الرابط في طريقه إلى ',show:'إظهار كلمة المرور',hide:'إخفاء كلمة المرور',riyadh:'الرياض'};
+const EN={f0:'Dental Clinics',f1:'Specialist Clinics',f2:'HR & Payroll',f3:'Administration',eEmpty:'Enter your email',eBad:"That email doesn't look right",pEmpty:'Enter your password',signing:'Signing in…',done:'Signed in',sent:'Check your inbox. The link is on its way to ',show:'Show password',hide:'Hide password',riyadh:'Riyadh'};
+const nodes=[...document.querySelectorAll('[data-i]')];nodes.forEach(n=>{EN[n.dataset.i]=EN[n.dataset.i]||n.textContent});
+document.querySelectorAll('[data-ph]').forEach(n=>EN[n.dataset.ph]=n.placeholder);
+let lang='en';try{lang=localStorage.getItem(KEY)||'en'}catch(e){}
+const t=k=>(lang==='ar'?AR:EN)[k]??EN[k];
+function apply(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t(n.dataset.i));
+ document.querySelectorAll('[data-ph]').forEach(n=>n.placeholder=t(n.dataset.ph));
+ const lt=document.getElementById('langTxt');lt.textContent=lang==='ar'?'English':'عربي';lt.className=lang==='ar'?'':'ar';
+ document.getElementById('lang').setAttribute('aria-label',lang==='ar'?'اللغة':'Language');
+ eye.setAttribute('aria-label',t(pw.type==='password'?'show':'hide'));tick();
+ ['eEmail','ePw','eREmail'].forEach(id=>{const m=document.getElementById(id);if(m.dataset.k)m.querySelector('span').textContent=t(m.dataset.k)});}
+document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem(KEY,lang)}catch(e){}apply()};
+
+/* ---------- form ---------- */
+const email=document.getElementById('email'),pw=document.getElementById('pw'),eye=document.getElementById('eye'),go=document.getElementById('go');
+const remember=document.getElementById('remember');
+try{const r=localStorage.getItem('farabiRemember');if(r){email.value=r;remember.checked=true}}catch(e){}
+eye.onclick=()=>{const show=pw.type==='password';pw.type=show?'text':'password';eye.setAttribute('aria-pressed',show);eye.setAttribute('aria-label',t(show?'hide':'show'));document.getElementById('eyeOn').style.display=show?'none':'';document.getElementById('eyeOff').style.display=show?'':'none';pw.focus()};
+const caps=document.getElementById('caps');pw.addEventListener('keyup',e=>{if(e.getModifierState)caps.classList.toggle('show',e.getModifierState('CapsLock'))});pw.addEventListener('blur',()=>caps.classList.remove('show'));
+function setErr(ctl,msg,k){const c=document.getElementById(ctl),m=document.getElementById(msg);c.classList.toggle('err',!!k);m.classList.toggle('show',!!k);m.dataset.k=k||'';m.querySelector('span').textContent=k?t(k):''}
+const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+email.addEventListener('input',()=>setErr('cEmail','eEmail',''));pw.addEventListener('input',()=>setErr('cPw','ePw',''));
+document.getElementById('fLogin').addEventListener('submit',e=>{e.preventDefault();if(go.classList.contains('loading'))return;
+ const v=email.value.trim();let bad=null;
+ if(!v){setErr('cEmail','eEmail','eEmpty');bad=bad||email}else if(!okMail(v)){setErr('cEmail','eEmail','eBad');bad=bad||email}
+ if(!pw.value){setErr('cPw','ePw','pEmpty');bad=bad||pw}
+ if(bad){bad.focus();return}
+ try{remember.checked?localStorage.setItem('farabiRemember',v):localStorage.removeItem('farabiRemember')}catch(e){}
+ try{sessionStorage.removeItem('farabiBooted')}catch(e){}go.classList.add('loading');document.getElementById('goTxt').textContent=t('signing');
+ setTimeout(()=>{go.classList.remove('loading');go.classList.add('done');document.getElementById('goTxt').textContent=t('done');
+  setTimeout(()=>{document.getElementById('page').classList.add('leaving');setTimeout(()=>location.href='index.html',380)},450)},1000);});
+const vL=document.getElementById('vLogin'),vF=document.getElementById('vForgot');
+document.getElementById('toForgot').onclick=()=>{vL.classList.remove('on');vF.classList.add('on');document.getElementById('remail').value=email.value;document.getElementById('sent').classList.remove('show');document.getElementById('remail').focus()};
+document.getElementById('toLogin').onclick=()=>{vF.classList.remove('on');vL.classList.add('on');email.focus()};
+document.getElementById('fForgot').addEventListener('submit',e=>{e.preventDefault();const r=document.getElementById('remail'),v=r.value.trim();
+ if(!v){setErr('cREmail','eREmail','eEmpty');r.focus();return}if(!okMail(v)){setErr('cREmail','eREmail','eBad');r.focus();return}
+ setErr('cREmail','eREmail','');document.getElementById('sentTxt').textContent=t('sent')+v;document.getElementById('sent').classList.add('show')});
+
+/* ---------- clock ---------- */
+function tick(){const d=new Date();const o={timeZone:'Asia/Riyadh'};
+ document.getElementById('clk').textContent=d.toLocaleTimeString('en-GB',{...o,hour:'2-digit',minute:'2-digit'});
+ document.getElementById('clkD').textContent=t('riyadh')+' · '+d.toLocaleDateString(lang==='ar'?'ar-SA-u-nu-latn-ca-gregory':'en-GB',{...o,weekday:'short',day:'numeric',month:'short'});}
+setInterval(tick,15000);
+
+/* ---------- isometric building ---------- */
+const svg=document.getElementById('bld'),NS='http://www.w3.org/2000/svg';
+const W=10,D=6,H=2.3,TH=.34,s=31,C=Math.cos(Math.PI/6),OX=205,OY=350;
+const P=(x,y,z)=>[OX+(x-y)*C*s,OY+(x+y)*.5*s-z*s];
+const pts=a=>a.map(p=>P(...p).map(v=>v.toFixed(1)).join(',')).join(' ');
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const FL=[{c:'#e8590c',k:'f0',n:'262 / 300',fill:.87},{c:'#7c4ddb',k:'f1',n:'236 / 320',fill:.74},{c:'#0f8a7a',k:'f2',n:'198 / 218',fill:.91},{c:'#3b6fe0',k:'f3',n:'186 / 200',fill:.93}];
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r+(255-r)*a);g=Math.round(g+(255-g)*a);b=Math.round(b+(255-b)*a);return`rgb(${r},${g},${b})`};
+// ground shadow
+el('polygon',{points:pts([[-.6,-.6,0],[W+.6,-.6,0],[W+.6,D+.6,0],[-.6,D+.6,0]]),fill:'#14161c',opacity:.05});
+const groups=[];
+function slab(g,z,col,roof){
+ el('polygon',{points:pts([[0,D,z],[W,D,z],[W,D,z+TH],[0,D,z+TH]]),fill:roof?'#d9d5cd':shade(col,.15)},g);
+ el('polygon',{points:pts([[W,0,z],[W,D,z],[W,D,z+TH],[W,0,z+TH]]),fill:roof?'#cbc6bc':col},g);
+ el('polygon',{points:pts([[0,0,z+TH],[W,0,z+TH],[W,D,z+TH],[0,D,z+TH]]),fill:roof?'#f7f6f3':'#fbfaf8',stroke:'#e3e0da','stroke-width':1},g);}
+FL.forEach((f,i)=>{const z=i*H;const g=el('g',{class:'fl pre','data-fi':i});groups.push(g);
+ slab(g,z,f.c);
+ const zt=z+TH;
+ // back glass walls
+ el('polygon',{points:pts([[0,0,zt],[W,0,zt],[W,0,z+H],[0,0,z+H]]),fill:shade(f.c,.9),opacity:.55,stroke:shade(f.c,.6),'stroke-width':.8},g);
+ el('polygon',{points:pts([[0,0,zt],[0,D,zt],[0,D,z+H],[0,0,z+H]]),fill:shade(f.c,.86),opacity:.6,stroke:shade(f.c,.6),'stroke-width':.8},g);
+ // people
+ const cols=7,rows=3,total=cols*rows,filled=Math.round(total*f.fill);const spots=[];
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)spots.push([1+c*1.35,1.1+r*1.75]);
+ spots.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));
+ const openIdx=new Set();for(let k=0;k<total;k++){if((k*8+i*5+3)%total<total-filled)openIdx.add(k)}
+ spots.forEach(([x,y],k)=>{const [px,py]=P(x,y,zt);const open=openIdx.has(k);const hgt=11+((k*13+i*5)%5)*1.6;
+  const p=el('g',{class:'person pre'},g);p.style.transitionDelay=(0.55+i*.18+k*.018)+'s';
+  el('ellipse',{cx:px,cy:py,rx:5,ry:2.4,fill:'#14161c',opacity:open?0:.12},p);
+  if(open){el('rect',{x:px-3.6,y:py-hgt,width:7.2,height:hgt,rx:3.6,fill:'none',stroke:f.c,'stroke-width':1.2,'stroke-dasharray':'2 2'},p);el('circle',{cx:px,cy:py-hgt-4,r:3.2,fill:'none',stroke:f.c,'stroke-width':1.2,'stroke-dasharray':'2 1.6'},p)}
+  else{el('rect',{x:px-3.6,y:py-hgt,width:7.2,height:hgt,rx:3.6,fill:f.c},p);el('circle',{cx:px,cy:py-hgt-4,r:3.2,fill:'#2b2f38'},p)}});
+ // front columns
+ [[0,D],[W,D],[W,0]].forEach(([x,y])=>{const a=P(x,y,zt),b=P(x,y,z+H);el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#cfcac0','stroke-width':1.4},g)});
+ // label
+ const a=P(W,0,z+H*.55);const lx=a[0]+40;
+ el('line',{x1:a[0]+6,y1:a[1],x2:lx-6,y2:a[1],stroke:'#d6d2ca','stroke-width':1,'stroke-dasharray':'2 3'},g);
+ el('rect',{x:lx,y:a[1]-4,width:8,height:8,rx:3,fill:f.c},g);
+ const tl=el('text',{x:lx+16,y:a[1]+4,class:'flabel','data-i':f.k},g);tl.textContent=EN[f.k];
+ const tn=el('text',{x:lx+16,y:a[1]+21,class:'fnum'},g);tn.textContent=f.n;
+ g.addEventListener('mouseenter',()=>groups.forEach((o,j)=>o.style.transform=j>i?'translateY(-26px)':''));
+});
+const roof=el('g',{class:'fl pre'});groups.push(roof);slab(roof,FL.length*H,'#000',1);
+svg.addEventListener('mouseleave',()=>groups.forEach(o=>o.style.transform=''));
+
+apply();
+/* ---------- intro ---------- */
+requestAnimationFrame(()=>{groups.forEach((g,i)=>setTimeout(()=>g.classList.remove('pre'),120+i*150));
+ setTimeout(()=>document.querySelectorAll('.person').forEach(p=>p.classList.remove('pre')),60);
+ setTimeout(()=>{document.getElementById('cPresent').classList.add('on');document.getElementById('pbar').style.width='83.5%';
+  const st=performance.now();(function f(n){const k=Math.min(1,(n-st)/1400),e=1-Math.pow(1-k,3);document.getElementById('pct').textContent=(83.5*e).toFixed(1);if(k<1)requestAnimationFrame(f)})(st)},1300);
+ setTimeout(()=>document.getElementById('cOk').classList.add('on'),2000);
+ document.getElementById('note').classList.add('on');
+ if(!email.value)email.focus();else pw.focus();});
+})();
+</script>
+</body>
+</html>

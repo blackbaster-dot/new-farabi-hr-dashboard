@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farabi HR previews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FBFBFA;color:#16181D;font:14px/1.5 'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(720px,calc(100% - 32px));padding:48px 0}
+h1{margin:0;font:400 32px/1.1 'Newsreader',Georgia,serif}
+p.sub{margin:8px 0 32px;color:#4E525A}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;padding:20px;border:1px solid rgba(22,24,29,.08);border-radius:12px;background:#fff;transition:border-color .15s cubic-bezier(.2,.7,.2,1),box-shadow .15s cubic-bezier(.2,.7,.2,1)}
+.card:hover{border-color:rgba(22,24,29,.16);box-shadow:0 8px 24px -18px rgba(22,24,29,.3)}
+.card:focus-within{border-color:#3D5F99}
+.main{color:inherit;text-decoration:none;outline:none}
+.main::after{content:"";position:absolute;inset:0;border-radius:12px}
+.main:focus-visible::after{box-shadow:0 0 0 3px #E8EEF7}
+b{display:block;font-weight:500;font-size:16px}
+small{display:block;margin-top:4px;color:#6E727A}
+.pages{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.pages span{font:400 11.5px/1 'Geist Mono',monospace;color:#6E727A;background:#F2F2F1;border-radius:6px;padding:5px 7px}
+code{display:block;margin-top:16px;font:400 12px/1 'Geist Mono',monospace;color:#6E727A}
+.foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:16px;border-top:1px solid rgba(22,24,29,.08)}
+.spacer{height:20px}
+.ds{position:relative;z-index:1;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid rgba(22,24,29,.14);border-radius:8px;background:#fff;color:#16181D;font-size:13px;font-weight:500;text-decoration:none;transition:background-color .15s cubic-bezier(.2,.7,.2,1),border-color .15s cubic-bezier(.2,.7,.2,1)}
+.ds:hover{background:#F2F2F1;border-color:rgba(22,24,29,.22)}
+.ds:focus-visible{outline:2px solid #3D5F99;outline-offset:2px}
+.ds svg{color:#3D5F99}
+.open{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:13px;color:#2F4D80;font-weight:500;pointer-events:none}
+.open svg{transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .open svg{transform:translateX(2px)}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Farabi HR previews</h1>
+<p class="sub">Two dashboard designs to compare. Click a card to open its dashboard, or open its design system.</p>
+<div class="grid">
+<div class="card">
+<a class="main" href="cream/login.html"><b>Dashboard_ Cream</b><small>Warm grotesque, the original design</small></a>
+<div class="pages"><span>Dashboard</span><span>Users</span><span>Requests</span><span>Profile</span><span>Settings</span></div>
+<code>/cream/</code>
+<div class="spacer"></div>
+<div class="foot">
+<a class="ds" href="cream/design-system.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>Cream design system</a>
+<span class="open">Open dashboard <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</div>
+<div class="card">
+<a class="main" href="origin/login.html"><b>Dashboard_ Origin</b><small>Calm ledger style, Origin-inspired</small></a>
+<div class="pages"><span>Login</span><span>Dashboard</span><span>Users</span><span>Requests</span><span>Profile</span><span>Settings</span><span>Email templates</span></div>
+<code>/origin/</code>
+<div class="spacer"></div>
+<div class="foot">
+<a class="ds" href="origin/design-system.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>Origin design system</a>
+<span class="open">Open dashboard <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</div>
+</div>
+</div>
+</main>
+</body>
+</html>

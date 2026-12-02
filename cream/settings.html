@@ -1,0 +1,699 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Caveat:wght@500;600&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Aref+Ruqaa+Ink:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html{margin:0;width:100%;min-height:100%}
+body{margin:0;width:100%;min-height:100vh;font-family:'Bricolage Grotesque','IBM Plex Sans Arabic',system-ui,sans-serif;color:#14161c;background:#ffffff;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.btn{height:34px;box-sizing:border-box;padding:0 14px;border-radius:10px;corner-shape:squircle;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:filter .15s,background .15s}
+.btn-light{border:1px solid #e3e0da;background:#fff;color:#14161c;box-shadow:0 1px 1px rgba(20,22,28,.03)}
+.btn-light:hover{background:#faf9f7}
+.btn-dark{border:1px solid #0a0a0d;color:#fff;background:linear-gradient(180deg,#4a4a52 0%,#1b1b20 52%,#0d0d11 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 1px 2px rgba(10,10,13,.3)}
+.btn-dark:hover{filter:brightness(1.15)}
+.sq{corner-shape:squircle}
+.chip{transition:box-shadow .2s,border-color .2s,transform .2s}
+.chip:hover{transform:translateX(-2px);border-color:#c9c5bd}
+.chip:focus-visible,.btn:focus-visible,.tab:focus-visible,.seg-btn:focus-visible,.pg:focus-visible{outline:2px solid #14161c;outline-offset:2px}
+.cb{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;border:1.5px solid #2a2d35;border-radius:4px;corner-shape:squircle;background:#fff;display:inline-block;vertical-align:middle;cursor:pointer;position:relative}
+.cb:checked{background:#d92d20;border-color:#b42318}
+.cb:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.th{padding:12px 12px;text-align:left;font-size:12px;color:#374151;font-weight:600;white-space:nowrap}
+.th svg{vertical-align:-2px;margin-left:5px;color:#6b7280}
+.td{padding:16px 12px;font-size:13px;border-top:1px solid #f1efeb;transition:background .15s}
+tbody tr:hover td{background:#f8f7f4}
+tbody tr:has(.cb:checked) td{background:#f1f0ed}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;box-sizing:border-box;padding:0 8px;border-radius:6px;corner-shape:squircle;font-size:12px;font-weight:600;border:1px solid #e0ebe9;background:#f6fbfa;color:#0f8a7a;white-space:nowrap}
+.tag i{width:7px;height:5px;border-radius:3px;background:currentColor;display:block}
+.pg{width:32px;height:32px;border-radius:9px;corner-shape:squircle;border:1px solid #e3e0da;background:#fff;color:#14161c;font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.pg-on{border:1.5px solid #14161c;font-weight:600}
+[style*="border-radius"]:not([style*="999px"]):not([style*="50%"]){corner-shape:squircle}
+.mapin{animation:mapin .4s ease-out}
+@keyframes mapin{from{opacity:0;transform:translateY(-8px)}}
+@media (max-width:860px){.side{position:static !important;height:auto !important}}
+@keyframes tip{from{opacity:0;transform:translate(-50%,-100%) translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.chip,.btn{transition:none}}
+.nav-a{transition:color .15s}
+.nav-a:hover{color:#14161c !important}
+.nav-a .ico{transform-origin:50% 50%;transition:color .15s}
+.nav-a:hover .ico{color:#14161c}
+.nav-a:hover .i-pop{animation:ipop .45s ease}
+.nav-a:hover .i-wig{animation:iwig .6s ease}
+.nav-a:hover .i-bnc{animation:ibnc .55s ease}
+.nav-a:hover .i-spin{animation:ispin .7s cubic-bezier(.3,.7,.3,1)}
+.nav-a:hover .i-swing{animation:iswing .6s ease}
+.nav-a:hover .i-beat{animation:ibeat .7s ease}
+.nav-a:hover .i-flip{animation:iflip .7s ease}
+.nav-a:hover .i-shk{animation:ishk .45s ease}
+.nav-a:hover .i-tick{animation:itick .45s ease}
+@keyframes ipop{0%,100%{transform:scale(1)}40%{transform:scale(1.22)}70%{transform:scale(.94)}}
+@keyframes iwig{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}45%{transform:rotate(11deg)}70%{transform:rotate(-6deg)}}
+@keyframes ibnc{0%,100%{transform:translateY(0)}35%{transform:translateY(-4px)}65%{transform:translateY(0)}82%{transform:translateY(-1.5px)}}
+@keyframes ispin{to{transform:rotate(360deg)}}
+@keyframes iswing{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}}
+@keyframes ibeat{0%,100%{transform:scale(1)}25%{transform:scale(1.2)}50%{transform:scale(1)}70%{transform:scale(1.12)}}
+@keyframes iflip{to{transform:perspective(80px) rotateY(360deg)}}
+@keyframes ishk{0%,100%{transform:translateX(0)}25%{transform:translateX(-2.5px)}50%{transform:translateX(2.5px)}75%{transform:translateX(-1.5px)}}
+@keyframes itick{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.nav-a:hover .ico{animation:none !important}}
+.card{isolation:isolate}
+#lens{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transition:opacity .25s;will-change:transform;-webkit-backdrop-filter:url(#lensf) saturate(1.15);backdrop-filter:url(#lensf) saturate(1.15);background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.5),rgba(255,255,255,0) 45%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 0 14px rgba(255,255,255,.5),0 0 0 1px rgba(20,22,28,.08),0 3px 8px rgba(20,22,28,.14)}
+@media (prefers-reduced-motion:reduce){#lens{display:none}}
+
+tr:hover>.td{background:#faf8f5}
+[style*="border-top:1px solid #eeebe6"]{transition:background .15s}
+div[style*="border-top:1px solid #eeebe6"]:hover,button[style*="border-top:1px solid #eeebe6"]:hover{background:#faf8f5}
+.hd{font-family:'Newsreader','Noto Naskh Arabic',Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-0.012em}
+.ink{font-family:'Caveat','Aref Ruqaa Ink','Bricolage Grotesque',cursive;font-weight:500;letter-spacing:.01em}
+.uh{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#9aa0a8;font-weight:600;padding:14px 16px}
+.utag{display:inline-flex;align-items:center;gap:6px;height:24px;box-sizing:border-box;padding:0 10px;border-radius:999px;border:1px solid;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.utag i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.td+.td{border-left:1px solid #f3f1ed}
+.th+.th{border-left:0}
+@keyframes sheetin{from{transform:translateX(48px);opacity:0}to{transform:none;opacity:1}}
+@keyframes scrimin{from{opacity:0}to{opacity:1}}
+.sheet{animation:sheetin .38s cubic-bezier(.22,1,.36,1)}
+.scrim{animation:scrimin .25s ease}
+.scope-b{position:relative;border:0;background:transparent;padding:12px 4px;margin-right:28px;font-size:14px;font-weight:600;color:#6b7280;transition:color .2s}
+.scope-b::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#14161c;transform:scaleX(0);transition:transform .3s cubic-bezier(.34,1.4,.64,1)}
+.scope-b[aria-selected="true"]{color:#14161c}
+.scope-b[aria-selected="true"]::after{transform:scaleX(1)}
+.fact{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #f0eeea;font-size:13px}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim{animation:none}}
+.acct{position:relative;outline:0}
+.acct-b{display:flex;align-items:center;gap:10px;padding:0 20px 0 24px;border:0;background:transparent;cursor:pointer;transition:background .2s}
+.acct-b:hover,.acct:focus-within .acct-b{background:#faf9f7}
+.acct-c{transition:transform .25s cubic-bezier(.22,1,.36,1)}.acct:focus-within .acct-c{transform:rotate(180deg)}
+.acct-m{position:absolute;right:12px;top:calc(100% - 8px);width:244px;box-sizing:border-box;background:#fff;border:1px solid #e8e5df;border-radius:20px;box-shadow:0 22px 44px -14px rgba(20,22,28,.28);padding:6px;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top right;transition:opacity .18s,transform .25s cubic-bezier(.22,1,.36,1),visibility 0s .25s;z-index:80}
+.acct:focus-within .acct-m{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.acct-i{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-radius:12px;font-size:13.5px;font-weight:500;color:#2b2f38;text-decoration:none}
+.acct-i:hover{background:#f4f2ee}.acct-out{color:#b42318}.acct-out:hover{background:#fdf0ee}
+.inp{width:100%;height:38px;box-sizing:border-box;border:1px solid #e3e0da;border-radius:12px;padding:0 12px;font-size:14px;font-family:inherit;color:#14161c;background:#fff;outline:0;transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:#14161c;box-shadow:0 0 0 3px rgba(20,22,28,.08)}
+.cp{display:flex;align-items:center;gap:8px;max-width:100%;border:0;background:transparent;padding:0;font-size:14px;font-weight:500;color:#14161c;font-family:inherit;cursor:pointer;text-align:left}
+.cp svg{flex:none;color:#9aa0a8;opacity:0;transition:opacity .15s}.cp:hover svg{opacity:1}
+.addb{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;border:1px dashed #cfcac0;background:#fbfaf8;color:#4b5563;font-size:12.5px;font-weight:500;font-family:inherit;cursor:pointer}
+.addb:hover{border-color:#14161c;color:#14161c}
+.lrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #f0eeea}.lrow:first-child{border-top:0}
+.mrow{display:flex;width:100%;justify-content:space-between;align-items:center;height:34px;border:0;border-top:1px solid #f0eeea;background:transparent;padding:0;font-size:13px;font-family:inherit;color:#14161c;cursor:pointer}
+.mrow:hover span:last-child{color:#14161c}
+.srow{display:flex;align-items:center;gap:4px;border-radius:12px;transition:background .15s}
+.srow:hover{background:#f6f5f2}
+.sl{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;font-size:13.5px;font-weight:500;color:#2b2f38;text-decoration:none}
+.sa{opacity:0;transform:translate(-3px,3px);transition:opacity .15s,transform .2s;color:#6b7280}.srow:hover .sa{opacity:1;transform:none}
+.stb{opacity:0;border:0;background:transparent;width:30px;height:30px;margin-right:6px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:opacity .15s,background .15s}
+.srow:hover .stb,.stb.on,.stb:focus-visible{opacity:1}.stb:hover{background:#eceae5}
+.nm:hover{text-decoration:underline;text-underline-offset:3px}
+.pchip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;border:1px solid #e3e0da;background:#fbfaf8;font-size:13px;color:#14161c;text-decoration:none;transition:border-color .15s,background .15s}
+.pchip:hover{border-color:#14161c;background:#fff}
+.tplb{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s,box-shadow .2s}
+.tplb:hover{background:#faf8f5 !important}
+.segx{flex:1;height:30px;border:0;border-radius:9px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .15s,color .15s}
+.td.nl{border-left:0}
+/*RTL*/
+html[dir=rtl] *{letter-spacing:0 !important}
+html[dir=rtl] [style*="text-align:left"],html[dir=rtl] .th{text-align:right !important}
+html[dir=rtl] .td+.td{border-left:0;border-right:1px solid #f3f1ed}
+html[dir=rtl] .td.nl{border-right:0}
+html[dir=rtl] [style*="border-top-left-radius:28px"]{border-top-left-radius:0 !important;border-top-right-radius:28px !important}
+html[dir=rtl] header{padding:0 24px 0 0 !important}
+html[dir=rtl] .acct{border-left:0 !important;border-right:1px solid #ece9e4}
+html[dir=rtl] .acct-b{padding:0 24px 0 20px}
+html[dir=rtl] .acct-c{margin-left:0 !important;margin-right:14px}
+html[dir=rtl] .acct-m{right:auto;left:12px;transform-origin:top left}
+html[dir=rtl] .side{padding:24px 20px 24px 16px !important}
+html[dir=rtl] main{padding-left:32px !important;padding-right:24px !important}
+html[dir=rtl] .scope-b{margin-right:0;margin-left:28px}
+html[dir=rtl] .sheet{animation-name:sheetinr}
+@keyframes sheetinr{from{transform:translateX(-48px);opacity:0}to{transform:none;opacity:1}}
+html[dir=rtl] svg:has(path[d^="M19 12H5"]),html[dir=rtl] svg:has(path[d^="M9 6l6 6-6 6"]),html[dir=rtl] svg:has(path[d^="M15 6l-6 6 6 6"]),html[dir=rtl] svg:has(path[d^="M11 6l-6 6 6 6"]){transform:scaleX(-1)}
+html[dir=rtl] .sa{transform:scaleX(-1) translate(-3px,3px)}
+html[dir=rtl] .srow:hover .sa{transform:scaleX(-1)}
+html[dir=rtl] .stb{margin-right:0;margin-left:6px}
+html[dir=rtl] .chip:hover{transform:translateX(2px)}
+html[dir=rtl] .hd{line-height:1.25}
+html[dir=rtl] .ink{font-size:1.04em}
+button[aria-label="Language"],button[aria-label="اللغة"]{position:relative;gap:6px;align-items:center}
+button[aria-label="Language"]::after{content:"عربي";font:600 12px/1 'IBM Plex Sans Arabic','Bricolage Grotesque',sans-serif;color:#4b5563;padding:4px 7px;border-radius:999px;background:#f3f2ef}
+button[aria-label="اللغة"]::after{content:"EN";font:600 11.5px/1 'Bricolage Grotesque',sans-serif;color:#4b5563;padding:4px 7px;border-radius:999px;background:#f3f2ef}
+/*/RTL*/
+
+
+.th{text-transform:uppercase;letter-spacing:.05em;font-size:11.5px;color:#7b818b}
+@media (prefers-reduced-motion:reduce){.card,.card::before{transition:none}}
+</style>
+</head><body>
+<!--FPL-->
+<style id="fpl-css">
+#fpl{position:fixed;inset:0;z-index:2147483000;background:#f4f2ee;display:grid;place-items:center;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#14161c;
+  background-image:radial-gradient(circle,#e6e2da 1px,transparent 1.2px);background-size:22px 22px;transition:clip-path .75s cubic-bezier(.7,0,.2,1),opacity .4s .5s;clip-path:circle(150% at 50% 46%)}
+#fpl::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 50% 46%,transparent 30%,#f4f2ee 95%);pointer-events:none}
+#fpl.out{clip-path:circle(0% at 50% 46%);opacity:0}
+#fpl .w{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+#fpl.out .w{transform:translateY(-24px) scale(1.08)}
+#fpl svg.b{width:250px;height:auto;overflow:visible}
+#fpl .sl{transform:translateY(-140px);opacity:0}
+#fpl.go .sl{animation:fplDrop var(--d,.55s) cubic-bezier(.3,1.35,.5,1) forwards;animation-delay:var(--t)}
+@keyframes fplDrop{0%{transform:translateY(-140px);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
+#fpl .pp{opacity:0;transform:translateY(-6px)}
+#fpl.go .pp{animation:fplPop .35s cubic-bezier(.3,1.8,.5,1) forwards;animation-delay:var(--t)}
+@keyframes fplPop{to{opacity:1;transform:none}}
+#fpl .sh{transform-origin:center;transform:scale(.4);opacity:0}
+#fpl.go .sh{animation:fplSh .9s ease forwards}
+@keyframes fplSh{to{transform:none;opacity:1}}
+#fpl .bob{animation:fplBob 2.6s ease-in-out infinite 1.6s}
+@keyframes fplBob{50%{transform:translateY(-5px)}}
+#fpl .brand{margin-top:26px;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(6px);transition:.5s .25s}
+#fpl.go .brand{opacity:1;transform:none}
+#fpl .mk{width:30px;height:30px;border-radius:10px;background:linear-gradient(180deg,#4a4a52,#1b1b20 52%,#0d0d11);color:#fff;display:grid;place-items:center;font:700 15px/1 'Noto Naskh Arabic',serif;padding-bottom:3px}
+#fpl .nm{font:700 17px/1 'Noto Naskh Arabic',serif}
+#fpl .en{font-weight:600;font-size:10px;letter-spacing:1.6px;color:#6b7280;text-transform:uppercase;margin-inline-start:2px}
+#fpl .st{margin-top:18px;height:28px;position:relative;width:320px;text-align:center;overflow:hidden}
+#fpl .st span{position:absolute;inset:0;font:600 22px/28px 'Caveat',cursive;color:#374151;transition:transform .45s cubic-bezier(.3,1,.4,1),opacity .35s;transform:translateY(100%);opacity:0}
+html[dir=rtl] #fpl .st span{font:400 19px/28px 'Aref Ruqaa Ink','Caveat',serif}
+#fpl .st span.on{transform:none;opacity:1}
+#fpl .st span.gone{transform:translateY(-100%);opacity:0}
+#fpl .pr{margin-top:14px;display:flex;align-items:center;gap:12px;width:220px}
+#fpl .tr{flex:1;height:3px;border-radius:2px;background:#e6e2da;overflow:hidden}
+#fpl .tr i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#e8590c,#7c4ddb,#0f8a7a,#3b6fe0)}
+#fpl .pc{font:500 12px/1 'Bricolage Grotesque',sans-serif;color:#6b7280;font-variant-numeric:tabular-nums;min-width:32px;text-align:end}
+#fpl.quick .brand,#fpl.quick .st{display:none}
+#fpl.quick svg.b{width:120px}
+@media (prefers-reduced-motion:reduce){#fpl{display:none}}
+</style>
+<div id="fpl" aria-hidden="true"><div class="w">
+<svg class="b" id="fpl-b" viewBox="0 0 300 340"></svg>
+<div class="brand"><span class="mk">ف</span><span class="nm">الفارابي</span><span class="en">Farabi HR</span></div>
+<div class="st" id="fpl-st"></div>
+<div class="pr"><span class="tr"><i id="fpl-bar"></i></span><span class="pc" id="fpl-pc">0%</span></div>
+</div></div>
+<script>
+(function(){
+var root=document.getElementById('fpl');if(!root)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){root.remove();return}
+var ss={};try{ss=sessionStorage}catch(e){}
+var full=!(ss.getItem&&ss.getItem('farabiBooted'));try{ss.setItem('farabiBooted','1')}catch(e){}
+var ar=false;try{ar=localStorage.getItem('farabiLang')==='ar'}catch(e){}
+if(!full)root.classList.add('quick');
+var K=full?1:.35;
+// isometric stack
+var svg=document.getElementById('fpl-b'),NS='http://www.w3.org/2000/svg',W=6,D=4,H=1.7,T=.32,s=22,C=.866,OX=150-((W-D)*C*s)/2,OY=209;
+function P(x,y,z){return[OX+(x-y)*C*s,OY+(x+y)*.5*s-z*s]}
+function pts(a){return a.map(function(p){return P(p[0],p[1],p[2]).map(function(v){return v.toFixed(1)}).join(',')}).join(' ')}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function sh(h,a){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return'rgb('+Math.round(r+(255-r)*a)+','+Math.round(g+(255-g)*a)+','+Math.round(b+(255-b)*a)+')'}
+el('ellipse',{cx:P(W/2,D/2,0)[0],cy:P(W/2,D/2,0)[1]+4,rx:100,ry:36,fill:'#14161c','fill-opacity':.08,class:'sh'});
+var bob=el('g',{class:'bob'});
+var COL=['#e8590c','#7c4ddb','#0f8a7a','#3b6fe0',null];
+COL.forEach(function(c,i){var z=i*H,g=el('g',{class:'sl'},bob);g.style.setProperty('--t',(i*.17*K)+'s');g.style.setProperty('--d',(.55*Math.max(K,.6))+'s');
+ var roof=!c;
+ if(!roof){el('polygon',{points:pts([[0,0,z+T],[W,0,z+T],[W,0,z+H],[0,0,z+H]]),fill:sh(c,.88),opacity:.7,stroke:sh(c,.55),'stroke-width':.7},g);
+  el('polygon',{points:pts([[0,0,z+T],[0,D,z+T],[0,D,z+H],[0,0,z+H]]),fill:sh(c,.84),opacity:.7,stroke:sh(c,.55),'stroke-width':.7},g);}
+ el('polygon',{points:pts([[0,D,z],[W,D,z],[W,D,z+T],[0,D,z+T]]),fill:roof?'#d9d5cd':sh(c,.12)},g);
+ el('polygon',{points:pts([[W,0,z],[W,D,z],[W,D,z+T],[W,0,z+T]]),fill:roof?'#cbc6bc':c},g);
+ el('polygon',{points:pts([[0,0,z+T],[W,0,z+T],[W,D,z+T],[0,D,z+T]]),fill:roof?'#fbfaf8':'#fdfcfb',stroke:'#e3e0da','stroke-width':.8},g);
+ if(!roof){for(var k=0;k<5;k++){var x=.9+k*1.1,y=1.2+(k%2)*1.5,p=P(x,y,z+T),pp=el('g',{class:'pp'},g),hh=9+(k*3+i)%3*1.6;pp.style.setProperty('--t',(.45*K+i*.17*K+k*.05)+'s');
+   var open=(k+i)%4===3;
+   if(open){el('rect',{x:p[0]-2.4,y:p[1]-hh,width:4.8,height:hh,rx:2.4,fill:'none',stroke:c,'stroke-width':.9,'stroke-dasharray':'1.6 1.4'},pp)}
+   else{el('rect',{x:p[0]-2.4,y:p[1]-hh,width:4.8,height:hh,rx:2.4,fill:c},pp);el('circle',{cx:p[0],cy:p[1]-hh-2.8,r:2.2,fill:'#2b2f38'},pp)}}}
+});
+// status lines
+var L=ar?['نفتح الطوابق…','نعدّ 1,472 موظفًا…','نراجع 18 طلبًا بانتظار الموافقة…','نجهّز لوحة التحكم…']:['opening the floors…','counting 1,472 people…','checking 18 approvals…','setting out your dashboard…'];
+var st=document.getElementById('fpl-st'),spans=L.map(function(t){var e=document.createElement('span');e.textContent=t;st.appendChild(e);return e}),si=0;
+if(full){spans[0].classList.add('on');var iv=setInterval(function(){if(si>=spans.length-1){clearInterval(iv);return}spans[si].classList.remove('on');spans[si].classList.add('gone');si++;spans[si].classList.add('on')},560)}
+requestAnimationFrame(function(){root.classList.add('go')});
+// progress
+var MIN=full?2300:650,t0=performance.now(),loaded=document.readyState==='complete',done=false,bar=document.getElementById('fpl-bar'),pc=document.getElementById('fpl-pc');
+window.addEventListener('load',function(){loaded=true});setTimeout(function(){loaded=true},6000);
+(function f(n){var k=Math.min(1,(n-t0)/MIN),e=1-Math.pow(1-k,2.2),v=loaded?e:Math.min(e,.9);bar.style.width=(v*100)+'%';pc.textContent=Math.round(v*100)+'%';
+ if(k>=1&&loaded&&!done){done=true;setTimeout(function(){root.classList.add('out');setTimeout(function(){root.remove()},1000)},full?220:60);return}
+ if(!done)requestAnimationFrame(f)})(t0);
+})();
+</script>
+<!--/FPL-->
+<div id="src" style="display:none">
+
+<div style="display:flex;flex-wrap:wrap;width:100%;min-height:100vh;box-sizing:border-box;background:#f4f2ee">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="lensf" x="0" y="0" width="16" height="16" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage x="0" y="0" width="16" height="16" preserveAspectRatio="none" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cdefs%3E%3ClinearGradient id='x' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23f00'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3ClinearGradient id='y' x1='0' x2='0' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%230f0'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect width='16' height='16' fill='url(%23x)'/%3E%3Crect width='16' height='16' fill='url(%23y)' style='mix-blend-mode:screen'/%3E%3C/svg%3E"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+
+<div id="lens" aria-hidden="true"></div>
+<!-- SIDEBAR -->
+<aside class="side" style="flex:0 0 248px;box-sizing:border-box;padding:24px 16px 24px 20px;position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:0 0 28px 12px">
+<div style="display:flex;align-items:center;gap:8px">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#14161c" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 12a3.5 3.5 0 1 1-3.5-3.5"></path></svg>
+<span style="font-size:26px;font-weight:600;letter-spacing:-0.02em">Grok</span>
+</div>
+<button type="button" aria-label="Collapse sidebar" style="width:24px;height:24px;border-radius:50%;border:1px solid #e0ddd6;background:#fff;color:#14161c;display:flex;align-items:center;justify-content:center;padding:0">
+<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"></path></svg>
+</button>
+</div>
+<div style="margin-bottom:14px">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:12px;font-weight:600;color:#4b5563"><span>HR management</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
+<a class="nav-a" href="index.html" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-pop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h5a1 1 0 0 1 1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1zM15 3h5a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1zM15 12h5a1 1 0 0 1 1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1zM4 16h5a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z"></path></svg><span>Dashboard</span></a>
+<a class="nav-a" href="users.html" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-bnc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path></svg><span>User</span></a>
+<a class="nav-a" href="requests.html" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-wig" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg><span>Requests</span></a>
+<a class="nav-a" href="#" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-tick" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"></path></svg><span>Tasks</span></a>
+</div>
+<div style="margin-bottom:14px">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:12px;font-weight:600;color:#4b5563"><span>Time &amp; scheduling</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
+<a class="nav-a" href="#" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 6v6l4 2"></path></svg><span>Shifts</span></a>
+<a class="nav-a" href="#" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-swing" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2zM16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg><span>Scheduler</span></a>
+<a class="nav-a" href="#" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-bnc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11l2 2 4-4M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path></svg><span>Attendance</span></a>
+<a class="nav-a" href="#" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-wig" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22zM9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"></path></svg><span>Attendance clarification</span></a>
+<a class="nav-a" href="#" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-beat" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path></svg><span>Medical maintenance</span></a>
+</div>
+<div style="margin-bottom:14px">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:12px;font-weight:600;color:#4b5563"><span>Payroll &amp; finance</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
+<a class="nav-a" href="#" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2zM10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M6 12h.01M18 12h.01"></path></svg><span>Payroll</span></a>
+<a class="nav-a" href="#" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-pop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"></path></svg><span>Employee benefits</span></a>
+<a class="nav-a" href="#" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-shk" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><span>Salaries</span></a>
+<a class="nav-a" href="#" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-bnc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949zM14 18v-7M18 18v-7M3 22h18M6 18v-7"></path></svg><span>Loans</span></a>
+</div>
+<div style="margin-top:4px;padding-top:12px;border-top:1px solid #e8e5df"><a class="nav-a" href="emails.html" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:13.5px;font-weight:500;color:#4b5563;background:transparent;box-shadow:none"><svg class="ico i-tick" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3.5 6.5l8.5 6.5 8.5-6.5"></path></svg><span>Email Template</span></a><a class="nav-a" href="settings.html" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:0 12px;margin:2px 0;white-space:nowrap;border-radius:999px;border:1px solid #e1ded7;text-decoration:none;font-size:13.5px;font-weight:600;color:#14161c;background:linear-gradient(180deg,#fcfbfa,#f4f2ee);box-shadow:0 1px 2px rgba(20,22,28,.07),inset 0 1px 0 #ffffff"><svg class="ico i-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path></svg><span>Settings</span></a></div>
+</aside>
+
+<!-- MAIN -->
+<div style="flex:999 1 560px;min-width:0;margin-top:16px;min-height:calc(100vh - 16px);background:#ffffff;border-top-left-radius:28px;corner-shape:squircle">
+
+<!-- top bar -->
+<header style="position:sticky;top:0;z-index:30;background:#ffffff;border-top-left-radius:28px;corner-shape:squircle;display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;padding:0 0 0 24px;min-height:56px;border-bottom:1px solid #ece9e4">
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#4b5563">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14161c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3zM9 20h6M12 16v4"></path></svg>
+<span style="margin-left:2px">›</span><a href="index.html" style="color:inherit;text-decoration:none">HR management</a><span>›</span>
+<span style="color:#14161c;text-decoration:underline;text-underline-offset:3px">Settings</span>
+</div>
+<div style="display:flex;align-items:center">
+<div style="display:flex;align-items:center;gap:18px;padding:0 24px">
+<button type="button" aria-label="Language" style="border:0;background:none;color:#14161c;display:flex;padding:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c1 4 3 7 7 9M12 5c-1 4-3 7-7 9M14 20l4-9 4 9M15.3 17h5.4"></path></svg></button>
+<button type="button" aria-label="Notifications, new" style="border:0;background:none;color:#14161c;display:flex;position:relative;padding:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 1 1 12 0v6l1.5 2h-15zM10 21h4"></path></svg><span style="position:absolute;top:-2px;right:-1px;width:7px;height:7px;border-radius:50%;background:#e5484d"></span></button>
+<button type="button" aria-label="Theme" class="sq" style="width:32px;height:32px;border-radius:10px;border:0;background:#eeece8;color:#14161c;display:flex;align-items:center;justify-content:center;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5zM17 3v3M15.5 4.5h3"></path></svg></button>
+</div>
+<!--AC--><div class="acct" tabindex="-1" style="border-left:1px solid #ece9e4;align-self:stretch;display:flex"><button type="button" class="acct-b" aria-haspopup="menu" aria-label="Account menu"><div style="width:36px;height:36px;border-radius:50%;background:#3b3f8f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;box-shadow:0 0 0 2px #fff,0 0 0 3px #e3e0da">OA</div><div style="line-height:1.3;text-align:left"><div style="font-weight:600;font-size:13px;color:#14161c">Ozeer Ahmed</div><div style="font-size:13px;color:#6b7280">ozeer.92@yahoo.com</div></div><svg class="acct-c" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:14px"><path d="M6 9l6 6 6-6"></path></svg></button><div class="acct-m" role="menu"><div style="padding:10px 12px 8px"><div style="font-size:13.5px;font-weight:600;color:#14161c">Ozeer Ahmed</div><div style="font-size:12px;color:#6b7280;margin-top:1px">Group HR Manager</div></div><a class="acct-i" role="menuitem" href="profile.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"></path></svg><span>Account settings</span></a><a class="acct-i" role="menuitem" href="profile.html#security"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4zM16.5 7.5h.01"></path></svg><span>Reset password</span></a><a class="acct-i acct-swap" role="menuitem" href="../origin/login.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4M21 7H9M7 21l-4-4 4-4M3 17h12"></path></svg><span>Change to Origin version</span></a><div style="height:1px;background:#eeece7;margin:6px 8px"></div><a class="acct-i acct-out" role="menuitem" href="login.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg><span>Log out</span></a></div></div><!--/AC-->
+</div>
+</header>
+
+<main style="padding:28px 32px 56px 24px;width:100%;box-sizing:border-box">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">
+<div>
+<h1 class="hd" style="margin:0;font-size:30px;font-weight:500">Settings</h1>
+<p style="margin:4px 0 0;font-size:14px;color:#6b7280">Policies, payroll rules, roles and company structure in one place</p>
+</div>
+<div style="position:relative;width:340px;max-width:100%">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;left:14px;top:12px"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+<input type="text" value="{{q}}" onInput="{{ onQ }}" placeholder="Search {{total}} settings" aria-label="Search settings" class="inp" style="height:40px;padding:0 38px 0 38px;border-radius:14px;background:#fff">
+<template data-if="hasQ"><button type="button" aria-label="Clear search" onClick="{{ clear }}" style="position:absolute;right:8px;top:7px;width:26px;height:26px;border:0;border-radius:8px;background:#f3f2ef;color:#4b5563;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></template>
+</div>
+</div>
+
+<template data-if="hasPins">
+<div class="card" style="margin-top:20px;border:1px solid #e8e5df;background:#fff;border-radius:24px;padding:16px 20px">
+<div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#374151"><svg width="14" height="14" viewBox="0 0 24 24" fill="#c98a0d" stroke="#c98a0d" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg>Pinned<span style="font-weight:400;color:#6b7280">Your shortcuts. Star any setting below to add it here</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+<template data-for="pinned" data-as="p"><a href="#" class="pchip"><span style="font-weight:600">{{p.name}}</span><span style="color:#6b7280;font-size:12px">{{p.group}}</span></a></template>
+</div>
+</div>
+</template>
+
+<div style="columns:3 320px;column-gap:16px;margin-top:16px">
+<template data-for="cards" data-as="c">
+<section class="card" style="break-inside:avoid;margin:0 0 16px;border:1px solid #e8e5df;background:#fff;border-radius:24px;padding:20px 12px 12px">
+<div style="display:flex;align-items:center;gap:12px;padding:0 12px 10px">
+<span style="width:34px;height:34px;border-radius:12px;background:#f3f2ef;color:#14161c;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg></span>
+<h2 class="hd" style="margin:0;font-size:20px;font-weight:500;flex:1">{{c.title}}</h2>
+<span style="font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums">{{c.count}}</span>
+</div>
+<template data-for="c.items" data-as="i">
+<div class="srow"><a href="#" class="sl"><span>{{i.name}}</span><svg class="sa" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<button type="button" class="{{i.scls}}" aria-label="{{i.label}}" onClick="{{ i.pin }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="{{i.star}}" stroke="{{i.starStroke}}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg></button></div>
+</template>
+</section>
+</template>
+</div>
+
+<template data-if="none">
+<div style="margin-top:40px;text-align:center;color:#6b7280;font-size:14px">No settings match "{{q}}". Try a shorter word like payroll, leave or roles.</div>
+</template>
+</main>
+</div>
+</div>
+</div><div id="app"></div>
+<script>
+class DCLogic{constructor(p){this.props=p||{};}setState(o){Object.assign(this.state,o);window.__render();}}
+function get(sc,p){return p.trim().split('.').reduce((a,k)=>a==null?a:a[k],sc);}
+function interp(str,sc){return str.replace(/\{\{\s*([\w.]+)\s*\}\}/g,(m,p)=>{const v=get(sc,p);return v==null?'':v});}
+function rend(node,sc,out){
+  for(const n of node.childNodes){
+    if(n.nodeType===3){out.appendChild(document.createTextNode(interp(n.textContent,sc)));continue}
+    if(n.nodeType!==1)continue;
+    if(n.tagName==='TEMPLATE'){
+      const src=n.content||n;
+      if(n.dataset.for){const l=get(sc,n.dataset.for)||[];for(const it of l){rend(src,Object.assign(Object.create(sc),{[n.dataset.as]:it}),out)}}
+      else if(n.dataset.if){if(get(sc,n.dataset.if))rend(src,sc,out)}
+      continue}
+    const c=document.createElementNS(n.namespaceURI,n.localName);
+    if(n.namespaceURI.includes('svg')){/* svg handled below */}
+    out.appendChild(c);
+    for(const a of n.attributes){
+      const m=a.value.match(/^\{\{\s*([\w.]+)\s*\}\}$/);
+      if(/^on/i.test(a.name)&&m){const f=get(sc,m[1]);c.addEventListener(a.name.slice(2).toLowerCase()==='input'?'input':a.name.slice(2).toLowerCase(),f);continue}
+      c.setAttribute(a.name,interp(a.value,sc));
+    }
+    rend(n,sc,c);
+  }
+}
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { q: '', pins: ['Organization/Roles & Permissions', 'Payroll & finance/Attendance Policies', 'Leaves/Leaves Types'] };
+    this.tabIds = [];
+  }
+  tc(s) { return s.toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase()); }
+  flag(code) {
+    const F = {
+      PS: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'><rect width='22' height='5.4' fill='#111'/><rect y='5.3' width='22' height='5.4' fill='#fff'/><rect y='10.6' width='22' height='5.4' fill='#17a14a'/><path d='M0 0L9 8L0 16Z' fill='#d62b2b'/></svg>",
+      EG: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'><rect width='22' height='5.4' fill='#ce1126'/><rect y='5.3' width='22' height='5.4' fill='#fff'/><rect y='10.6' width='22' height='5.4' fill='#111'/><circle cx='11' cy='8' r='1.7' fill='#c8a02a'/></svg>",
+      SA: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'><rect width='22' height='16' fill='#0b7a43'/><rect x='5' y='5' width='12' height='1.6' rx='.8' fill='#fff'/><rect x='6' y='8' width='10' height='1.1' rx='.5' fill='#fff'/><rect x='6' y='11' width='10' height='1.1' rx='.5' fill='#fff'/></svg>",
+      JO: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'><rect width='22' height='5.4' fill='#111'/><rect y='5.3' width='22' height='5.4' fill='#fff'/><rect y='10.6' width='22' height='5.4' fill='#17a14a'/><path d='M0 0L10 8L0 16Z' fill='#d62b2b'/><circle cx='3' cy='8' r='1.1' fill='#fff'/></svg>"
+    };
+    return 'data:image/svg+xml,' + encodeURIComponent(F[code] || F.SA);
+  }
+  avatar(g, seed) {
+    const bgs = ['#e6ecf8', '#f6e7dd', '#e2f1ea', '#efe6f6', '#f8efd9', '#e1eef2'];
+    const skins = ['#f1c9a5', '#e0a982', '#c98c65', '#a96d4a', '#f4d3b4'];
+    const hairs = ['#1d1a18', '#3a2a20', '#2b2623', '#5a3b27'];
+    const bg = bgs[seed % bgs.length], sk = skins[(seed * 3) % skins.length], hr = hairs[(seed * 7) % hairs.length];
+    const cloth = ['#2f5fd0', '#0f766e', '#7c4ddb', '#c2570c', '#14161c', '#b4345a'][(seed * 5) % 6];
+    let top;
+    if (g === 'f') {
+      const scarf = ['#f4f2ee', '#3a3f4b', '#c9b8e8', '#e8c9d3', '#cfe3d8'][seed % 5];
+      top = "<path d='M32 8c-11 0-17 8-17 19v14h34V27C49 16 43 8 32 8z' fill='" + scarf + "'/><ellipse cx='32' cy='30' rx='11' ry='13' fill='" + sk + "'/><path d='M21 26c3-9 19-9 22 0c-5-4-17-4-22 0z' fill='" + scarf + "'/>";
+    } else {
+      const beard = seed % 2 === 0 ? "<path d='M22 33c2 11 18 11 20 0c-3 5-17 5-20 0z' fill='" + hr + "' opacity='.85'/>" : '';
+      top = "<ellipse cx='32' cy='29' rx='11' ry='13' fill='" + sk + "'/>" + beard + "<path d='M20.5 27c-1-12 8-17 15-16c7 1 10 7 8 16c-2-6-5-8-12-8s-9 3-11 8z' fill='" + hr + "'/>";
+    }
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='" + bg + "'/><path d='M8 64c1-13 11-18 24-18s23 5 24 18z' fill='" + cloth + "'/>" + top + "<circle cx='27.5' cy='30' r='1.2' fill='#2b2623'/><circle cx='36.5' cy='30' r='1.2' fill='#2b2623'/><path d='M29 36c2 1.6 4 1.6 6 0' stroke='#8a4b3a' stroke-width='1.2' fill='none' stroke-linecap='round'/></svg>";
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+
+  /* ---------- page-wide effects: magnifier, smooth scroll, reveals, jelly tabs ---------- */
+  fxInit() {
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const fine = !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
+    const f = this._fx = { x: -200, y: -200, tx: -200, ty: -200, s: 0.6, on: false, sy: window.scrollY || 0, st: window.scrollY || 0, anim: false, ix: null, iw: 0, reduced };
+    this._pm = (ev) => { f.tx = ev.clientX; f.ty = ev.clientY; if (!f.on) { f.x = f.tx; f.y = f.ty; f.on = true; } };
+    this._pl = () => { f.on = false; };
+    document.addEventListener('pointermove', this._pm);
+    document.documentElement.addEventListener('mouseleave', this._pl);
+    this._wh = (ev) => {
+      if (ev.defaultPrevented || ev.ctrlKey || reduced) return;
+      for (let n = ev.target; n && n.nodeType === 1 && n !== document.body; n = n.parentNode) {
+        const cs = getComputedStyle(n);
+        if (/(auto|scroll)/.test(cs.overflowY) && n.scrollHeight > n.clientHeight + 1) return;
+        if (/(auto|scroll)/.test(cs.overflowX) && n.scrollWidth > n.clientWidth + 1 && Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+      }
+      ev.preventDefault();
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      f.st = Math.max(0, Math.min(max, (f.anim ? f.st : window.scrollY) + ev.deltaY * (ev.deltaMode === 1 ? 32 : 1)));
+      if (!f.anim) f.sy = window.scrollY;
+      f.anim = true;
+    };
+    this._sc = () => { if (!f.anim) { f.sy = f.st = window.scrollY; } };
+    window.addEventListener('wheel', this._wh, { passive: false });
+    window.addEventListener('scroll', this._sc, { passive: true });
+    this._rs = () => this.fxTabs(false);
+    window.addEventListener('resize', this._rs);
+    const lens = document.getElementById('lens');
+    const loop = () => {
+      if (lens) {
+        f.x += (f.tx - f.x) * 0.18; f.y += (f.ty - f.y) * 0.18;
+        const v = Math.min(1, Math.hypot(f.tx - f.x, f.ty - f.y) / 90);
+        f.s += ((f.on ? 1 : 0.6) - f.s) * 0.18;
+        lens.style.opacity = (f.on && fine && !reduced) ? '1' : '0';
+        lens.style.transform = 'translate3d(' + f.x.toFixed(1) + 'px,' + f.y.toFixed(1) + 'px,0) scale(' + (f.s * (1 + v * 0.1)).toFixed(3) + ',' + (f.s * (1 - v * 0.07)).toFixed(3) + ')';
+      }
+      if (f.anim) {
+        const d = f.st - f.sy; f.sy += d * 0.095;
+        if (Math.abs(d) < 0.4) { f.sy = f.st; f.anim = false; }
+        window.scrollTo(0, f.sy);
+      }
+      this._fxRaf = requestAnimationFrame(loop);
+    };
+    this._fxRaf = requestAnimationFrame(loop);
+    setTimeout(() => { this.fxTabs(false); this.fxReveal(); }, 120);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.fxTabs(false)).catch(() => {});
+  }
+  fxDestroy() {
+    cancelAnimationFrame(this._fxRaf);
+    if (this._pm) document.removeEventListener('pointermove', this._pm);
+    if (this._pl) document.documentElement.removeEventListener('mouseleave', this._pl);
+    if (this._wh) window.removeEventListener('wheel', this._wh);
+    if (this._sc) window.removeEventListener('scroll', this._sc);
+    if (this._rs) window.removeEventListener('resize', this._rs);
+    if (this._io) this._io.disconnect();
+  }
+  fxReveal() {
+    const f = this._fx; if (!f || f.reduced || !window.IntersectionObserver || !document.documentElement.animate) return;
+    if (!this._io) {
+      this._io = new IntersectionObserver((es) => es.forEach(e => {
+        if (!e.isIntersecting) return; const el = e.target; this._io.unobserve(el);
+        el.style.transition = 'opacity .7s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.34,1.3,.64,1)';
+        el.style.opacity = '1'; el.style.transform = 'none';
+        setTimeout(() => { el.style.transition = ''; el.style.transform = ''; el.style.opacity = ''; }, 950);
+      }), { threshold: 0.08 });
+    }
+    let i = 0;
+    document.querySelectorAll('main .card').forEach(el => {
+      if (el._rv) return; el._rv = 1;
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+        el.animate([{ opacity: 0, transform: 'translateY(20px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: (i++) * 70, easing: 'cubic-bezier(.34,1.35,.64,1)', fill: 'backwards' });
+      } else { el.style.opacity = '0'; el.style.transform = 'translateY(40px)'; this._io.observe(el); }
+    });
+  }
+  fxTabs(animate) {
+    const f = this._fx, bar = document.getElementById('tabbar'), ind = document.getElementById('tabind');
+    if (!f || !bar || !ind) return;
+    const ids = this.tabIds;
+    const b = bar.querySelectorAll('button')[Math.max(0, ids.indexOf(this.state.tab))]; if (!b) return;
+    const x = b.offsetLeft, w = b.offsetWidth;
+    ind.style.width = w + 'px'; ind.style.transform = 'translateX(' + x + 'px)';
+    if (animate && f.ix !== null && !f.reduced && ind.animate && Math.abs(x - f.ix) > 1) {
+      const dx = x - f.ix, s = Math.min(0.32, Math.abs(dx) / 700 + 0.08), w0 = f.iw;
+      ind.animate([
+        { transform: 'translateX(' + f.ix + 'px) scale(1,1)', width: w0 + 'px' },
+        { transform: 'translateX(' + (f.ix + dx * 0.5) + 'px) scale(' + (1 + s) + ',' + (1 - s * 0.9) + ')', width: (w0 + w) / 2 + 'px', offset: 0.35 },
+        { transform: 'translateX(' + (x + dx * 0.05) + 'px) scale(' + (1 - s * 0.35) + ',' + (1 + s * 0.45) + ')', width: w + 'px', offset: 0.68 },
+        { transform: 'translateX(' + (x - dx * 0.015) + 'px) scale(' + (1 + s * 0.1) + ',' + (1 - s * 0.12) + ')', width: w + 'px', offset: 0.85 },
+        { transform: 'translateX(' + x + 'px) scale(1,1)', width: w + 'px' }
+      ], { duration: 640, easing: 'cubic-bezier(.3,.9,.4,1)' });
+    }
+    f.ix = x; f.iw = w;
+  }
+
+  /*I18N*/
+  i18nInit() {
+    const W = window;
+    if (W.__fhI18n) { W.__fhI18n.comp = this; W.__fhI18n.walk(document.body); return; }
+    const D = {
+// shell + nav
+"Grok":"غروك","HR management":"إدارة الموارد البشرية","Dashboard":"لوحة التحكم","User":"المستخدمون","Users":"المستخدمون","Requests":"الطلبات","Tasks":"المهام","Time & scheduling":"الوقت والجدولة","Shifts":"المناوبات","Scheduler":"المُجدول","Attendance":"الحضور","Attendance clarification":"توضيح الحضور","Medical maintenance":"الصيانة الطبية","Payroll & finance":"الرواتب والمالية","Payroll":"الرواتب","Employee benefits":"مزايا الموظفين","Salaries":"الرواتب الشهرية","Loans":"القروض","Settings":"الإعدادات","Profile":"الملف الشخصي",
+"OA":"أأ","Ozeer Ahmed":"عذير أحمد","Group HR Manager":"مدير الموارد البشرية للمجموعة","Account settings":"إعدادات الحساب","Reset password":"إعادة تعيين كلمة المرور","Log out":"تسجيل الخروج","Change to Origin version":"التبديل إلى نسخة أوريجن",
+"Collapse sidebar":"طي الشريط الجانبي","Language":"اللغة","Notifications, new":"إشعارات جديدة","Theme":"المظهر","Account menu":"قائمة الحساب",
+// dashboard
+"Marhaban, Ozeer Ahmed":"مرحبًا، عذير أحمد","All branches":"جميع الفروع","Export":"تصدير","Create request":"إنشاء طلب","Overview":"نظرة عامة","Workforce":"القوى العاملة","Headcount":"عدد الموظفين","vs last month":"مقارنة بالشهر الماضي","Present today":"الحاضرون اليوم","vs yesterday":"مقارنة بالأمس","Saudization":"السعودة","Pending approvals":"موافقات معلّقة","than 2 days":"من يومين","Attendance rate":"معدل الحضور","One pillar per day. Height is the share of staff who checked in.":"عمود لكل يوم. يمثّل الارتفاع نسبة الموظفين الذين سجّلوا حضورهم.","14 days":"14 يومًا","30 days":"30 يومًا","Today":"اليوم","30-day average":"متوسط 30 يومًا","Lightest day":"أخف يوم","Drag to rotate":"اسحب للتدوير","Hover a pillar for the day":"مرّر فوق عمود لعرض اليوم","Glass tube = 100%":"الأنبوب الزجاجي = 100%","Present":"حاضر","On leave":"في إجازة","Absent":"غائب","Inactive":"غير نشط","Needs your action":"بانتظار إجرائك","Review":"مراجعة","Resignation":"استقالة","Yesterday":"أمس","Excuse request, full day":"طلب استئذان، يوم كامل","Attendance correction":"تصحيح الحضور","View all requests":"عرض جميع الطلبات","Urgent approvals queue":"قائمة الموافقات العاجلة","Requests awaiting review from team leads and management":"طلبات بانتظار مراجعة قادة الفرق والإدارة","ID":"المعرّف","Request details":"تفاصيل الطلب","Approver":"المعتمِد","Status":"الحالة","Actions":"الإجراءات","Leave":"إجازة","Sick":"مرضية","Requested":"مطلوب","Approve":"موافقة","View":"عرض","Bereavement":"عزاء","Excuse":"استئذان","Full day":"يوم كامل","Annual":"سنوية","Today’s action items":"مهام اليوم","Review 4 probation period renewals":"مراجعة 4 تجديدات لفترة التجربة","Due today, 5:00 PM":"مستحق اليوم، 5:00 م","Audit Q4 health insurance tier updates":"تدقيق تحديثات فئات التأمين الصحي للربع الرابع","Benefits committee":"لجنة المزايا","Sign off mid-month salary adjustments":"اعتماد تعديلات رواتب منتصف الشهر","Celebrations":"المناسبات","Birthdays and work anniversaries this week":"أعياد الميلاد وذكريات العمل هذا الأسبوع","Birthday":"عيد ميلاد","Circulars":"التعاميم","Announcements from HR and management":"إعلانات من الموارد البشرية والإدارة","Winter working hours":"ساعات العمل الشتوية","Hours change to 9:00–18:00 on 1 Dec":"تتغير الساعات إلى 9:00–18:00 في 1 ديسمبر","Leave policy for 2027":"سياسة الإجازات لعام 2027","Up to 10 leave days now carry over":"يمكن الآن ترحيل حتى 10 أيام إجازة","Medical insurance renewal":"تجديد التأمين الطبي","New cards issued by 15 December":"تصدر البطاقات الجديدة بحلول 15 ديسمبر","Infection control refresher":"تحديث مكافحة العدوى","20-minute module, due 20 December":"وحدة مدتها 20 دقيقة، مستحقة في 20 ديسمبر","View more":"عرض المزيد","waiting on manager approval":"بانتظار موافقة المدير","Net payroll":"صافي الرواتب","Employees paid":"الموظفون المدفوع لهم","Open payroll":"فتح الرواتب","Attendance closed":"إقفال الحضور","Adjustments reviewed":"مراجعة التعديلات","Manager approval":"موافقة المدير","Bank transfer":"تحويل بنكي","Payslips sent":"إرسال قسائم الرواتب","After transfer":"بعد التحويل","Dashboard views":"عروض لوحة التحكم","Reset view":"إعادة ضبط العرض","3D chart of daily attendance rate: one pillar per day":"مخطط ثلاثي الأبعاد لمعدل الحضور اليومي: عمود لكل يوم","Staffing by department":"التوظيف حسب القسم","View users":"عرض المستخدمين","Specialized Care Center":"مركز الرعاية التخصصية","Dental and Orthodontic Complex":"مجمع طب الأسنان والتقويم","General Administration":"الإدارة العامة","Administration":"الإدارة","All departments":"جميع الأقسام","Expiring soon":"تنتهي قريبًا","Licences, residency and contracts ending in the next 30 days":"تراخيص وإقامات وعقود تنتهي خلال 30 يومًا","View all":"عرض الكل","Employee":"الموظف","Item":"البند","Expires":"تنتهي في","Time left":"الوقت المتبقي","SCFHS licence":"ترخيص الهيئة السعودية للتخصصات الصحية","Iqama":"الإقامة","Contract renewal":"تجديد العقد","Probation ends":"انتهاء فترة التجربة","Medical insurance":"التأمين الطبي","Weekday pattern":"نمط أيام الأسبوع","Average attendance by day of the week, last 30 days":"متوسط الحضور حسب يوم الأسبوع، آخر 30 يومًا","Exceptions today":"استثناءات اليوم","Check-ins that need a decision":"تسجيلات حضور تحتاج إلى قرار","Late arrivals":"حالات التأخير","Checked in 15+ minutes after shift start":"سجّل حضوره بعد بدء المناوبة بأكثر من 15 دقيقة","Missing check-out":"لم يُسجَّل الانصراف","No check-out recorded yesterday":"لم يُسجَّل انصراف أمس","Absent without request":"غياب دون طلب","No leave or excuse on file":"لا توجد إجازة أو استئذان مسجّل","Shift swaps waiting":"تبديلات مناوبة معلّقة","Need manager approval":"تحتاج موافقة المدير","Payroll cost by department":"تكلفة الرواتب حسب القسم","Share of the November net payroll":"الحصة من صافي رواتب نوفمبر","Batch 2026-11":"الدفعة 2026-11",
+// users
+"Manage employee directory, team roles, nationality, contact details, and account status":"إدارة دليل الموظفين وأدوار الفرق والجنسية وبيانات التواصل وحالة الحساب","Send Invitation":"إرسال دعوة","Create User":"إنشاء مستخدم","Total users":"إجمالي المستخدمين","All registered employees":"جميع الموظفين المسجّلين","Active accounts":"الحسابات النشطة","Inactive or suspended":"غير نشط أو موقوف","Deactivated or pending review":"معطّل أو بانتظار المراجعة","Pending invitations":"دعوات معلّقة","Awaiting user activation":"بانتظار تفعيل المستخدم","Workforce map":"خريطة القوى العاملة","A cutaway of the Farabi hospital. Each floor is a unit, each figure is a person, and empty outlines are approved positions still open. Select a floor to lift the ones above it and filter the directory.":"مقطع لمستشفى الفارابي. كل طابق وحدة، وكل مجسّم موظف، والمخططات الفارغة وظائف معتمدة لا تزال شاغرة. اختر طابقًا لرفع ما فوقه وتصفية الدليل.","Department":"القسم","Tenure":"مدة الخدمة","Hide map":"إخفاء الخريطة","Show map":"إظهار الخريطة","people":"موظفًا","Open positions":"الوظائف الشاغرة","approved, unfilled":"معتمدة وغير مشغولة","Average tenure":"متوسط مدة الخدمة","years":"سنوات","Figure height = years of service":"ارتفاع المجسّم = سنوات الخدمة","Outline = open position":"المخطط = وظيفة شاغرة","Floors, top to bottom":"الطوابق من الأعلى إلى الأسفل","HR & Payroll":"الموارد البشرية والرواتب","General Admin":"الإدارة العامة","Technical Services":"الخدمات الفنية","Clinical Quality & Labs":"الجودة السريرية والمختبرات","Specialized Care":"الرعاية التخصصية","Specialist Clinics":"العيادات التخصصية","Dental Support & Labs":"دعم الأسنان والمختبرات","Dental & Ortho Complex":"مجمع الأسنان والتقويم","Orthodontics":"التقويم","Dental Clinics":"عيادات الأسنان","All Users":"جميع المستخدمين","Active":"نشط","In Active":"غير نشط","Filter":"تصفية","Name":"الاسم","Job title":"المسمى الوظيفي","Nationality":"الجنسية","Location":"الموقع","Phone":"الهاتف","You":"أنت","Technical Services Consultant":"استشاري الخدمات الفنية","Palestine":"فلسطين","Worker":"عامل","Egypt":"مصر","Investor Relations Specialist":"أخصائي علاقات المستثمرين","HR Operations Specialist":"أخصائي عمليات الموارد البشرية","Saudi Arabia":"المملكة العربية السعودية","Doctor":"طبيب","Al Farabi Dental and Orthodontic Complex":"مجمع الفارابي لطب الأسنان والتقويم","Senior Payroll Accountant":"محاسب رواتب أول","Clinical Quality Officer":"مسؤول الجودة السريرية","Jordan":"الأردن","Patient Coordinator":"منسق المرضى","10/pages":"10/صفحة","Map view":"عرض الخريطة","Building view":"عرض المبنى","Exploded view":"العرض المفكّك","3D cutaway of the Farabi hospital: one figure per person, one floor per unit":"مقطع ثلاثي الأبعاد لمستشفى الفارابي: مجسّم لكل موظف وطابق لكل وحدة","Search users":"ابحث عن المستخدمين","Select all users":"تحديد جميع المستخدمين","Select user":"تحديد المستخدم","View user":"عرض المستخدم","Delete user":"حذف المستخدم","Next page":"الصفحة التالية","Previous page":"الصفحة السابقة","Al Farabi Hospital":"مستشفى الفارابي","Today’s attendance":"حضور اليوم","New joiner":"موظف جديد","12+ years":"12+ سنة","Inactive accounts load here. None appear in this sample page.":"تظهر الحسابات غير النشطة هنا. لا يوجد أي منها في صفحة العينة هذه.","Dentist":"طبيب أسنان","Dental Assistant":"مساعد طبيب أسنان","Receptionist":"موظف استقبال","Orthodontist":"أخصائي تقويم","Dental Hygienist":"أخصائي صحة الفم","Lab Technician":"فني مختبر","Sterilization Technician":"فني تعقيم","Nurse":"ممرض","Specialist Physician":"طبيب أخصائي","IT Support Engineer":"مهندس دعم تقنية المعلومات","Biomedical Engineer":"مهندس طب حيوي","Recruiter":"أخصائي توظيف","Office Coordinator":"منسق مكتب","Pakistan":"باكستان","India":"الهند","Syria":"سوريا","Lebanon":"لبنان","Sudan":"السودان","Yemen":"اليمن","Philippines":"الفلبين","Head Office":"المكتب الرئيسي","Riyadh":"الرياض","Jeddah":"جدة","Dammam":"الدمام","Khobar":"الخبر","Medina":"المدينة المنورة","Mecca":"مكة المكرمة",
+// requests
+"Leave, excuse, shift swap and attendance requests from every branch":"طلبات الإجازة والاستئذان وتبديل المناوبات والحضور من جميع الفروع","My Requests":"طلباتي","My Approvals":"موافقاتي","Approved this month":"المعتمدة هذا الشهر","Rejected this month":"المرفوضة هذا الشهر","Average response":"متوسط الاستجابة","All":"الكل","Approved":"معتمد","Rejected":"مرفوض","Cancelled":"ملغى","Requested on":"تاريخ الطلب","Leave request":"طلب إجازة","Excuse request":"طلب استئذان","Partial":"جزئي","Shift swap":"تبديل مناوبة","Missed check-out":"نسيان الانصراف","Maternity":"أمومة","30 days notice":"إشعار 30 يومًا","Unpaid":"بدون راتب","Request scope":"نطاق الطلبات","Request status":"حالة الطلب","Search requests":"ابحث في الطلبات","Select all requests":"تحديد جميع الطلبات","Select request":"تحديد الطلب","View request":"عرض الطلب","Delete request":"حذف الطلب","No requests match these filters.":"لا توجد طلبات تطابق عوامل التصفية هذه.","Details":"التفاصيل","Approvers":"المعتمِدون","Request ID":"رقم الطلب","Request type":"نوع الطلب","Created by":"أنشأه","Current approver":"المعتمِد الحالي","Reason":"السبب","Flu with a fever. The doctor advised three days of rest and the medical note is attached.":"إنفلونزا مع حمى. نصح الطبيب بالراحة ثلاثة أيام، والتقرير الطبي مرفق.","Comments":"التعليقات","Submitted this request with the details above.":"قدّم هذا الطلب بالتفاصيل أعلاه.","Send":"إرسال","Close":"إغلاق","Cancel request":"إلغاء الطلب","Reject":"رفض","Copy request ID":"نسخ رقم الطلب","Request sections":"أقسام الطلب","Write a comment":"اكتب تعليقًا","Each request moves through its approvers in order.":"يمر كل طلب على معتمِديه بالترتيب.","Direct manager":"المدير المباشر","Waiting":"بانتظار","Department head":"رئيس القسم","Queued":"في الانتظار","HR operations":"عمليات الموارد البشرية","Not reached":"لم يصل بعد","Annual leave for a family trip. Handover notes are shared with the team.":"إجازة سنوية لرحلة عائلية. تمت مشاركة ملاحظات التسليم مع الفريق.","Approved. Please hand over open work before the leave starts.":"تمت الموافقة. يرجى تسليم الأعمال المفتوحة قبل بدء الإجازة.","Personal matter. No longer needed, so the request was cancelled.":"أمر شخصي. لم يعد مطلوبًا، لذلك أُلغي الطلب.","Cancelled by the requester.":"ألغاه مقدّم الطلب.","Just now":"الآن","Family bereavement. Travelling to Amman for the funeral and the days that follow.":"وفاة في العائلة. السفر إلى عمّان لحضور العزاء والأيام التالية.",
+// profile
+"Back to Users":"العودة إلى المستخدمين","Group HR Manager · Human Resources · Head Office, Riyadh":"مدير الموارد البشرية للمجموعة · الموارد البشرية · المكتب الرئيسي، الرياض","Employee no.":"الرقم الوظيفي","Sync device":"مزامنة الجهاز","New request":"طلب جديد","Time with Farabi":"المدة في الفارابي","Annual leave left":"الإجازة السنوية المتبقية","Attendance, November":"الحضور، نوفمبر","Reports to":"يرفع تقاريره إلى","Hamdan Ghanem":"حمدان غانم","Personal":"البيانات الشخصية","Job":"الوظيفة","Finance & salary":"المالية والراتب","Contract":"العقد","Leaves":"الإجازات","Assets":"العُهد","Security":"الأمان","Employee profile":"ملف الموظف","Contact details and basics shown across the HR app":"بيانات التواصل والمعلومات الأساسية المعروضة في تطبيق الموارد البشرية","Edit":"تعديل","Full name (English)":"الاسم الكامل (بالإنجليزية)","Full name (Arabic)":"الاسم الكامل (بالعربية)","Email":"البريد الإلكتروني","Date of birth":"تاريخ الميلاد","Gender":"الجنس","Male":"ذكر","Female":"أنثى","Country":"الدولة","Pakistani":"باكستاني","Religion":"الديانة","Muslim":"مسلم","Marital status":"الحالة الاجتماعية","Married":"متزوج","Identity documents":"وثائق الهوية","Needed for payroll, GOSI and visa renewals":"مطلوبة للرواتب والتأمينات الاجتماعية وتجديد التأشيرات","Document type":"نوع الوثيقة","Iqama (residence permit)":"الإقامة (تصريح الإقامة)","Iqama number":"رقم الإقامة","Iqama expiry":"انتهاء الإقامة","Passport number":"رقم جواز السفر","Add":"إضافة","Passport expiry":"انتهاء جواز السفر","Address":"العنوان","Where payslips and letters are sent":"حيث تُرسل قسائم الرواتب والخطابات","City":"المدينة","District":"الحي","Street":"الشارع","Postal code":"الرمز البريدي","Emergency contact":"جهة اتصال الطوارئ","Who we call if something happens at work":"من نتصل به إذا حدث شيء في العمل","Contact name":"اسم جهة الاتصال","Relationship":"صلة القرابة","Profile complete":"اكتمال الملف","Quick contact":"تواصل سريع","Work email":"البريد الإلكتروني للعمل","Desk":"المكتب","HQ · 3rd floor":"المقر الرئيسي · الطابق الثالث","HQ":"المقر الرئيسي","3rd floor":"الطابق الثالث","Profile sections":"أقسام الملف","Copy":"نسخ","Position":"المنصب","Changes go through a request so they are approved and logged":"تمر التغييرات عبر طلب لتُعتمد وتُسجَّل","Human Resources":"الموارد البشرية","Branch":"الفرع","Head Office, Riyadh":"المكتب الرئيسي، الرياض","Employment type":"نوع التوظيف","Full-time":"دوام كامل","Grade":"الدرجة","Work location":"موقع العمل","Riyadh HQ, 3rd floor":"المقر الرئيسي بالرياض، الطابق الثالث","Joined":"تاريخ الانضمام","Probation":"فترة التجربة","Reporting line":"التسلسل الإداري","General Manager":"المدير العام","reports to":"يرفع إليه","HR Specialist":"أخصائي موارد بشرية","direct report":"مرؤوس مباشر","Payroll Officer":"مسؤول الرواتب","Recruitment Lead":"قائد التوظيف","Career history":"المسار الوظيفي","Current":"الحالي","HR Manager":"مدير الموارد البشرية","Jeddah branch":"فرع جدة","Pay at a glance":"الراتب في لمحة","Monthly, in Saudi riyals":"شهريًا، بالريال السعودي","Gross monthly":"الإجمالي الشهري","Basic salary":"الراتب الأساسي","Allowances":"البدلات","Next payday":"يوم الصرف القادم","Salary breakdown":"تفاصيل الراتب","Housing allowance":"بدل السكن","Transport allowance":"بدل النقل","GOSI deduction":"استقطاع التأمينات الاجتماعية","Net salary":"صافي الراتب","Last revision":"آخر مراجعة","Bank details":"البيانات البنكية","Bank":"البنك","Al Rajhi Bank":"مصرف الراجحي","IBAN":"الآيبان","Account holder":"صاحب الحساب","Payment method":"طريقة الدفع","Recent payslips":"أحدث قسائم الرواتب","Paid":"مدفوع","Download":"تنزيل","Download started":"بدأ التنزيل","Contract terms":"شروط العقد","Contract type":"نوع العقد","Unlimited":"غير محدد المدة","Start date":"تاريخ البدء","Notice period":"فترة الإشعار","60 days":"60 يومًا","Working hours":"ساعات العمل","48 hours / week":"48 ساعة / أسبوع","Annual leave":"إجازة سنوية","Documents":"المستندات","Employment contract.pdf":"عقد العمل.pdf","Salary revision letter 2025.pdf":"خطاب مراجعة الراتب 2025.pdf","Confidentiality agreement.pdf":"اتفاقية السرية.pdf","Leave balance 2026":"رصيد الإجازات 2026","Resets on 1 January":"يُعاد ضبطه في 1 يناير","Emergency":"طارئة","Recent leave":"أحدث الإجازات","Sick leave":"إجازة مرضية","Pending":"معلّق","Month to date":"من بداية الشهر","Days present":"أيام الحضور","Late arrivals ":"حالات التأخير","Absences":"الغياب","Avg check-in":"متوسط الحضور","This week":"هذا الأسبوع","Hours worked per day":"ساعات العمل يوميًا","Recent punches":"أحدث البصمات","In progress":"قيد التنفيذ","Late":"متأخر","Assigned assets":"العُهد المسلّمة","Items currently assigned to you":"العناصر المسلّمة إليك حاليًا","In use":"قيد الاستخدام","Access card":"بطاقة الدخول","Parking tag":"تصريح الموقف","Use at least 8 characters with a capital letter and a number":"استخدم 8 أحرف على الأقل مع حرف كبير ورقم","Current password":"كلمة المرور الحالية","New password":"كلمة المرور الجديدة","Confirm new password":"تأكيد كلمة المرور الجديدة","Enter a new password":"أدخل كلمة مرور جديدة","Update password":"تحديث كلمة المرور","Two-step verification":"التحقق بخطوتين","Ask for a code from your phone when signing in":"اطلب رمزًا من هاتفك عند تسجيل الدخول","Status:":"الحالة:","On":"مفعّل","Off":"متوقف","Where you are signed in":"أماكن تسجيل دخولك","Riyadh, Saudi Arabia":"الرياض، المملكة العربية السعودية","active now":"نشط الآن","This device":"هذا الجهاز","Sign out":"تسجيل الخروج","Cancel":"إلغاء","Save changes":"حفظ التغييرات","Too short":"قصيرة جدًا","Weak":"ضعيفة","Fair":"مقبولة","Good":"جيدة","Strong":"قوية","The two new passwords don't match":"كلمتا المرور الجديدتان غير متطابقتين","Password updated":"تم تحديث كلمة المرور","Device sync started":"بدأت مزامنة الجهاز","Copied employee number":"تم نسخ الرقم الوظيفي","Two-step verification on":"تم تفعيل التحقق بخطوتين","Two-step verification off":"تم إيقاف التحقق بخطوتين","Employee profile saved":"تم حفظ ملف الموظف","Identity documents saved":"تم حفظ وثائق الهوية","Address saved":"تم حفظ العنوان","Emergency contact saved":"تم حفظ جهة اتصال الطوارئ","Sign out started":"بدأ تسجيل الخروج",
+// settings
+"Policies, payroll rules, roles and company structure in one place":"السياسات وقواعد الرواتب والأدوار وهيكل الشركة في مكان واحد","Pinned":"المثبّتة","Your shortcuts. Star any setting below to add it here":"اختصاراتك. ضع نجمة على أي إعداد أدناه لإضافته هنا","Roles & Permissions":"الأدوار والصلاحيات","Organization":"المنشأة","Attendance Policies":"سياسات الحضور","Leaves Types":"أنواع الإجازات","Banks":"البنوك","Social Insurance":"التأمينات الاجتماعية","Violations":"المخالفات","Overtime":"العمل الإضافي","Salary Components & Transaction Types":"مكونات الراتب وأنواع المعاملات","Flight Ticket Benefits":"مزايا تذاكر الطيران","Payroll Inputs":"مدخلات الرواتب","Payroll Settings":"إعدادات الرواتب","Payroll Custom Headers":"عناوين الرواتب المخصصة","Included Allowances":"البدلات المشمولة","Stopped Salaries":"الرواتب الموقوفة","Attendance Exemptions":"إعفاءات الحضور","Holidays":"العطلات","Requests & approvals":"الطلبات والموافقات","Letters":"الخطابات","Employees Profile":"ملفات الموظفين","Assets Types":"أنواع العُهد","Finance & Types":"المالية والأنواع","Loan Types":"أنواع القروض","Flight Ticket Prices":"أسعار تذاكر الطيران","Excuse Policies":"سياسات الاستئذان","Forget Punch Policy":"سياسة نسيان البصمة","File Manager":"مدير الملفات","Lab Users":"مستخدمو المختبر","End-Of-Service Settings":"إعدادات نهاية الخدمة","Operations":"العمليات","Devices":"الأجهزة","Security Alerts":"تنبيهات الأمان","Bulk Import/Export":"الاستيراد والتصدير المجمّع","All Reports":"جميع التقارير","Reports History":"سجل التقارير","Bulk Update":"التحديث المجمّع","Audit Logs":"سجلات التدقيق","Notifications":"الإشعارات","Late Attendance Policy":"سياسة التأخير","Late-Return Notice Settings":"إعدادات إشعار التأخر في العودة","Regions & locations":"المناطق والمواقع","Branches":"الفروع","Departments":"الأقسام","Departments Chart":"الهيكل التنظيمي للأقسام","Regions":"المناطق","Areas":"النطاقات","Business Units":"وحدات الأعمال","Search settings":"ابحث في الإعدادات","Clear search":"مسح البحث","Payroll & Finance":"الرواتب والمالية","Requests & Approvals":"الطلبات والموافقات","Regions & Locations":"المناطق والمواقع",
+// misc short words
+"Sun":"الأحد","Mon":"الاثنين","Tue":"الثلاثاء","Wed":"الأربعاء","Thu":"الخميس","Fri":"الجمعة","Sat":"السبت","Item ":"البند","Email Template":"قالب البريد الإلكتروني","The emails Farabi HR sends to employees, in Arabic and English, built on the Cream design system":"الرسائل التي يرسلها نظام الفارابي للموارد البشرية إلى الموظفين، بالعربية والإنجليزية، مبنية على نظام تصميم Cream","Send test email":"إرسال رسالة تجريبية","Copy HTML":"نسخ HTML","Templates":"القوالب","HR circular":"تعميم إداري","Announcements and policy updates":"الإعلانات وتحديثات السياسات","Request approved":"تمت الموافقة على الطلب","Sent when the last approver signs off":"تُرسل عند موافقة آخر معتمِد","Payslip ready":"قسيمة الراتب جاهزة","Monthly, after the bank transfer":"شهريًا، بعد التحويل البنكي","Password reset":"إعادة تعيين كلمة المرور","Security code, expires in 10 minutes":"رمز أمان ينتهي خلال 10 دقائق","Content language":"لغة المحتوى","Bilingual":"ثنائي اللغة","Arabic":"العربية","English":"الإنجليزية","Preview":"المعاينة","Desktop":"سطح المكتب","Mobile":"الجوال","From":"المرسل","Width":"العرض","600 px, fluid on mobile":"600 بكسل، مرن على الجوال","Fonts":"الخطوط","Web fonts with safe fallbacks":"خطوط ويب مع بدائل آمنة","Test email sent to ozeer.92@yahoo.com":"أُرسلت رسالة تجريبية إلى ozeer.92@yahoo.com","Email HTML copied":"تم نسخ HTML الرسالة","Language toggle":"تبديل اللغة","Clear department filter":"مسح تصفية القسم","Maternity leave":"إجازة أمومة","Out not yet":"لم يُسجَّل الانصراف بعد"
+};
+    const NM0 = {"Ahmed":"أحمد","Ahmad":"أحمد","Mohammed":"محمد","Mohamed":"محمد","Muhammad":"محمد","Khaled":"خالد","Sarah":"سارة","Reem":"ريم","Omar":"عمر","Fatima":"فاطمة","Yousef":"يوسف","Layla":"ليلى","Hassan":"حسن","Noura":"نورة","Ibrahim":"إبراهيم","Maha":"مها","Tariq":"طارق","Huda":"هدى","Salman":"سلمان","Rana":"رنا","Faisal":"فيصل","Amal":"أمل","Majed":"ماجد","Saeed":"سعيد","Basim":"باسم","Hamdan":"حمدان","Ghanem":"غانم","Hamad":"حمد","Kamal":"كمال","Sayed":"سيد","Abdulqader":"عبدالقادر","Abu":"أبو","Alola":"العلا","Moustafa":"مصطفى","Elsayed":"السيد","Elnaggar":"النجار","Saad":"سعد","Abdullah":"عبدالله","Hafiz":"حافظ","Fahmi":"فهمي","Mehmood":"محمود","Mahmood":"محمود","Nasser":"ناصر","Hind":"هند","Aisha":"عائشة","Lina":"لينا","Haddad":"حداد","Ozeer":"عذير","Almasri":"المصري","Alotaibi":"العتيبي","Khalil":"خليل","Mansour":"منصور","Farouk":"فاروق","Al-Ghamdi":"الغامدي","Al-Mutawa":"المطوع","Al-Otaibi":"العتيبي","Al-Harbi":"الحربي","Al-Qahtani":"القحطاني","Al-Zahrani":"الزهراني","Al-Mutairi":"المطيري","Al-Mansour":"المنصور","Al-Juhani":"الجهني","Al-Rashid":"الراشد","Al-Shehri":"الشهري","Al-Dosari":"الدوسري","Al-Shammari":"الشمري","Al-Subaie":"السبيعي","Al-Anazi":"العنزي","Al-Malki":"المالكي","Al-Amri":"العمري","Yasser":"ياسر","Waleed":"وليد","Nawaf":"نواف","Turki":"تركي","Sultan":"سلطان","Abdulrahman":"عبدالرحمن","Abdulaziz":"عبدالعزيز","Fahad":"فهد","Bandar":"بندر","Mishal":"مشعل","Dana":"دانة","Joud":"جود","Lama":"لمى","Nora":"نورة","Hessa":"حصة","Shahd":"شهد","Ali":"علي","Hussein":"حسين","Zainab":"زينب","Mariam":"مريم","Yara":"يارا","Ziad":"زياد","Karim":"كريم","Rami":"رامي","Samir":"سمير","Adel":"عادل","Hani":"هاني","Osama":"أسامة","Mazen":"مازن","Bilal":"بلال","Imran":"عمران","Zahid":"زاهد","Asif":"آصف","Sana":"ثناء","Nadia":"نادية","Kareem":"كريم","Youssef":"يوسف","Hamza":"حمزة","Anas":"أنس","Talal":"طلال","Majid":"ماجد","Sami":"سامي","Rashid":"راشد","Saleh":"صالح","Jamal":"جمال","Nabil":"نبيل","Mona":"منى","Ghada":"غادة","Salma":"سلمى","Rawan":"روان","Abeer":"عبير","Hala":"هالة","Al-Saud":"آل سعود","Al-Sharif":"الشريف","Al-Hashimi":"الهاشمي","Mostafa":"مصطفى","Abdelrahman":"عبدالرحمن","Tamer":"تامر","Hesham":"هشام","Ayman":"أيمن","Al-Farsi":"الفارسي","Qureshi":"قريشي","Siddiqui":"صديقي","Khan":"خان","Malik":"مالك","Hussain":"حسين","Al-Khatib":"الخطيب","Nasr":"نصر","Saber":"صابر","Darwish":"درويش","Awad":"عوض","Zaki":"زكي","Shaker":"شاكر","Dr.":"د."};
+    const NM = {}; Object.keys(NM0).forEach(k => { NM[k.toLowerCase()] = NM0[k]; });
+    const MO = { Jan: 'يناير', January: 'يناير', Feb: 'فبراير', February: 'فبراير', Mar: 'مارس', March: 'مارس', Apr: 'أبريل', April: 'أبريل', May: 'مايو', Jun: 'يونيو', June: 'يونيو', Jul: 'يوليو', July: 'يوليو', Aug: 'أغسطس', August: 'أغسطس', Sep: 'سبتمبر', September: 'سبتمبر', Oct: 'أكتوبر', October: 'أكتوبر', Nov: 'نوفمبر', November: 'نوفمبر', Dec: 'ديسمبر', December: 'ديسمبر' };
+    const WD = { Sun: 'الأحد', Sunday: 'الأحد', Mon: 'الاثنين', Monday: 'الاثنين', Tue: 'الثلاثاء', Tuesday: 'الثلاثاء', Wed: 'الأربعاء', Wednesday: 'الأربعاء', Thu: 'الخميس', Thursday: 'الخميس', Fri: 'الجمعة', Friday: 'الجمعة', Sat: 'السبت', Saturday: 'السبت', AM: 'ص', PM: 'م' };
+    const LAT = /[A-Za-z]/;
+    const days = (n) => { n = +n; return n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : (n >= 3 && n <= 10) ? n + ' أيام' : n + ' يومًا'; };
+    const names = (s) => { const tk = s.trim().split(/\s+/); if (!tk.length || !tk[0]) return null; const o = []; for (const t of tk) { const v = NM[t.replace(/[,.]$/, '').toLowerCase()]; if (!v) return null; o.push(v); } return o.join(' '); };
+    const date = (s) => { if (!/^[A-Za-z0-9 ,:–\-\/]+$/.test(s) || !LAT.test(s)) return null; let bad = false; const r = s.replace(/[A-Za-z]+/g, (w) => { const v = MO[w] || WD[w]; if (!v) bad = true; return v || w; }); return bad ? null : r.replace(/,/g, '،'); };
+    let T;
+    const S = (x) => { const v = T(x); return v == null ? x : v; };
+    const RX = [
+      [/^Showing (\d+)-(\d+) of ([\d,]+) (items|requests)$/, m => 'عرض ' + m[1] + '–' + m[2] + ' من ' + m[3] + (m[4] === 'items' ? ' عنصر' : ' طلب')],
+      [/^Showing (\d+) matching rows from this page$/, m => 'عرض ' + m[1] + ' من الصفوف المطابقة في هذه الصفحة'],
+      [/^([\d.,]+)% staffed$/, m => 'نسبة الإشغال ' + m[1] + '%'],
+      [/^([\d,]+) open$/, m => m[1] + ' شاغرة'],
+      [/^SAR ([\d,.]+)$/, m => m[1] + ' ر.س'],
+      [/^([+−-]?[\d.]+) h$/, m => m[1] + ' س'],
+      [/^(\d+) h (\d+) m$/, m => m[1] + ' س ' + m[2] + ' د'],
+      [/^(\d+) y (\d+) m$/, m => m[1] + ' سنوات و' + m[2] + ' أشهر'],
+      [/^(\d+) days?$/, m => days(m[1])],
+      [/^(\d+) of (\d+) days left$/, m => 'متبقٍ ' + m[1] + ' من ' + m[2] + ' يومًا'],
+      [/^([+−-]?[\d.,]+) pts$/, m => m[1] + ' نقطة'],
+      [/^(\d+) older$/, m => m[1] + ' أقدم'],
+      [/^([\d.]+)% of workforce$/, m => m[1] + '% من القوى العاملة'],
+      [/^(\d+) of (\d+) still open$/, m => m[1] + ' من ' + m[2] + ' لا تزال مفتوحة'],
+      [/^Due (.+)$/, m => 'مستحق ' + S(m[1])],
+      [/^Paid (.+)$/, m => 'دُفع ' + S(m[1])],
+      [/^Requested on (.+)$/, m => 'طُلب في ' + S(m[1])],
+      [/^Employee no\. ?(\d+)$/, m => 'الرقم الوظيفي ' + m[1]],
+      [/^Still missing \((\d+)\)$/, m => 'لا يزال ناقصًا (' + m[1] + ')'],
+      [/^Search (\d+) settings$/, m => 'ابحث في ' + m[1] + ' إعدادًا'],
+      [/^Pin (.+)$/, m => 'تثبيت ' + S(m[1])],
+      [/^Unpin (.+)$/, m => 'إلغاء تثبيت ' + S(m[1])],
+      [/^No settings match "(.*)"\..*$/, m => 'لا توجد إعدادات تطابق "' + m[1] + '". جرّب كلمة أقصر مثل الرواتب أو الإجازة أو الأدوار.'],
+      [/^(\d+) requests waiting for approval$/, m => m[1] + ' طلبًا بانتظار الموافقة'],
+      [/^(\d+)h ago$/, m => 'قبل ' + m[1] + ' س'],
+      [/^(\d+) days ago$/, m => 'قبل ' + days(m[1])],
+      [/^(\d+) hours ago$/, m => 'قبل ' + m[1] + ' ساعات'],
+      [/^(\d+)-year work anniversary$/, m => 'ذكرى العمل (' + m[1] + ' سنوات)'],
+      [/^avg ([\d.]+%)$/, m => 'المتوسط ' + m[1]],
+      [/^(\d+) approved positions are still open$/, m => m[1] + ' وظيفة معتمدة لا تزال شاغرة'],
+      [/^([\d,]+) of ([\d,]+) active$/, m => m[1] + ' من ' + m[2] + ' نشط'],
+      [/^([\d.]+)% active workforce$/, m => m[1] + '% من القوى العاملة نشطة'],
+      [/^([\d,]+) (employees|people)$/, m => m[1] + ' موظفًا'],
+      [/^([\d,]+) open positions$/, m => m[1] + ' وظيفة شاغرة'],
+      [/^([\d.]+)% present today\. Show the map to explore floors and departments\.$/, m => m[1] + '% حاضرون اليوم. أظهر الخريطة لاستكشاف الطوابق والأقسام.'],
+      [/^In (\d\d:\d\d)$/, m => 'دخول ' + m[1]],
+      [/^Out (\d\d:\d\d)$/, m => 'انصراف ' + m[1]],
+      [/^(.+) to now$/, m => S(m[1]) + ' حتى الآن'],
+      [/^(.+) to (.+)$/, m => { const a = LAT.test(m[1]) ? T(m[1]) : m[1], b = T(m[2]); return a != null && b != null ? a + ' إلى ' + b : null; }],
+      [/^Serial (.+)$/, m => 'الرقم التسلسلي ' + m[1]],
+      [/^assigned (.+)$/, m => 'سُلّم في ' + S(m[1])],
+      [/^IMEI ending (\d+)$/, m => 'IMEI ينتهي بـ ' + m[1]],
+      [/^Card (\d+)$/, m => 'بطاقة ' + m[1]],
+      [/^Bay (.+)$/, m => 'موقف ' + m[1]],
+      [/^Signed (.+)$/, m => 'وُقّع في ' + S(m[1])],
+      [/^Issued (.+)$/, m => 'صدر في ' + S(m[1])],
+      [/^Completed (.+)$/, m => 'اكتملت في ' + S(m[1])],
+      [/^(.+), (\d+) days?$/, m => { const a = T(m[1]); return a ? a + '، ' + days(m[2]) : null; }],
+      [/^Shift swap with (.+)$/, m => 'تبديل مناوبة مع ' + (names(m[1]) || m[1])],
+      [/^With (.+)$/, m => 'مع ' + (names(m[1]) || m[1])],
+      [/^Waiting on (\d+) approvers$/, m => 'بانتظار ' + m[1] + ' من المعتمِدين'],
+      [/^Payroll, (.+)$/, m => 'الرواتب، ' + S(m[1])],
+      [/^Pay date (.+)$/, m => 'تاريخ الصرف ' + S(m[1])],
+      [/^Copied (.+)$/, m => 'تم نسخ ' + S(m[1])],
+      [/^(.+) saved$/, m => 'تم حفظ ' + S(m[1])],
+      [/^(.+) started$/, m => 'بدأ ' + S(m[1])],
+      [/^Dr\. (.+)$/, m => { const n = names(m[1]); return n ? 'د. ' + n : null; }],
+      [/^(\d+) (view)$/i, m => m[1]],
+      [/^(.+) view$/, m => { const a = T(m[1]); return a ? 'عرض ' + a : null; }]
+    ];
+    const cache = new Map();
+    T = (k) => {
+      if (k == null) return null; k = String(k).trim(); if (!k || !LAT.test(k)) return null;
+      if (cache.has(k)) return cache.get(k);
+      let v = D[k];
+      if (v === undefined && k.indexOf(' · ') > 0) {
+        const ps = k.split(' · '); const tp = ps.map(p => LAT.test(p) ? T(p) : p);
+        v = tp.some(x => x != null && x !== '') ? tp.map((x, i) => x == null ? ps[i] : x).join(' · ') : undefined;
+      }
+      if (v === undefined) for (const r of RX) { const m = k.match(r[0]); if (m) { const o = r[1](m); if (o != null) { v = o; break; } } }
+      if (v === undefined) { const d = date(k); if (d) v = d; }
+      if (v === undefined) { const n = names(k); if (n) v = n; }
+      if (v === undefined) v = null;
+      cache.set(k, v); return v;
+    };
+    const KEY = 'farabiLang';
+    let lang = 'en';
+    try { lang = localStorage.getItem(KEY) || 'en'; } catch (e) {}
+    const ORIG = new WeakMap(), SET = new WeakMap(), ATTRS = ['placeholder', 'aria-label', 'title'];
+    const skip = (el) => !el || /^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName) || (el.closest && el.closest('[data-no-i18n],code,pre'));
+    const doText = (n) => {
+      const cur = n.nodeValue; if (skip(n.parentElement)) return;
+      if (lang === 'ar') {
+        if (SET.get(n) === cur) return;
+        const k = cur.trim(); if (!k) return; const v = T(k);
+        if (v != null) { ORIG.set(n, cur); const nv = cur.replace(k, v); SET.set(n, nv); n.nodeValue = nv; }
+      } else if (SET.has(n)) { if (SET.get(n) === cur) n.nodeValue = ORIG.get(n); SET.delete(n); }
+    };
+    const doAttr = (el) => {
+      for (const a of ATTRS) {
+        if (!el.hasAttribute(a)) continue; const cur = el.getAttribute(a), ok = 'data-i18n-' + a, sk = ok + '-set';
+        if (lang === 'ar') { if (el.getAttribute(sk) === cur) continue; const v = T(cur); if (v != null) { el.setAttribute(ok, cur); el.setAttribute(sk, v); el.setAttribute(a, v); } }
+        else if (el.hasAttribute(sk)) { if (el.getAttribute(sk) === cur) el.setAttribute(a, el.getAttribute(ok)); el.removeAttribute(sk); }
+      }
+    };
+    const walk = (root) => {
+      if (!root) return;
+      if (root.nodeType === 3) { doText(root); return; }
+      if (root.nodeType !== 1) return;
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const list = [];
+      while ((n = w.nextNode())) list.push(n);
+      list.forEach(doText);
+      if (root.hasAttribute) doAttr(root);
+      root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(doAttr);
+    };
+    const setDir = () => {
+      const h = document.documentElement; h.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr'); h.setAttribute('lang', lang === 'ar' ? 'ar' : 'en');
+    };
+    let busy = false;
+    const mo = new MutationObserver((ms) => {
+      if (busy) return; busy = true;
+      try { for (const m of ms) { if (m.type === 'characterData') doText(m.target); else if (m.type === 'attributes') doAttr(m.target); else m.addedNodes.forEach(walk); } } finally { busy = false; }
+    });
+    // canvas text (3D map labels)
+    const P = CanvasRenderingContext2D.prototype;
+    ['fillText', 'strokeText', 'measureText'].forEach(fn => { const o = P[fn]; P[fn] = function (t, ...a) { if (lang === 'ar') { const v = T(t); if (v != null) t = v; } return o.call(this, t, ...a); }; });
+    const api = W.__fhI18n = {
+      comp: this, T, walk,
+      get lang() { return lang; },
+      set(l) {
+        lang = l; try { localStorage.setItem(KEY, l); } catch (e) {}
+        setDir(); busy = true; try { walk(document.body); } finally { busy = false; }
+        const c = api.comp; if (c) { c.needDraw = true; try { c.fxTabs && c.fxTabs(false); } catch (e) {} }
+        try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+      }
+    };
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('button[aria-label="Language"],button[aria-label="اللغة"],[data-lang-toggle]');
+      if (!b) return; e.preventDefault(); api.set(lang === 'ar' ? 'en' : 'ar');
+    }, true);
+    setDir();
+    if (lang === 'ar') { busy = true; try { walk(document.body); } finally { busy = false; } }
+    mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+  /*/I18N*/
+
+  componentDidMount() { try { this.i18nInit(); } catch (e) {}  this.fxInit(); }
+  componentWillUnmount() { this.fxDestroy(); }
+  renderVals() {
+    const st = this.state;
+    const G = [
+      ['Payroll & finance', 'M3 5v14a9 3 0 0 0 18 0V5M3 5a9 3 0 0 0 18 0 9 3 0 0 0-18 0M3 12a9 3 0 0 0 18 0', ['Banks', 'Social Insurance', 'Attendance Policies', 'Violations', 'Overtime', 'Salary Components & Transaction Types', 'Flight Ticket Benefits', 'Payroll Inputs', 'Payroll Settings', 'Payroll Custom Headers', 'Included Allowances', 'Stopped Salaries', 'Attendance Exemptions']],
+      ['Leaves', 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 16h6', ['Leaves Types', 'Holidays']],
+      ['Requests & approvals', 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5', ['Requests', 'Tasks', 'Letters']],
+      ['Organization', 'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18zM6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4', ['Employees Profile', 'Assets Types', 'Finance & Types', 'Loan Types', 'Flight Ticket Prices', 'Excuse Policies', 'Forget Punch Policy', 'File Manager', 'Roles & Permissions', 'Lab Users', 'End-Of-Service Settings']],
+      ['Operations', 'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0', ['Devices', 'Security Alerts', 'Bulk Import/Export', 'All Reports', 'Reports History', 'Bulk Update', 'Audit Logs']],
+      ['Notifications', 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0', ['Late Attendance Policy', 'Late-Return Notice Settings', 'Notifications']],
+      ['Regions & locations', 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0M15 10a3 3 0 1 0-6 0 3 3 0 0 0 6 0', ['Branches', 'Departments', 'Departments Chart', 'Regions', 'Areas', 'Business Units']]
+    ];
+    const q = st.q.trim().toLowerCase();
+    const pins = st.pins;
+    const key = (g, n) => g + '/' + n;
+    const toggle = (k) => (e) => { if (e && e.stopPropagation) e.stopPropagation(); e && e.preventDefault && e.preventDefault(); const p = pins.includes(k) ? pins.filter(x => x !== k) : pins.concat([k]); this.setState({ pins: p }); };
+    const cards = G.map(g => {
+      const items = g[2].filter(n => !q || n.toLowerCase().includes(q) || g[0].toLowerCase().includes(q)).map(n => { const k = key(g[0], n); const on = pins.includes(k); return { name: n, pin: toggle(k), star: on ? '#c98a0d' : 'none', starStroke: on ? '#c98a0d' : '#9aa0a8', scls: on ? 'stb on' : 'stb', label: (on ? 'Unpin ' : 'Pin ') + n }; });
+      return { title: g[0], icon: g[1], count: g[2].length, items, show: items.length > 0 };
+    }).filter(c => c.show);
+    const pinned = pins.map(k => { const [gt, n] = [k.split('/')[0], k.split('/').slice(1).join('/')]; return { name: n, group: gt, unpin: toggle(k) }; });
+    return { cards, none: cards.length === 0, q: st.q, onQ: (e) => this.setState({ q: e.target.value }), clear: () => this.setState({ q: '' }), hasQ: !!q,
+      pinned, hasPins: pinned.length > 0, total: G.reduce((a, g) => a + g[2].length, 0), shown: cards.reduce((a, c) => a + c.items.length, 0) };
+  }
+}
+
+const SRCH=document.getElementById('src').innerHTML;document.getElementById('src').remove();
+const comp=new Component({});window.comp=comp;
+window.__render=()=>{const app=document.getElementById('app');app.innerHTML='';const v=comp.renderVals();const sc=Object.assign({},v);
+ const tmp=document.createElement('template');tmp.innerHTML=SRCH;rend(tmp.content,sc,app);
+ if(comp.componentDidUpdate)comp.componentDidUpdate();};
+window.__render();
+comp.componentDidMount&&comp.componentDidMount();
+</script></body></html>
