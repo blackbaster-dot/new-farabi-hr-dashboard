@@ -561,21 +561,9 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 </section>
 </template>
 
-<!-- overview: action items + celebrations -->
+<!-- overview: celebrations -->
 <template data-if="isOverview">
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:stretch">
-<section class="card" style="flex:1 1 320px;min-width:0;border:1px solid #e8e5df;background:#fff;border-radius:24px;padding:20px">
-<h2 class="hd" style="margin:0;font-size:21px;font-weight:500">Today’s action items</h2>
-<p style="margin:4px 0 0;font-size:13px;color:#6b7280">{{tasksLeft}}</p>
-<div style="margin-top:8px">
-<template data-for="tasks" data-as="t">
-<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.done }}" style="display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid #eeebe6;background:none;padding:14px 0;color:#14161c">
-<span style="width:18px;height:18px;border-radius:5px;box-sizing:border-box;flex:none;margin-top:1px;display:flex;align-items:center;justify-content:center;background:{{t.boxBg}};border:{{t.boxBd}};color:#fff"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{t.check}}"><path d="M5 12l5 5 9-10"></path></svg></span>
-<span style="min-width:0"><span style="display:block;font-size:13px;font-weight:600;text-decoration:{{t.deco}};color:{{t.fg}}">{{t.title}}</span><span style="display:block;font-size:12px;color:#6b7280;margin-top:2px">{{t.sub}}</span></span>
-</button>
-</template>
-</div>
-</section>
 <section class="card" style="flex:1 1 320px;min-width:0;border:1px solid #e8e5df;background:#fff;border-radius:24px;padding:20px">
 <h2 class="hd" style="margin:0;font-size:21px;font-weight:500">Celebrations</h2>
 <p style="margin:4px 0 0;font-size:13px;color:#6b7280">Birthdays and work anniversaries this week</p>
