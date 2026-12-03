@@ -349,7 +349,7 @@ $('#f-in').addEventListener('submit', e => {
   try { if ($('#keep').checked) localStorage.setItem('origin-email', v); else localStorage.removeItem('origin-email'); } catch (e) {}
   busy($('#go'), true, 'Signing in');
   $('#geo').classList.add('open');
-  try { (($('#keep').checked) ? localStorage : sessionStorage).setItem('origin-auth', '1'); sessionStorage.removeItem('origin-opened'); } catch (e) {}
+  try { (($('#keep').checked) ? localStorage : sessionStorage).setItem('origin-auth', '1'); sessionStorage.removeItem('origin-opened'); localStorage.removeItem('origin-read'); } catch (e) {}
   const next = new URLSearchParams(location.search).get('next');
   setTimeout(() => location.href = next && /^[\w-]+\.html/.test(next) ? next : 'index.html', 900);
 });
