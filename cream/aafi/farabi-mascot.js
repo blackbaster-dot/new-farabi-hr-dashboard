@@ -1,13 +1,13 @@
 /*!
- * Fluffy · Farabi HR dashboard companion · v1.0
+ * Aafi · Farabi HR dashboard companion · v1.0
  * One file, no dependencies. Works in any page or framework.
  *
  *   <script src="farabi-mascot.js" defer></script>
  *   <farabi-mascot></farabi-mascot>                 // docked bottom corner
- *   const fluffy = FarabiMascot.mount({ lang: 'auto' });
- *   fluffy.react('success', { say: true });
- *   fluffy.say('Your report is ready.');
- *   fluffy.track(submitRequest(), { loading: 'Sending…', success: 'Request sent.' });
+ *   const aafi = FarabiMascot.mount({ lang: 'auto' });
+ *   aafi.react('success', { say: true });
+ *   aafi.say('Your report is ready.');
+ *   aafi.track(submitRequest(), { loading: 'Sending…', success: 'Request sent.' });
  */
 (function () {
   'use strict';
@@ -18,8 +18,8 @@
 
   var PHRASES = {
     en: {
-      label: 'Fluffy, your Farabi HR assistant',
-      greet: "Marhaban! I'm Fluffy. I'll keep you company while you work.",
+      label: 'Aafi, your Farabi HR assistant',
+      greet: "Marhaban! I'm Aafi. I'll keep you company while you work.",
       success: ['Done. Nicely handled.', 'Saved. Everything is in order.', 'All set.'],
       error: ["That didn't go through. Let's try once more.", 'Something needs a second look.'],
       loading: ['One moment…', 'Working on it…'],
@@ -30,8 +30,8 @@
       close: 'Close'
     },
     ar: {
-      label: 'فلفي، مساعدك في الفارابي للموارد البشرية',
-      greet: 'مرحباً! أنا فلفي. سأرافقك أثناء عملك.',
+      label: 'عافي، مساعدك في الفارابي للموارد البشرية',
+      greet: 'مرحباً! أنا عافي. سأرافقك أثناء عملك.',
       success: ['تم بنجاح.', 'تم الحفظ، كل شيء على ما يرام.', 'جاهز.'],
       error: ['لم تكتمل العملية، لنحاول مرة أخرى.', 'هناك ما يحتاج إلى مراجعة.'],
       loading: ['لحظة من فضلك…', 'جارٍ العمل…'],
