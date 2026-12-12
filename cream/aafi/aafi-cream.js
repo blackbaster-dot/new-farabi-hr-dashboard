@@ -102,7 +102,7 @@
     document.body.appendChild(o);
     var big = document.createElement(TAG);
     big.setAttribute('position', 'inline');
-    big.setAttribute('size', innerWidth < 560 ? '160' : '220');
+    big.setAttribute('size', V2 ? (innerWidth < 560 ? '124' : '168') : (innerWidth < 560 ? '160' : '220'));
     big.setAttribute('auto', 'false');
     big.setAttribute('sleep-after', '0');
     if (ar) big.setAttribute('lang', 'ar');
@@ -172,7 +172,7 @@
     var firstTime = introNeeded();
     var aafi = window.FarabiMascot.mount({
       lang: 'auto',
-      size: V2 ? 104 : 84,
+      size: V2 ? 76 : 84,
       greeting: firstTime ? false : function (lang) {
         return lang === 'ar' ? 'مرحباً! أنا عافي. سأرافقك أثناء عملك في الفارابي.' : "Marhaban! I'm Aafi. I'll keep you company while you work.";
       },

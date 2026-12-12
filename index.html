@@ -35,9 +35,10 @@ code{display:block;margin-top:16px;font:400 12px/1 'Geist Mono',monospace;color:
 .card:hover .open svg{transform:translateX(2px)}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
 .aafi-bot{position:absolute;z-index:2;top:-30px;right:16px;display:block;text-decoration:none;border-radius:50%}
-.aafi-bot farabi-mascot{display:block}
+.aafi-bot farabi-mascot,.aafi-bot farabi-mascot-v2{display:block}
+.aafi-bot.v2{right:84px;top:-30px}
 .aafi-bot:focus-visible{outline:2px solid #3D5F99;outline-offset:4px}
-.aafi-tip{position:absolute;z-index:2;top:-20px;right:92px;padding:6px 10px;border-radius:999px;background:#16181D;color:#fff;font-size:12px;font-weight:500;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.aafi-tip{position:absolute;z-index:2;top:-20px;right:170px;padding:6px 10px;border-radius:999px;background:#16181D;color:#fff;font-size:12px;font-weight:500;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
 .card:hover .aafi-tip,.aafi-bot:focus-visible+.aafi-tip{opacity:1;transform:none}
 .foot .ds-row{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
 .ds.aafi svg{color:#c8102e}
@@ -52,9 +53,9 @@ code{display:block;margin-top:16px;font:400 12px/1 'Geist Mono',monospace;color:
 <p class="sub">Two dashboard designs to compare. Click a card to open its dashboard, or open its design system.</p>
 <div class="grid">
 <div class="card">
-<a class="aafi-bot" href="aafi.html" aria-label="Meet Aafi, the Cream dashboard companion"><farabi-mascot id="cardAafi" position="inline" size="64" auto="false" sleep-after="0"></farabi-mascot></a><span class="aafi-tip" aria-hidden="true">Meet Aafi</span>
+<a class="aafi-bot v2" href="aafi-v2.html" aria-label="Meet Aafi v.2, the furry version"><farabi-mascot-v2 id="cardAafi2" position="inline" size="56" auto="false" sleep-after="0"></farabi-mascot-v2></a><a class="aafi-bot" href="aafi.html" aria-label="Meet Aafi v.1, the Cream dashboard companion"><farabi-mascot id="cardAafi" position="inline" size="64" auto="false" sleep-after="0"></farabi-mascot></a><span class="aafi-tip" aria-hidden="true">Meet Aafi · v.1 and v.2</span>
 <a class="main" href="cream/login.html"><b>Dashboard_ Cream</b><small>Warm grotesque, the original design</small></a>
-<div class="pages"><span>Dashboard</span><span>Users</span><span>Requests</span><span>Profile</span><span>Settings</span><span>Aafi</span></div>
+<div class="pages"><span>Dashboard</span><span>Users</span><span>Requests</span><span>Profile</span><span>Settings</span><span>Aafi v.1</span><span>Aafi v.2</span></div>
 <code>/cream/</code>
 <div class="spacer"></div>
 <div class="foot">
@@ -74,10 +75,13 @@ code{display:block;margin-top:16px;font:400 12px/1 'Geist Mono',monospace;color:
 </div>
 </main>
 <script src="cream/aafi/farabi-mascot.js"></script>
+<script src="cream/aafi/farabi-mascot-v2.js"></script>
 <script>
-(function(){var m=document.getElementById('cardAafi');if(!m||!m.react)return;var c=m.closest('.card'),said=false;
-c.addEventListener('mouseenter',function(){m.react('wave',{duration:1800});});
-setTimeout(function(){if(!said){said=true;m.react('wave',{duration:2000});}},900);})();
+(function(){var ms=[document.getElementById('cardAafi'),document.getElementById('cardAafi2')].filter(function(m){return m&&m.react});if(!ms.length)return;
+var c=ms[0].closest('.card');
+// wave one after the other, on load and whenever the card is hovered
+var hi=function(){ms.forEach(function(m,i){setTimeout(function(){m.react('wave',{duration:1800});},i*350);});};
+c.addEventListener('mouseenter',hi);setTimeout(hi,900);})();
 </script>
 </body>
 </html>
