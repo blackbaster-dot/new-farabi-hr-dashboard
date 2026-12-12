@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%23C8102E%22/%3E%3Cg%20transform%3D%22translate%2811%2011%29%20scale%28.78%29%22%3E%3Cpath%20d%3D%22M47%2021%20C55%2013%2067%209%2077%2012%20C88%2015%2092%2026%2090%2038%20C88%2050%2082%2056%2079%2064%20C76%2073%2074%2086%2067%2090%20C60%2094%2058%2082%2055%2075%20C53%2070%2051.5%2068%2050%2068%20C48.5%2068%2047%2070%2045%2075%20C42%2082%2040%2094%2033%2090%20C26%2086%2024%2073%2021%2064%20C18%2056%2012%2050%2010%2038%20C9.2%2031%2010.5%2025%2014%2020%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in · Farabi HR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@ button,input{font:inherit;color:inherit}
 .side{display:flex;flex-direction:column;padding:16px 40px 20px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.mark{width:44px;height:44px;border-radius:14px;background:var(--dark);display:grid;place-items:center;color:#fff;font:700 22px/1 'Noto Naskh Arabic',serif;box-shadow:0 1px 2px rgba(10,10,13,.3),inset 0 1px 0 rgba(255,255,255,.14);padding-bottom:4px}
+.mark{width:44px;height:44px;border-radius:14px;background:#C8102E;display:grid;place-items:center;color:#fff;font:700 22px/1 'Noto Naskh Arabic',serif;box-shadow:0 1px 2px rgba(10,10,13,.3),inset 0 1px 0 rgba(255,255,255,.14)}
 .brand-t{display:flex;flex-direction:column;line-height:1.1}
 .brand-ar{font:700 18px/1.2 'Noto Naskh Arabic',serif}
 .brand-en{font:600 10.5px/1.3 'Bricolage Grotesque',sans-serif;letter-spacing:1.6px;color:var(--ink-4);text-transform:uppercase}
@@ -182,7 +182,7 @@ html[dir=rtl] .note svg{right:auto;left:100%;margin:0 0 0 4px;transform:scaleX(-
 @keyframes fplBob{50%{transform:translateY(-5px)}}
 #fpl .brand{margin-top:26px;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(6px);transition:.5s .25s}
 #fpl.go .brand{opacity:1;transform:none}
-#fpl .mk{width:30px;height:30px;border-radius:10px;background:linear-gradient(180deg,#4a4a52,#1b1b20 52%,#0d0d11);color:#fff;display:grid;place-items:center;font:700 15px/1 'Noto Naskh Arabic',serif;padding-bottom:3px}
+#fpl .mk{width:30px;height:30px;border-radius:10px;background:#C8102E;color:#fff;display:grid;place-items:center;font:700 15px/1 'Noto Naskh Arabic',serif}
 #fpl .nm{font:700 17px/1 'Noto Naskh Arabic',serif}
 #fpl .en{font-weight:600;font-size:10px;letter-spacing:1.6px;color:#6b7280;text-transform:uppercase;margin-inline-start:2px}
 #fpl .st{margin-top:18px;height:28px;position:relative;width:320px;text-align:center;overflow:hidden}
@@ -200,7 +200,7 @@ html[dir=rtl] #fpl .st span{font:400 19px/28px 'Aref Ruqaa Ink','Caveat',serif}
 </style>
 <div id="fpl" aria-hidden="true"><div class="w">
 <svg class="b" id="fpl-b" viewBox="0 0 300 340"></svg>
-<div class="brand"><span class="mk">ف</span><span class="nm">الفارابي</span><span class="en">Farabi HR</span></div>
+<div class="brand"><span class="mk"><svg width="18" height="18" viewBox="0 0 100 100" aria-hidden="true" style="display:block"><path d="M47 21 C55 13 67 9 77 12 C88 15 92 26 90 38 C88 50 82 56 79 64 C76 73 74 86 67 90 C60 94 58 82 55 75 C53 70 51.5 68 50 68 C48.5 68 47 70 45 75 C42 82 40 94 33 90 C26 86 24 73 21 64 C18 56 12 50 10 38 C9.2 31 10.5 25 14 20" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm">الفارابي</span><span class="en">Farabi HR</span></div>
 <div class="st" id="fpl-st"></div>
 <div class="pr"><span class="tr"><i id="fpl-bar"></i></span><span class="pc" id="fpl-pc">0%</span></div>
 </div></div>
@@ -253,7 +253,7 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
   <section class="side">
     <div class="top">
       <a class="brand" href="../index.html" aria-label="Farabi HR">
-        <span class="mark">ف</span>
+        <span class="mark"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true" style="display:block"><path d="M47 21 C55 13 67 9 77 12 C88 15 92 26 90 38 C88 50 82 56 79 64 C76 73 74 86 67 90 C60 94 58 82 55 75 C53 70 51.5 68 50 68 C48.5 68 47 70 45 75 C42 82 40 94 33 90 C26 86 24 73 21 64 C18 56 12 50 10 38 C9.2 31 10.5 25 14 20" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="brand-t"><span class="brand-ar">الفارابي</span><span class="brand-en">Farabi · Since 1990</span></span>
       </a>
       <button class="lang" id="lang" type="button" aria-label="Language">
