@@ -48,7 +48,8 @@
   }
 
   // First sign-in: after the circulars, the view zooms in on Aafi, who introduces itself.
-  var INTRO_KEY = 'aafi-intro-seen';
+  // v.2 uses a new key, so people who met v.1 also meet the furry Aafi once.
+  var INTRO_KEY = V2 ? 'aafi-v2-intro-seen' : 'aafi-intro-seen';
   function introNeeded() {
     if (page !== 'index') return false;
     if (/[?&]aafiIntro\b/.test(location.search)) return true;
@@ -58,7 +59,6 @@
   function intro(aafi) {
     var ar = isAr();
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) { /* ignore */ }
     var css = document.createElement('style');
     css.id = 'aafi-intro-css';
     css.textContent = [
@@ -141,6 +141,8 @@
     var done = false;
     var close = function () {
       if (done) return; done = true;
+      // Mark it seen only once it is closed, so a reload part-way through does not use it up.
+      try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) { /* ignore */ }
       big.hush();
       o.classList.remove('talk');
       pet.style.transition = rm ? 'none' : 'transform .75s cubic-bezier(.5,0,.2,1)';
