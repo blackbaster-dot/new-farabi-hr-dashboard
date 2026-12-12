@@ -1,7 +1,8 @@
 /*!
  * Aafi × Farabi HR Cream dashboard · wiring
- * Load after farabi-mascot.js on every Cream page:
- *   <script src="aafi/farabi-mascot.js" defer></script>
+ * Load after one version of Aafi on every Cream page:
+ *   <script src="aafi/farabi-mascot.js" defer></script>      Aafi v.1
+ *   (or <script src="aafi/farabi-mascot-v2.js" defer></script>  Aafi v.2, furry)
  *   <script src="aafi/aafi-cream.js" defer></script>
  *
  * The Cream pages rebuild #app on every comp.setState, so Aafi lives on <body>
@@ -10,6 +11,9 @@
 (function () {
   'use strict';
   if (!window.FarabiMascot) return;
+  // Aafi v.2 (furry) registers <farabi-mascot-v2>; v.1 registers <farabi-mascot>.
+  var V2 = !!window.FarabiMascotV2 && window.FarabiMascot === window.FarabiMascotV2;
+  var TAG = V2 ? 'farabi-mascot-v2' : 'farabi-mascot';
 
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html?$/, '') || 'index';
   var isAr = function () { return (document.documentElement.lang || '').slice(0, 2) === 'ar'; };
@@ -96,7 +100,7 @@
       '<div class="ai-acts"><button type="button" class="ai-go">' + T('Nice to meet you', 'تشرفت بمعرفتك') + '</button>' +
       '<button type="button" class="ai-skip">' + T('Show me around later', 'لاحقاً') + '</button></div></div></div>';
     document.body.appendChild(o);
-    var big = document.createElement('farabi-mascot');
+    var big = document.createElement(TAG);
     big.setAttribute('position', 'inline');
     big.setAttribute('size', innerWidth < 560 ? '160' : '220');
     big.setAttribute('auto', 'false');
@@ -168,7 +172,7 @@
     var firstTime = introNeeded();
     var aafi = window.FarabiMascot.mount({
       lang: 'auto',
-      size: 84,
+      size: V2 ? 104 : 84,
       greeting: firstTime ? false : function (lang) {
         return lang === 'ar' ? 'مرحباً! أنا عافي. سأرافقك أثناء عملك في الفارابي.' : "Marhaban! I'm Aafi. I'll keep you company while you work.";
       },
