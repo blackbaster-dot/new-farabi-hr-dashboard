@@ -91,6 +91,7 @@ footer{padding:34px 0 60px;border-top:1px solid var(--line);font-size:14px;color
     <div class="acts">
       <a class="btn dark" href="cream/index.html">Open the dashboard with Aafi</a>
       <a class="btn" href="#try">Try every reaction</a>
+      <a class="btn" href="cream/index.html?aafiIntro">Replay the introduction</a>
     </div>
     <div class="stagecard">
       <farabi-mascot id="hero" position="inline" size="190" auto="false" sleep-after="0"></farabi-mascot>
@@ -186,7 +187,8 @@ aafi.track(saveRequest(), { loading: 'Saving…', success: 'Saved.', error: 'Cou
     ['error', 'Error', 'Needs a fix'], ['celebrate', 'Celebrate', 'Milestones'], ['wave', 'Wave', 'Greeting'], ['sleep', 'Sleep', 'You stepped away']
   ];
   const MOMENTS = [
-    ['Dashboard opens', 'Waves and says hello once per visit, after the boot screen.'],
+    ['First sign-in', 'After the circulars, the view zooms in on Aafi, who introduces itself as your new AI agent.'],
+    ['Dashboard opens', 'Waves and says hello once per visit, after the boot screen and circulars.'],
     ['Typing in search or a form', 'Watches and nods along.'],
     ['Password field on login or profile', 'Covers its eyes.'],
     ['New report opens', 'Waves, asks what needs fixing, and moves to the other corner so the form stays clear.'],

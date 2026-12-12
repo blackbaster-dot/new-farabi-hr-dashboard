@@ -43,11 +43,133 @@
     return v;
   }
 
+  // First sign-in: after the circulars, the view zooms in on Aafi, who introduces itself.
+  var INTRO_KEY = 'aafi-intro-seen';
+  function introNeeded() {
+    if (page !== 'index') return false;
+    if (/[?&]aafiIntro\b/.test(location.search)) return true;
+    try { return localStorage.getItem(INTRO_KEY) !== '1'; } catch (e) { return false; }
+  }
+
+  function intro(aafi) {
+    var ar = isAr();
+    var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) { /* ignore */ }
+    var css = document.createElement('style');
+    css.id = 'aafi-intro-css';
+    css.textContent = [
+      '#aafi-intro{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:16px}',
+      '#aafi-intro .ai-bd{position:absolute;inset:0;background:rgba(13,13,17,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .55s ease}',
+      '#aafi-intro.on .ai-bd{opacity:1}',
+      '#aafi-intro .ai-box{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:520px}',
+      '#aafi-intro .ai-pet{position:relative;width:220px;height:216px;will-change:transform}',
+      '#aafi-intro .ai-card{margin-top:22px;background:#fff;border-radius:28px;padding:28px 30px 24px;box-shadow:0 50px 100px -20px rgba(0,0,0,.55);opacity:0;transform:translateY(24px) scale(.96);transition:opacity .5s .15s,transform .6s .15s cubic-bezier(.2,.9,.2,1.06)}',
+      '#aafi-intro.talk .ai-card{opacity:1;transform:none}',
+      '#aafi-intro .ai-k{display:inline-flex;align-items:center;gap:8px;font:600 12px "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6b7280}',
+      '#aafi-intro .ai-k i{width:8px;height:8px;border-radius:50%;background:#c8102e;box-shadow:0 0 0 4px rgba(200,16,46,.14)}',
+      '#aafi-intro h2{margin:12px 0 0;font:500 44px/1.05 Newsreader,serif;letter-spacing:-.02em;color:#14161c}',
+      '#aafi-intro h2 span{color:#e8a317}',
+      '#aafi-intro p{margin:12px 0 0;font:400 16px/1.55 "Bricolage Grotesque",sans-serif;color:#374151}',
+      '#aafi-intro .ai-acts{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}',
+      '#aafi-intro button{min-height:46px;padding:0 20px;border-radius:999px;font:500 15px "Bricolage Grotesque",sans-serif;cursor:pointer}',
+      '#aafi-intro .ai-go{border:0;color:#fff;background:linear-gradient(180deg,#4a4a52 0%,#1b1b20 52%,#0d0d11 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 22px -10px rgba(20,22,28,.7)}',
+      '#aafi-intro .ai-skip{border:1px solid #e3e0da;background:#fff;color:#14161c}',
+      '#aafi-intro button:focus-visible{outline:2px solid #14161c;outline-offset:3px}',
+      'html[dir=rtl] #aafi-intro h2{font:700 36px/1.35 "Noto Naskh Arabic",serif;letter-spacing:0}',
+      'html[dir=rtl] #aafi-intro p,html[dir=rtl] #aafi-intro button,html[dir=rtl] #aafi-intro .ai-k{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}',
+      '#app.aafi-zoom{transition:transform .9s cubic-bezier(.6,0,.2,1),filter .9s;transform-origin:var(--ai-ox,95%) var(--ai-oy,95%)}',
+      '#app.aafi-zoom.in{transform:scale(1.07);filter:blur(2px)}',
+      '@media (max-width:560px){#aafi-intro .ai-pet{width:160px;height:157px}#aafi-intro h2{font-size:34px}}'
+    ].join('');
+    document.head.appendChild(css);
+    var o = document.createElement('div');
+    o.id = 'aafi-intro';
+    o.setAttribute('role', 'dialog');
+    o.setAttribute('aria-modal', 'true');
+    o.setAttribute('aria-labelledby', 'ai-title');
+    o.setAttribute('data-no-i18n', '');
+    o.innerHTML = '<div class="ai-bd"></div><div class="ai-box"><div class="ai-pet"></div><div class="ai-card">' +
+      '<span class="ai-k"><i></i>' + T('New in Farabi HR', 'جديد في الفارابي') + '</span>' +
+      '<h2 id="ai-title">' + T('Hi, I\u2019m Aafi<span>.</span>', 'مرحباً، أنا عافي<span>.</span>') + '</h2>' +
+      '<p>' + T('Your new AI agent in Farabi HR. I\u2019ll point you to what needs your action, help you find people and requests, and cheer when work gets done.',
+               'مساعدك الذكي الجديد في الفارابي للموارد البشرية. سأرشدك إلى ما ينتظر إجراءك، وأساعدك في الوصول إلى الموظفين والطلبات، وأحتفل معك بإنجاز العمل.') + '</p>' +
+      '<div class="ai-acts"><button type="button" class="ai-go">' + T('Nice to meet you', 'تشرفت بمعرفتك') + '</button>' +
+      '<button type="button" class="ai-skip">' + T('Show me around later', 'لاحقاً') + '</button></div></div></div>';
+    document.body.appendChild(o);
+    var big = document.createElement('farabi-mascot');
+    big.setAttribute('position', 'inline');
+    big.setAttribute('size', innerWidth < 560 ? '160' : '220');
+    big.setAttribute('auto', 'false');
+    big.setAttribute('sleep-after', '0');
+    if (ar) big.setAttribute('lang', 'ar');
+    var pet = o.querySelector('.ai-pet');
+    pet.appendChild(big);
+
+    // FLIP: start the big Aafi exactly where the corner Aafi sits, then fly to the centre.
+    var from = aafi.getBoundingClientRect();
+    var app = document.getElementById('app');
+    if (app && !rm) {
+      app.style.setProperty('--ai-ox', ((from.left + from.width / 2) / innerWidth * 100) + '%');
+      app.style.setProperty('--ai-oy', ((from.top + from.height / 2) / innerHeight * 100) + '%');
+      app.classList.add('aafi-zoom');
+    }
+    var flip = function () {
+      var to = pet.getBoundingClientRect();
+      var k = from.width / to.width;
+      return 'translate(' + (from.left + from.width / 2 - (to.left + to.width / 2)) + 'px,' + (from.top + from.height / 2 - (to.top + to.height / 2)) + 'px) scale(' + k + ')';
+    };
+    aafi.hide();
+    pet.style.transform = flip();
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        o.classList.add('on');
+        if (app && !rm) app.classList.add('in');
+        pet.style.transition = rm ? 'none' : 'transform 1s cubic-bezier(.6,0,.15,1.08)';
+        pet.style.transform = 'none';
+        setTimeout(function () {
+          o.classList.add('talk');
+          big.react('wave', { say: T('Marhaban!', 'مرحباً!'), duration: 2200 });
+          o.querySelector('.ai-go').focus({ preventScroll: true });
+        }, rm ? 50 : 950);
+      });
+    });
+
+    var done = false;
+    var close = function () {
+      if (done) return; done = true;
+      big.hush();
+      o.classList.remove('talk');
+      pet.style.transition = rm ? 'none' : 'transform .75s cubic-bezier(.5,0,.2,1)';
+      setTimeout(function () {
+        pet.style.transform = flip();
+        o.classList.remove('on');
+        if (app) app.classList.remove('in');
+      }, rm ? 0 : 220);
+      setTimeout(function () {
+        o.remove(); css.remove();
+        if (app) app.classList.remove('aafi-zoom');
+        aafi.show();
+        aafi.react('success', { say: T('I\u2019m right here if you need me. Click me for a tip.', 'أنا هنا متى احتجتني. انقر عليّ للحصول على تلميح.') });
+      }, rm ? 300 : 1050);
+    };
+    o.querySelector('.ai-go').addEventListener('click', close);
+    o.querySelector('.ai-skip').addEventListener('click', close);
+    o.querySelector('.ai-bd').addEventListener('click', close);
+    o.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      if (e.key === 'Tab') { // keep focus on the two buttons
+        var bs = o.querySelectorAll('button'); var i = Array.prototype.indexOf.call(bs, document.activeElement);
+        e.preventDefault(); bs[(i + (e.shiftKey ? bs.length - 1 : 1)) % bs.length].focus();
+      }
+    });
+  }
+
   function start() {
+    var firstTime = introNeeded();
     var aafi = window.FarabiMascot.mount({
       lang: 'auto',
       size: 84,
-      greeting: function (lang) {
+      greeting: firstTime ? false : function (lang) {
         return lang === 'ar' ? 'مرحباً! أنا عافي. سأرافقك أثناء عملك في الفارابي.' : "Marhaban! I'm Aafi. I'll keep you company while you work.";
       },
       sleepAfter: 90000,
@@ -57,6 +179,7 @@
       }
     });
     window.aafi = aafi;
+    if (firstTime) setTimeout(function () { intro(aafi); }, 350);
 
     var comp = window.comp;
     if (comp && typeof comp.setState === 'function' && comp.state) {
