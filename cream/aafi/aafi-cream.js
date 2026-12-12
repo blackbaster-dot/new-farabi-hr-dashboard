@@ -170,7 +170,8 @@
     (function wait() {
       var fpl = document.getElementById('fpl');
       var gone = !fpl || !fpl.isConnected || getComputedStyle(fpl).display === 'none' || getComputedStyle(fpl).visibility === 'hidden' || +getComputedStyle(fpl).opacity === 0;
-      if (gone || Date.now() - t0 > 6000) fn(); else setTimeout(wait, 200);
+      // Also wait while the HR circulars modal is open, so Aafi greets once it closes.
+      if ((gone || Date.now() - t0 > 6000) && !window.__circActive) fn(); else setTimeout(wait, 200);
     })();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { whenReady(start); });

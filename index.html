@@ -34,6 +34,15 @@ code{display:block;margin-top:16px;font:400 12px/1 'Geist Mono',monospace;color:
 .open svg{transition:transform .2s cubic-bezier(.2,.7,.2,1)}
 .card:hover .open svg{transform:translateX(2px)}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.aafi-bot{position:absolute;z-index:2;top:-30px;right:16px;display:block;text-decoration:none;border-radius:50%}
+.aafi-bot farabi-mascot{display:block}
+.aafi-bot:focus-visible{outline:2px solid #3D5F99;outline-offset:4px}
+.aafi-tip{position:absolute;z-index:2;top:-20px;right:92px;padding:6px 10px;border-radius:999px;background:#16181D;color:#fff;font-size:12px;font-weight:500;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.card:hover .aafi-tip,.aafi-bot:focus-visible+.aafi-tip{opacity:1;transform:none}
+.foot .ds-row{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.ds.aafi svg{color:#c8102e}
+@media(max-width:600px){.grid{margin-top:28px}}
+
 @media(prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
@@ -43,8 +52,9 @@ code{display:block;margin-top:16px;font:400 12px/1 'Geist Mono',monospace;color:
 <p class="sub">Two dashboard designs to compare. Click a card to open its dashboard, or open its design system.</p>
 <div class="grid">
 <div class="card">
+<a class="aafi-bot" href="aafi.html" aria-label="Meet Aafi, the Cream dashboard companion"><farabi-mascot id="cardAafi" position="inline" size="64" auto="false" sleep-after="0"></farabi-mascot></a><span class="aafi-tip" aria-hidden="true">Meet Aafi</span>
 <a class="main" href="cream/login.html"><b>Dashboard_ Cream</b><small>Warm grotesque, the original design</small></a>
-<div class="pages"><span>Dashboard</span><span>Users</span><span>Requests</span><span>Profile</span><span>Settings</span></div>
+<div class="pages"><span>Dashboard</span><span>Users</span><span>Requests</span><span>Profile</span><span>Settings</span><span>Aafi</span></div>
 <code>/cream/</code>
 <div class="spacer"></div>
 <div class="foot">
@@ -63,5 +73,11 @@ code{display:block;margin-top:16px;font:400 12px/1 'Geist Mono',monospace;color:
 </div>
 </div>
 </main>
+<script src="cream/aafi/farabi-mascot.js"></script>
+<script>
+(function(){var m=document.getElementById('cardAafi');if(!m||!m.react)return;var c=m.closest('.card'),said=false;
+c.addEventListener('mouseenter',function(){m.react('wave',{duration:1800});});
+setTimeout(function(){if(!said){said=true;m.react('wave',{duration:2000});}},900);})();
+</script>
 </body>
 </html>

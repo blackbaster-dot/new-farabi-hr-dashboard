@@ -378,7 +378,7 @@ document.getElementById('fLogin').addEventListener('submit',e=>{e.preventDefault
  if(!pw.value){setErr('cPw','ePw','pEmpty');bad=bad||pw}
  if(bad){bad.focus();return}
  try{remember.checked?localStorage.setItem('farabiRemember',v):localStorage.removeItem('farabiRemember')}catch(e){}
- try{sessionStorage.removeItem('farabiBooted')}catch(e){}go.classList.add('loading');document.getElementById('goTxt').textContent=t('signing');
+ try{sessionStorage.removeItem('farabiBooted');sessionStorage.setItem('farabiCircular','1')}catch(e){}go.classList.add('loading');document.getElementById('goTxt').textContent=t('signing');
  setTimeout(()=>{go.classList.remove('loading');go.classList.add('done');document.getElementById('goTxt').textContent=t('done');
   setTimeout(()=>{document.getElementById('page').classList.add('leaving');setTimeout(()=>location.href='index.html',380)},450)},1000);});
 const vL=document.getElementById('vLogin'),vF=document.getElementById('vForgot');

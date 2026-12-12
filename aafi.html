@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meet Aafi · Farabi HR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:opsz,wght@6..72,400..600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f2ee;--card:#fff;--ink:#14161c;--mut:#6b7280;--line:#e8e5df;--line2:#e3e0da;--red:#c8102e;--teal:#0f8a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:Newsreader,"Noto Naskh Arabic",Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#4b5563;text-decoration:none;padding:7px 10px 7px 6px;border-radius:999px}
+.back:hover{background:#fff}
+.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 20px/1 "Noto Naskh Arabic",serif;background:linear-gradient(180deg,#4a4a52 0%,#1b1b20 52%,#0d0d11 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.brand{display:flex;flex-direction:column;line-height:1.1}.brand b{font:700 15px "Noto Naskh Arabic",serif}.brand span{font-size:12px;color:var(--mut)}
+nav.scroll{display:flex;gap:4px;margin-inline-start:auto;white-space:nowrap}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:#4b5563;padding:7px 12px;border-radius:999px}
+nav a:hover{background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;border:1px solid var(--line2);background:#fff;color:var(--ink)}
+.btn.dark{color:#fff;border-color:#0a0a0d;background:linear-gradient(180deg,#4a4a52 0%,#1b1b20 52%,#0d0d11 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 1px 2px rgba(10,10,13,.3)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hero{padding:44px 0 28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.lead{font-size:18px;color:#374151;margin-top:16px;max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.stagecard{background:radial-gradient(120% 90% at 30% 20%,#fff 0%,#fbf8f3 55%,#efe8dc 100%);border:1px solid var(--line);border-radius:28px;display:grid;place-items:center;min-height:330px;position:relative;margin-top:26px}
+.stagecard small{position:absolute;bottom:14px;inset-inline-start:18px;font-size:13px;color:var(--mut)}
+.frame{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 60px -30px rgba(20,22,28,.35);overflow:hidden}
+.frame .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#e3e0da}
+.frame .bar a{margin-inline-start:auto;font-weight:600;color:var(--ink)}
+.frame iframe{display:block;width:100%;height:min(74vh,640px);border:0;background:var(--bg)}
+section{padding:52px 0;border-top:1px solid var(--line)}
+.sub{color:var(--mut);margin-top:10px;max-width:46em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.play{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:18px;margin-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:#fff;font:600 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+input[type=text],input[type=password]{min-height:44px;font:16px inherit;font-family:inherit;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:#fff;color:var(--ink);flex:1 1 200px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:#374151;min-height:44px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin-top:24px}
+.gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 8px 12px;text-align:center;cursor:pointer;transition:border-color .2s,transform .2s}
+.gallery figure:hover{border-color:#cfcac0;transform:translateY(-2px)}
+.gallery figcaption{font-size:13px;font-weight:600;margin-top:8px}.gallery figcaption span{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:16px}
+.traits div{border-top:2px solid var(--ink);padding-top:10px}.traits b{display:block}.traits span{font-size:14px;color:var(--mut)}
+.ar{font-family:"Noto Naskh Arabic",serif;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:11px 10px;border-bottom:1px solid #f0eeea;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+pre{background:#14161c;color:#f4f2ee;border-radius:16px;padding:16px 18px;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:12px 0 0}
+.copyrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.ok{font-size:13px;color:var(--teal);font-weight:600}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+footer{padding:34px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+@media(max-width:900px){.hero .wrap,.play{grid-template-columns:minmax(0,1fr)}nav.scroll{display:none}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #f0eeea}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-weight:600}td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Previews</a>
+  <span class="mark">ف</span>
+  <span class="brand"><b>الفارابي</b><span>Farabi HR</span></span>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#try">Try Aafi</a><a href="#concept">Character</a><a href="#dashboard">In the dashboard</a><a href="#dev">For developers</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="kick"><i></i>Cream dashboard companion</span>
+    <h1>Meet Aafi, <span class="ar">عافي</span></h1>
+    <p class="lead">A soft cream puff with a small red Farabi pin. Aafi watches you type, looks away from passwords, cheers when a report goes through and dozes when you step away.</p>
+    <div class="acts">
+      <a class="btn dark" href="cream/index.html">Open the dashboard with Aafi</a>
+      <a class="btn" href="#try">Try every reaction</a>
+    </div>
+    <div class="stagecard">
+      <farabi-mascot id="hero" position="inline" size="190" auto="false" sleep-after="0"></farabi-mascot>
+      <small>Move your pointer around. Aafi follows it.</small>
+    </div>
+  </div>
+  <div class="frame">
+    <div class="bar"><i></i><i></i><i></i><span>Cream dashboard, Overview</span><a href="cream/index.html">Full size</a></div>
+    <iframe src="cream/index.html" title="Cream dashboard with Aafi" loading="lazy"></iframe>
+  </div>
+</div></div>
+
+<section id="try"><div class="wrap">
+  <h2>Try every reaction</h2>
+  <p class="sub">These buttons call the same commands the dashboard uses, like <code>aafi.react('success')</code> and <code>aafi.say('…')</code>.</p>
+  <div class="play">
+    <div class="card" style="display:grid;place-items:center;min-height:300px;background:radial-gradient(120% 90% at 30% 20%,#fff 0%,#fbf8f3 60%,#efe8dc 100%)">
+      <farabi-mascot id="pet" position="inline" size="150" auto="false" sleep-after="0"></farabi-mascot>
+    </div>
+    <div class="card">
+      <h3>Reactions</h3>
+      <div class="chips" id="states"></div>
+      <h3 style="margin-top:22px">Say something</h3>
+      <form class="row" id="sayf"><input type="text" id="sayt" value="Your payroll report is ready." aria-label="Message for Aafi"><button class="btn dark" type="submit">Say it</button></form>
+      <h3 style="margin-top:22px">Try a real moment</h3>
+      <div class="row">
+        <button class="btn" type="button" id="save1">Save that works</button>
+        <button class="btn" type="button" id="save2">Save that fails</button>
+        <input type="password" placeholder="Type a password" aria-label="Password field to test" style="flex:1 1 180px">
+      </div>
+      <div class="row">
+        <input type="text" id="typeme" placeholder="Type anything, Aafi watches" aria-label="Typing test" style="flex:1 1 220px">
+      </div>
+      <div class="row">
+        <button class="btn" type="button" id="lang">Switch to Arabic</button>
+        <label class="chk"><input type="checkbox" id="rm"> Reduce motion</label>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="concept"><div class="wrap">
+  <h2>The character</h2>
+  <p class="sub">Aafi's name comes from <span class="ar">عافية</span>, well-being and good health, which fits both HR and Farabi's clinics. It is a cream puff for the Cream dashboard and borrows the dashboard's own palette: warm cream for the body, the same ink as your headings for its eyes, and one red pin from the Farabi brand. It talks rarely and briefly, so HR work stays in front.</p>
+  <div class="traits">
+    <div><b>Soft</b><span>Rounded, fur-edged, with a gentle squash and stretch.</span></div>
+    <div><b>Calm</b><span>Breathes slowly, moves little, never blocks a button.</span></div>
+    <div><b>Discreet</b><span>Covers its eyes on passwords and private fields.</span></div>
+    <div><b>Brief</b><span>One short line at a time, in English or Arabic.</span></div>
+  </div>
+  <h3 style="margin-top:34px">Ten moods</h3>
+  <p class="note" style="margin-top:6px">Each card replays its mood. Click one to hear what Aafi says.</p>
+  <div class="gallery" id="gallery"></div>
+</div></section>
+
+<section id="dashboard"><div class="wrap">
+  <h2>What Aafi does in the dashboard</h2>
+  <p class="sub">Wired to the Cream pages' own state, so it reacts to what actually happened on screen.</p>
+  <div class="card" style="margin-top:24px;padding:8px 14px">
+    <table class="stack"><thead><tr><th>When</th><th>Aafi</th></tr></thead><tbody id="moments"></tbody></table>
+  </div>
+</div></section>
+
+<section id="dev"><div class="wrap">
+  <h2>For developers</h2>
+  <p class="sub">Aafi lives in <code>cream/aafi/</code>: <b>farabi-mascot.js</b> is the character and <b>aafi-cream.js</b> connects it to the Cream pages. Any script on a Cream page can talk to it through <code>window.aafi</code>.</p>
+  <div class="card" style="margin-top:24px">
+<pre id="c-api">// from any script on the page
+aafi.react('success', { say: 'Leave approved.' });
+aafi.say('Payroll closes on Thursday.');
+aafi.track(saveRequest(), { loading: 'Saving…', success: 'Saved.', error: 'Could not save.' });
+
+&lt;!-- or from the HTML templates, no code needed --&gt;
+&lt;input data-mascot-hint="Search by name or employee ID"&gt;
+&lt;button data-mascot-react="celebrate" data-mascot-say="Welcome aboard!"&gt;Add employee&lt;/button&gt;
+&lt;input data-mascot-private&gt;  &lt;!-- Aafi looks away --&gt;</pre>
+    <div class="copyrow"><button class="btn" type="button" data-copy="c-api">Copy the examples</button><span class="ok" aria-live="polite"></span></div>
+    <table class="stack" style="margin-top:16px"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody id="api"></tbody></table>
+  </div>
+  <p class="note">Aafi sits under the boot screen and custom cursor, follows the page's language and direction, and turns its motion off for people who ask for less motion. Its colours and size are CSS variables such as <code>--fm-size</code> and <code>--fm-accent</code>.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">Aafi is an original character made for Farabi HR. <a href="index.html">Back to all previews</a></div></footer>
+
+<script src="cream/aafi/farabi-mascot.js"></script>
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const STATES = [
+    ['idle', 'Idle', 'Breathes and blinks'], ['curious', 'Curious', 'Something changed'], ['typing', 'Typing', 'Watches you type'],
+    ['shy', 'Shy', 'Password field'], ['loading', 'Loading', 'While saving'], ['success', 'Success', 'Saved or sent'],
+    ['error', 'Error', 'Needs a fix'], ['celebrate', 'Celebrate', 'Milestones'], ['wave', 'Wave', 'Greeting'], ['sleep', 'Sleep', 'You stepped away']
+  ];
+  const MOMENTS = [
+    ['Dashboard opens', 'Waves and says hello once per visit, after the boot screen.'],
+    ['Typing in search or a form', 'Watches and nods along.'],
+    ['Password field on login or profile', 'Covers its eyes.'],
+    ['New report opens', 'Waves, asks what needs fixing, and moves to the other corner so the form stays clear.'],
+    ['Report sent with a field missing', 'Winces and says what to add.'],
+    ['Report sent', 'Hops and confirms Technical Services has it.'],
+    ['All of today’s tasks ticked', 'Celebrates.'],
+    ['Celebrations card scrolls into view', 'Celebrates birthdays and work anniversaries, once per visit.'],
+    ['Request approved, rejected or commented on', 'Reacts to match, in one short line.'],
+    ['User deactivated or reactivated', 'Confirms the change.'],
+    ['Setting pinned', 'Confirms it moved to the top.'],
+    ['Two-step sign-in turned off', 'Warns that the account is less protected.'],
+    ['Search with no results', 'Suggests a shorter name or the request ID.'],
+    ['Tab, range or view changed', 'Looks up, curious, without talking.'],
+    ['No activity for 90 seconds', 'Dozes off, and wakes when you come back.'],
+    ['Click on Aafi', 'Shares a tip for the page you are on.']
+  ];
+  const API = [
+    ['react(state, { say })', 'Plays a reaction. say: true picks a line, or give your own text.'],
+    ['say(text)', 'Shows a short speech bubble.'],
+    ['track(promise, texts)', 'Loading while it runs, then success or error.'],
+    ['setLang(’ar’)', 'Switches language. By default Aafi follows the page.'],
+    ['hide() and show()', 'Tucks Aafi away, for example during a print view.'],
+    ['farabi:mascot event', 'window.dispatchEvent(new CustomEvent(’farabi:mascot’, { detail: { react: ’success’ } }))']
+  ];
+  const SAYS = ['success', 'error', 'celebrate', 'wave', 'shy', 'loading'];
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  $('#moments').innerHTML = MOMENTS.map((m) => '<tr><td data-l="When">' + esc(m[0]) + '</td><td data-l="Aafi">' + esc(m[1]) + '</td></tr>').join('');
+  $('#api').innerHTML = API.map((m) => '<tr><td data-l="Command"><code>' + esc(m[0]) + '</code></td><td data-l="What it does">' + esc(m[1]) + '</td></tr>').join('');
+  $('#gallery').innerHTML = STATES.map((s) => '<figure tabindex="0" data-fs="' + s[0] + '"><farabi-mascot position="inline" size="96" auto="false" follow="false" sleep-after="0" data-g="' + s[0] + '"></farabi-mascot><figcaption>' + esc(s[1]) + '<span>' + esc(s[2]) + '</span></figcaption></figure>').join('');
+
+  const pet = $('#pet');
+  $('#states').innerHTML = STATES.map((s) => '<button type="button" data-s="' + s[0] + '" aria-pressed="false">' + esc(s[1]) + '</button>').join('');
+  $('#states').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#states button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    pet.react(b.dataset.s, { say: SAYS.includes(b.dataset.s) });
+  });
+  $('#sayf').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#sayt').value.trim(); if (t) pet.say(t); });
+  const later = (ok) => new Promise((res, rej) => setTimeout(() => ok ? res() : rej(new Error('x')), 1400));
+  $('#save1').addEventListener('click', () => pet.track(later(true), { loading: 'Saving the request…', success: 'Request saved.' }));
+  $('#save2').addEventListener('click', () => pet.track(later(false), { loading: 'Saving the request…', error: 'That didn’t save. Check the dates and try again.' }).catch(() => {}));
+  const pw = document.querySelector('#try input[type=password]');
+  pw.addEventListener('focus', () => pet.react('shy', { say: true, duration: 60000 }));
+  pw.addEventListener('blur', () => pet.react('idle'));
+  let tt = 0;
+  $('#typeme').addEventListener('input', () => { pet.react('typing', { duration: 1600 }); clearTimeout(tt); tt = setTimeout(() => pet.react('idle'), 1700); });
+  let ar = false;
+  $('#lang').addEventListener('click', () => {
+    ar = !ar;
+    document.querySelectorAll('farabi-mascot').forEach((m) => m.setLang(ar ? 'ar' : 'en'));
+    $('#lang').textContent = ar ? 'Switch to English' : 'Switch to Arabic';
+    pet.react('wave', { say: true });
+  });
+  $('#rm').addEventListener('change', (e) => document.querySelectorAll('farabi-mascot').forEach((m) => m.setReducedMotion(e.target.checked || undefined)));
+
+  // Gallery: each card replays its mood; clicking one plays it with a line.
+  const play = () => document.querySelectorAll('[data-g]').forEach((m) => { if (m.dataset.g !== 'idle') m.react(m.dataset.g, { duration: 2900 }); });
+  setTimeout(play, 600); setInterval(play, 3200);
+  const pick = (f) => { const m = f.querySelector('farabi-mascot'); m.react(f.dataset.fs, { say: SAYS.includes(f.dataset.fs), duration: 2900 }); };
+  $('#gallery').addEventListener('click', (e) => { const f = e.target.closest('figure'); if (f) pick(f); });
+  $('#gallery').addEventListener('keydown', (e) => { const f = e.target.closest('figure'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(f); } });
+
+  // Copy button
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const ok = b.parentElement.querySelector('.ok');
+    try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); if (ok) ok.textContent = 'Copied'; }
+    catch (err) { if (ok) ok.textContent = 'Copy was blocked by the browser.'; }
+    if (ok) setTimeout(() => { ok.textContent = ''; }, 2500);
+  });
+  // Arriving from the previews page: say hello
+  setTimeout(() => $('#hero').react('wave', { say: 'Hi! I’m Aafi. Have a look around.' }), 700);
+}
+</script>
+</body>
+</html>

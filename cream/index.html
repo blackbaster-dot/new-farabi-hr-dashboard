@@ -251,6 +251,244 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 })();
 </script>
 <!--/FPL-->
+<!--CIRC-->
+<style id="circ-css">
+#circ{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#14161c;overscroll-behavior:contain}
+#circ[hidden]{display:none}
+#circ .cx-cb{position:absolute;inset:0;background:rgba(13,13,17,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .45s ease}
+#circ.on .cx-cb{opacity:1}
+#circ .cx-cc{position:relative;width:min(600px,100%);max-height:min(800px,calc(100vh - 32px));display:flex;flex-direction:column;background:#fff;border-radius:28px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 50px 100px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;opacity:0;transform:translateY(36px) scale(.94);transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.9,.2,1.08)}
+#circ.on .cx-cc{opacity:1;transform:none}
+#circ.out .cx-cb{opacity:0;transition-duration:.4s}
+#circ.out .cx-cc{opacity:0;transform:translateY(-12px) scale(.97);transition:opacity .35s ease,transform .4s ease}
+/* scrolling ticker */
+#circ .cx-tick{position:relative;display:flex;align-items:center;height:40px;background:linear-gradient(180deg,#4a4a52 0%,#1b1b20 52%,#0d0d11 100%);color:#fff;font-size:12.5px;overflow:hidden;flex:none}
+#circ .cx-tick .cx-lb{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:8px;height:100%;padding:0 14px 0 20px;background:#0d0d11;font-weight:500;box-shadow:12px 0 16px -4px #0d0d11}
+#circ .cx-tick .cx-lb i{width:7px;height:7px;border-radius:50%;background:#e8a317;animation:circPulse 1.6s ease-in-out infinite}
+@keyframes circPulse{50%{box-shadow:0 0 0 5px rgba(232,163,23,0)}0%,100%{box-shadow:0 0 0 0 rgba(232,163,23,.55)}}
+#circ .cx-tick .cx-vw{flex:1;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 40px),transparent)}
+#circ .cx-tick .cx-tr{display:flex;width:max-content;animation:circMarq 34s linear infinite}
+#circ .cx-tick:hover .cx-tr{animation-play-state:paused}
+#circ .cx-tick .cx-tr span{display:inline-flex;align-items:center;gap:10px;padding:0 18px;white-space:nowrap;color:rgba(255,255,255,.55);transition:color .3s}
+#circ .cx-tick .cx-tr span b{font-weight:500;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
+#circ .cx-tick .cx-tr span.cx-cur{color:#fff}
+#circ .cx-tick .cx-tr span.cx-cur b{color:#e8a317}
+#circ .cx-tick .cx-tr span.cx-done{color:rgba(255,255,255,.35);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.3)}
+#circ .cx-tick .cx-tr span::after{content:'';width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.25);margin-left:18px}
+@keyframes circMarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes circMarqR{from{transform:translateX(0)}to{transform:translateX(50%)}}
+#circ .cx-ch{position:relative;padding:24px 28px 22px;background:#f7f6f3;border-bottom:1px solid #eeebe6}
+#circ .cx-ck{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:#6b7280}
+#circ .cx-ck b{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:#fff;border:1px solid #e3e0da;color:#14161c;font-weight:500}
+#circ .cx-ck b i{width:6px;height:6px;border-radius:50%;background:var(--cc,#e8a317)}
+#circ .cx-ck span{font-variant-numeric:tabular-nums}
+#circ h2{margin:14px 0 0;max-width:calc(100% - 104px);font:500 28px/1.12 'Newsreader',serif;letter-spacing:-.02em}
+#circ .cx-seal{position:absolute;top:20px;right:24px;width:88px;height:88px;opacity:0;transform:rotate(-60deg) scale(.6);transition:opacity .5s .25s,transform .9s .25s cubic-bezier(.2,.9,.2,1.1)}
+#circ.on .cx-seal{opacity:1;transform:none}
+#circ .cx-seal svg{width:100%;height:100%;display:block}
+#circ .cx-seal .cx-rot{transform-origin:50% 50%;animation:circSpin 24s linear infinite}
+@keyframes circSpin{to{transform:rotate(360deg)}}
+#circ .cx-meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border:1px solid #e8e5df;border-radius:14px;background:#fff}
+#circ .cx-meta>div{padding:10px 14px;min-width:0}
+#circ .cx-meta>div+div{border-left:1px solid #efece7}
+#circ .cx-meta small{display:block;font-size:11.5px;color:#9aa0a8}
+#circ .cx-meta strong{display:block;margin-top:2px;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#circ .cx-cbd{flex:1;min-height:0;overflow:auto;padding:22px 28px 8px;-webkit-overflow-scrolling:touch}
+#circ .cx-sw{transition:opacity .26s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
+#circ .cx-sw.cx-lv{opacity:0;transform:translateX(-28px)}
+#circ .cx-sw.cx-en{opacity:0;transform:translateX(28px);transition:none}
+html[dir=rtl] #circ .cx-sw.cx-lv{transform:translateX(28px)}
+html[dir=rtl] #circ .cx-sw.cx-en{transform:translateX(-28px)}
+#circ .cx-lead{margin:0 0 16px;font-size:15px;line-height:1.55;color:#374151}
+#circ ol{list-style:none;margin:0;padding:0;counter-reset:c}
+#circ li{position:relative;display:grid;grid-template-columns:36px 1fr;gap:4px;padding:12px 0;border-top:1px solid #f0eeea;font-size:14.5px;line-height:1.55;color:#14161c;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
+#circ li:first-child{border-top:0}
+#circ.on li{opacity:1;transform:none}
+#circ li::before{counter-increment:c;content:'0' counter(c);font:500 15px/1.5 'Newsreader',serif;color:#9aa0a8;font-variant-numeric:tabular-nums}
+#circ li em{font-style:normal;font-weight:500;background:linear-gradient(transparent 62%,rgba(232,163,23,.28) 62%)}
+#circ .cx-att{display:flex;align-items:center;gap:12px;margin:14px 0 6px;padding:12px 14px;border:1px solid #e8e5df;border-radius:14px}
+#circ .cx-att .cx-fi{flex:none;width:34px;height:40px;border-radius:6px;background:#fdf0ee;color:#b42318;display:grid;place-items:center;font-size:10px;font-weight:600}
+#circ .cx-att strong{display:block;font-size:13.5px;font-weight:500}
+#circ .cx-att small{font-size:12px;color:#9aa0a8}
+#circ .cx-sig{margin:18px 0 10px}
+#circ .cx-sig .cx-hand{display:inline-block;font:600 26px/1 'Caveat',cursive;color:#374151;transform:rotate(-3deg);transform-origin:left bottom}
+#circ .cx-sig small{display:block;margin-top:6px;font-size:12px;color:#9aa0a8}
+/* rubber stamp, slammed into the middle of the circular */
+#circ .cx-stw{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none;transition:opacity .26s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
+#circ.lvg .cx-stw{opacity:0;transform:translateX(-36px)}
+html[dir=rtl] #circ.lvg .cx-stw{transform:translateX(36px)}
+#circ .cx-stamp{position:relative;opacity:0;transform:rotate(-12deg) scale(2.6);mix-blend-mode:multiply}
+#circ .cx-sti{padding:14px 30px 12px;border:4px solid #0f766e;border-radius:18px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),inset 0 0 0 5px #0f766e;color:#0f766e;text-align:center;background:rgba(232,245,238,.55);filter:url(#cxInk)}
+#circ .cx-sti b{display:block;margin:4px 0 2px;font:700 58px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding-left:.14em}
+#circ .cx-sti small{display:block;font:600 12.5px/1.3 'Bricolage Grotesque',sans-serif;letter-spacing:.1em;font-variant-numeric:tabular-nums;text-transform:uppercase}
+#circ .cx-sti small+b+small{margin-top:2px;padding-top:7px;border-top:2px solid rgba(15,118,110,.55)}
+#circ .cx-splash{position:absolute;width:300px;height:300px;border-radius:50%;border:2px solid rgba(15,118,110,.35);opacity:0;transform:scale(.4)}
+#circ.ack .cx-stamp{animation:cxSlam .56s forwards}
+#circ.ack .cx-splash{animation:cxSplash .7s .3s ease-out forwards}
+#circ.ack .cx-cc{animation:cxThud .32s .3s ease-out}
+#circ.ack .cx-sw{opacity:.4;filter:saturate(.5) blur(.4px);transition:opacity .3s .3s,filter .3s .3s}
+#circ.ack.lvg .cx-sw{opacity:0;transition:opacity .26s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes cxSlam{0%{opacity:0;transform:rotate(-20deg) scale(2.6);animation-timing-function:cubic-bezier(.6,0,.9,.5)}
+ 52%{opacity:1;transform:rotate(-11deg) scale(.92);animation-timing-function:ease-out}
+ 70%{transform:rotate(-12.5deg) scale(1.04)}86%{transform:rotate(-12deg) scale(.99)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
+@keyframes cxSplash{0%{opacity:.9;transform:scale(.45)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes cxThud{0%{transform:none}30%{transform:translateY(4px) scale(.99)}65%{transform:translateY(-1px)}100%{transform:none}}
+html[dir=rtl] #circ .cx-sti b{font:700 52px/1.15 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0;padding-left:0}
+html[dir=rtl] #circ .cx-sti small{letter-spacing:0;font-family:'IBM Plex Sans Arabic',sans-serif}
+@media (max-width:560px){#circ .cx-sti{padding:12px 22px 10px}#circ .cx-sti b{font-size:46px}#circ .cx-splash{width:240px;height:240px}}
+#circ .cx-cf{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px 16px 28px;border-top:1px solid #eeebe6;background:#fff}
+#circ .cx-pg{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+#circ .cx-pg .cx-dots{display:flex;gap:6px}
+#circ .cx-pg .cx-dots i{height:6px;width:6px;border-radius:999px;background:#e3e0da;transition:width .4s cubic-bezier(.2,.8,.2,1),background .3s}
+#circ .cx-pg .cx-dots i.cx-cur{width:22px;background:#14161c}
+#circ .cx-pg .cx-dots i.cx-done{background:#0f766e}
+#circ .cx-pg p{margin:0;font-size:12.5px;line-height:1.45;color:#6b7280}
+#circ .cx-pg p b{font-weight:500;color:#14161c;font-variant-numeric:tabular-nums}
+#circ .cx-go{flex:none;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 18px;border:0;border-radius:999px;background:linear-gradient(180deg,#4a4a52 0%,#1b1b20 52%,#0d0d11 100%);color:#fff;font:500 15px 'Bricolage Grotesque',sans-serif;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 22px -10px rgba(20,22,28,.7);transition:transform .2s,box-shadow .2s,background .3s}
+#circ .cx-go:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 14px 26px -10px rgba(20,22,28,.75)}
+#circ .cx-go:active{transform:translateY(0) scale(.98)}
+#circ .cx-go:focus-visible{outline:2px solid rgba(20,22,28,.28);outline-offset:3px}
+#circ .cx-go .cx-tk{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+#circ .cx-go .cx-tk path{stroke-dasharray:14;stroke-dashoffset:0}
+#circ.ack .cx-go{background:#0f766e;pointer-events:none}
+#circ.ack .cx-go .cx-tk path{animation:circTick .45s ease forwards}
+@keyframes circTick{from{stroke-dashoffset:14}to{stroke-dashoffset:0}}
+html[dir=rtl] #circ{font-family:'IBM Plex Sans Arabic','Bricolage Grotesque',sans-serif}
+html[dir=rtl] #circ h2{font:700 25px/1.4 'Noto Naskh Arabic','Newsreader',serif;letter-spacing:0}
+html[dir=rtl] #circ .cx-seal{right:auto;left:24px}
+html[dir=rtl] #circ .cx-meta>div+div{border-left:0;border-right:1px solid #efece7}
+html[dir=rtl] #circ .cx-sig .cx-hand{font:400 26px/1.1 'Aref Ruqaa Ink','Caveat',serif;transform:rotate(3deg);transform-origin:right bottom}
+html[dir=rtl] html[dir=rtl] #circ .cx-cf{padding:16px 28px 16px 20px}
+html[dir=rtl] #circ .cx-tick .cx-lb{padding:0 20px 0 14px;box-shadow:-12px 0 16px -4px #0d0d11}
+html[dir=rtl] #circ .cx-tick .cx-vw{-webkit-mask:linear-gradient(270deg,transparent,#000 24px,#000 calc(100% - 40px),transparent);mask:linear-gradient(270deg,transparent,#000 24px,#000 calc(100% - 40px),transparent)}
+html[dir=rtl] #circ .cx-tick .cx-tr{animation-name:circMarqR}
+html[dir=rtl] #circ .cx-tick .cx-tr span::after{margin-left:0;margin-right:18px}
+html[dir=rtl] #circ .cx-go,html[dir=rtl] #circ .cx-lead,html[dir=rtl] #circ li,html[dir=rtl] #circ .cx-pg p,html[dir=rtl] #circ .cx-tick{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+@media (max-width:560px){#circ .cx-ch{padding:20px 20px 18px}#circ h2{font-size:23px;max-width:calc(100% - 76px)}#circ .cx-seal{width:64px;height:64px;top:16px;right:16px}html[dir=rtl] #circ .cx-seal{left:16px}#circ .cx-meta{grid-template-columns:1fr 1fr}#circ .cx-meta>div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid #efece7}#circ .cx-cbd{padding:18px 20px 6px}#circ .cx-cf{flex-direction:column;align-items:stretch;padding:14px 20px 18px}#circ .cx-go{justify-content:center}#circ .cx-tick .cx-lb{padding:0 12px 0 16px}}
+@media (prefers-reduced-motion:reduce){#circ *,#circ{transition:none!important;animation:none!important}}
+</style>
+<div id="circ" hidden data-no-i18n role="dialog" aria-modal="true" aria-labelledby="circ-t">
+  <div class="cx-cb"></div>
+  <div class="cx-cc">
+    <div class="cx-tick" aria-hidden="true"><div class="cx-lb"><i></i><span id="circ-tl"></span></div><div class="cx-vw"><div class="cx-tr" id="circ-tr"></div></div></div>
+    <div class="cx-ch">
+      <div class="cx-sw">
+        <div class="cx-ck"><b><i></i><span data-c="kind"></span></b><span data-c="no"></span></div>
+        <h2 id="circ-t" data-c="title"></h2>
+      </div>
+      <div class="cx-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="circP" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
+        <circle cx="50" cy="50" r="48" fill="#fff" stroke="#e3e0da"/><circle cx="50" cy="50" r="27" fill="none" stroke="#e3e0da" stroke-dasharray="2 3"/>
+        <g class="cx-rot"><text font-family="Bricolage Grotesque,sans-serif" font-size="8.6" font-weight="500" letter-spacing="2.2" direction="ltr" style="direction:ltr;unicode-bidi:isolate" fill="#6b7280"><textPath href="#circP">FARABI HR · OFFICIAL CIRCULAR · </textPath></text></g>
+        <circle cx="50" cy="50" r="19" fill="#14161c"/><text x="50" y="58" text-anchor="middle" font-family="Noto Naskh Arabic,serif" font-size="22" font-weight="700" fill="#fff">ف</text></svg></div>
+      <div class="cx-meta cx-sw">
+        <div><small data-u="fromL"></small><strong data-c="from"></strong></div>
+        <div><small data-u="toL"></small><strong data-c="to"></strong></div>
+        <div><small data-u="dateL"></small><strong data-c="date"></strong></div>
+      </div>
+    </div>
+    <div class="cx-cbd" tabindex="-1">
+      <div class="cx-sw">
+        <p class="cx-lead" data-c="lead"></p>
+        <ol><li><span data-c="p1"></span></li><li><span data-c="p2"></span></li><li><span data-c="p3"></span></li></ol>
+        <div class="cx-att"><span class="cx-fi">PDF</span><div><strong data-c="file"></strong><small data-c="fileM"></small></div></div>
+        <div class="cx-sig"><div class="cx-hand" data-c="sign"></div><small data-c="signR"></small></div>
+      </div>
+    </div>
+    <div class="cx-stw" aria-hidden="true"><i class="cx-splash"></i><div class="cx-stamp"><div class="cx-sti"><small id="circ-sno"></small><b data-u="stamp"></b><small id="circ-time"></small></div></div></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cxInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.35" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="t"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="2" result="w"/><feDisplacementMap in="t" in2="w" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+    <div class="cx-cf">
+      <div class="cx-pg"><div class="cx-dots" id="circ-dots"></div><p id="circ-pg"></p></div>
+      <button class="cx-go" type="button" id="circ-go"><span class="cx-tk"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4 4.6-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="circ-btn"></span></button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('circ');if(!root)return;
+var ss={};try{ss=sessionStorage}catch(e){}
+var forced=/[?&]circular\b/.test(location.search);
+if(!forced&&!(ss.getItem&&ss.getItem('farabiCircular')))return;
+window.__circActive=true;
+var ar=false;try{ar=localStorage.getItem('farabiLang')==='ar'}catch(e){}
+var U=ar?{fromL:'من',toL:'إلى',dateL:'تاريخ الإصدار',stamp:'مقروء',btn:'لقد قرأته',done:'تم الإقرار',
+  tl:function(n){return n+' تعاميم جديدة'},pg:function(i,n){return 'التعميم <b>'+i+'</b> من <b>'+n+'</b> · يُسجَّل إقرارك باسمك ووقت القراءة.'}}
+ :{fromL:'From',toL:'To',dateL:'Issued',stamp:'Read',btn:'I have read it',done:'Acknowledged',
+  tl:function(n){return n+' new circulars'},pg:function(i,n){return 'Circular <b>'+i+'</b> of <b>'+n+'</b> · your acknowledgement is recorded with your name and time.'}};
+var EN=[
+ {id:'HR/CIR/2026/041',c:'#e8a317',kind:'Policy',title:'Year-end leave carry-forward and the new attendance rules',from:'Human Resources',to:'All employees',date:'3 Dec 2026',
+  lead:'Dear colleagues, please read the points below before 31 December 2026. They apply to everyone from the new year.',
+  p1:'Up to <em>10 days</em> of unused annual leave carry forward into 2027. Any balance above that lapses on 31 December.',
+  p2:'From 1 January, a missed punch must be fixed within <em>3 working days</em> from the Attendance page.',
+  p3:'Remote work requests now need approval from <em>your manager and HR</em>, in that order.',
+  file:'Leave-policy-2027.pdf',fileM:'4 pages · 240 KB',sign:'Human Resources',signR:'Farabi HR · Riyadh'},
+ {id:'HR/CIR/2026/042',c:'#0f8a7a',kind:'Working hours',title:'Winter office hours start on Sunday 7 December',from:'Operations',to:'Head office and clinics',date:'2 Dec 2026',
+  lead:'Office hours move to the winter timetable next week. Clinic rosters on night shifts stay as they are.',
+  p1:'Office hours change to <em>8:30 AM – 4:30 PM</em>, Sunday to Thursday, from 7 December.',
+  p2:'Punching in up to <em>15 minutes late</em> will not be flagged until 4 January while everyone adjusts.',
+  p3:'Team leads should confirm any shift swaps in the Scheduler by <em>Thursday 4 December</em>.',
+  file:'Winter-timetable.pdf',fileM:'2 pages · 96 KB',sign:'Operations team',signR:'Farabi HR · Riyadh'},
+ {id:'HR/CIR/2026/043',c:'#7c4ddb',kind:'Benefits',title:'Medical insurance renewal for 2027',from:'Benefits team',to:'All employees',date:'1 Dec 2026',
+  lead:'Our medical insurance renews on 1 January. Please check your details so your new cards arrive on time.',
+  p1:'Add or remove dependants from your profile before <em>15 December</em>.',
+  p2:'New insurance cards will be issued by <em>20 December</em> and sent to your work email.',
+  p3:'Employees with <em>3 or more years</em> of service can now upgrade their class at no cost.',
+  file:'Insurance-network-2027.pdf',fileM:'12 pages · 1.2 MB',sign:'Benefits team',signR:'Farabi HR · Riyadh'}];
+var AR=[
+ {kind:'سياسة',title:'ترحيل الإجازات في نهاية العام وقواعد الحضور الجديدة',from:'الموارد البشرية',to:'جميع الموظفين',date:'3 ديسمبر 2026',
+  lead:'الزملاء الأعزاء، يرجى قراءة النقاط التالية قبل 31 ديسمبر 2026، وتسري على الجميع مع بداية العام الجديد.',
+  p1:'يُرحَّل حتى <em>10 أيام</em> من رصيد الإجازة السنوية غير المستخدم إلى عام 2027، وما يزيد على ذلك يسقط في 31 ديسمبر.',
+  p2:'اعتبارًا من 1 يناير، يجب تصحيح البصمة الناقصة خلال <em>3 أيام عمل</em> من صفحة الحضور.',
+  p3:'تحتاج طلبات العمل عن بُعد الآن إلى موافقة <em>المدير المباشر ثم الموارد البشرية</em>.',
+  fileM:'4 صفحات · 240 كيلوبايت',sign:'الموارد البشرية',signR:'الفارابي · الرياض'},
+ {kind:'ساعات العمل',title:'يبدأ الدوام الشتوي يوم الأحد 7 ديسمبر',from:'العمليات',to:'المكتب الرئيسي والعيادات',date:'2 ديسمبر 2026',
+  lead:'تنتقل ساعات الدوام إلى الجدول الشتوي الأسبوع المقبل، وتبقى جداول المناوبات الليلية في العيادات كما هي.',
+  p1:'يصبح الدوام من <em>8:30 صباحًا حتى 4:30 مساءً</em>، من الأحد إلى الخميس، اعتبارًا من 7 ديسمبر.',
+  p2:'لن يُسجَّل التأخير حتى <em>15 دقيقة</em> في البصمة حتى 4 يناير خلال فترة التكيّف.',
+  p3:'على قادة الفرق تأكيد أي تبديل في المناوبات من صفحة الجدولة قبل <em>الخميس 4 ديسمبر</em>.',
+  fileM:'صفحتان · 96 كيلوبايت',sign:'فريق العمليات',signR:'الفارابي · الرياض'},
+ {kind:'المزايا',title:'تجديد التأمين الطبي لعام 2027',from:'فريق المزايا',to:'جميع الموظفين',date:'1 ديسمبر 2026',
+  lead:'يتجدد التأمين الطبي في 1 يناير، يرجى مراجعة بياناتك لتصلك البطاقات الجديدة في موعدها.',
+  p1:'أضف التابعين أو احذفهم من ملفك الشخصي قبل <em>15 ديسمبر</em>.',
+  p2:'تصدر بطاقات التأمين الجديدة بحلول <em>20 ديسمبر</em> وتُرسل إلى بريدك الوظيفي.',
+  p3:'يمكن للموظفين الذين أمضوا <em>3 سنوات أو أكثر</em> ترقية فئتهم دون أي تكلفة.',
+  fileM:'12 صفحة · 1.2 ميجابايت',sign:'فريق المزايا',signR:'الفارابي · الرياض'}];
+var LIST=EN.map(function(e,i){var o={};for(var k in e)o[k]=e[k];if(ar)for(var k2 in AR[i])o[k2]=AR[i][k2];return o});
+var N=LIST.length,cur=0,busy=false;
+var $=function(id){return document.getElementById(id)},go=$('circ-go'),prevFocus=null;
+root.querySelectorAll('[data-u]').forEach(function(e){e.textContent=U[e.getAttribute('data-u')]});
+$('circ-tl').textContent=U.tl(N);
+// ticker: the list twice so it loops without a seam
+var tr=$('circ-tr'),items=[];
+for(var r=0;r<2;r++)LIST.forEach(function(c,i){var s=document.createElement('span');s.innerHTML='<b>'+c.id.slice(-3)+'</b>'+c.title;tr.appendChild(s);items.push([i,s])});
+var dots=$('circ-dots');LIST.forEach(function(){dots.appendChild(document.createElement('i'))});
+function paint(){var c=LIST[cur];
+ root.querySelectorAll('[data-c]').forEach(function(e){var k=e.getAttribute('data-c');e.innerHTML=k==='no'?(ar?'رقم ':'No. ')+c.id:(c[k]!=null?c[k]:'')});
+ root.querySelector('.cx-ck b').style.setProperty('--cc',c.c);
+ $('circ-btn').textContent=U.btn;$('circ-pg').innerHTML=U.pg(cur+1,N);
+ items.forEach(function(x){x[1].className=x[0]===cur?'cx-cur':x[0]<cur?'cx-done':''});
+ [].forEach.call(dots.children,function(d,i){d.className=i===cur?'cx-cur':i<cur?'cx-done':''});
+ root.querySelector('.cx-cbd').scrollTop=0}
+paint();
+root.querySelectorAll('li').forEach(function(li,i){li.style.transitionDelay=(.28+i*.08)+'s'});
+['wheel','touchmove'].forEach(function(t){root.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+root.addEventListener('keydown',function(e){if(e.key==='Tab'){e.preventDefault();go.focus()}if(e.key==='Escape')e.preventDefault()});
+function open(){prevFocus=document.activeElement;root.hidden=false;document.documentElement.style.overflow='hidden';
+ requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('on');setTimeout(function(){go.focus({preventScroll:true})},450)})})}
+function close(){window.__circActive=false;try{window.dispatchEvent(new Event('farabi:circulars-done'))}catch(e){}root.classList.add('out');setTimeout(function(){root.hidden=true;root.classList.remove('on','out','ack','lvg');document.documentElement.style.overflow='';if(prevFocus&&prevFocus.focus)try{prevFocus.focus({preventScroll:true})}catch(e){}},450)}
+go.addEventListener('click',function(){if(busy)return;busy=true;
+ var d=new Date(),mo=(ar?['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])[d.getMonth()];$('circ-time').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+' · '+d.getDate()+' '+mo+' '+d.getFullYear();$('circ-sno').textContent=LIST[cur].id;
+ $('circ-btn').textContent=U.done;root.classList.add('ack');dots.children[cur].className='cx-done';
+ try{var rd=JSON.parse(localStorage.getItem('farabiCircularRead')||'{}');if(typeof rd!=='object'||!rd)rd={};rd[LIST[cur].id]=d.toISOString();localStorage.setItem('farabiCircularRead',JSON.stringify(rd))}catch(e){}
+ if(cur===N-1){try{ss.removeItem('farabiCircular')}catch(e){}setTimeout(function(){busy=false;close()},1500);return}
+ setTimeout(function(){var sw=root.querySelectorAll('.cx-sw');root.classList.add('lvg');sw.forEach(function(s){s.classList.add('cx-lv')});
+  setTimeout(function(){cur++;root.classList.remove('ack','lvg');paint();
+   sw.forEach(function(s){s.classList.remove('cx-lv');s.classList.add('cx-en')});void root.offsetWidth;
+   sw.forEach(function(s){s.classList.remove('cx-en')});busy=false;go.focus({preventScroll:true})},300)},1400)});
+function ready(){if($('fpl')){setTimeout(ready,120);return}setTimeout(open,250)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+})();
+</script>
+<!--/CIRC-->
 <div id="src" style="display:none">
 
 <div style="display:flex;flex-wrap:wrap;width:100%;min-height:100vh;box-sizing:border-box;background:#f4f2ee">
@@ -261,8 +499,7 @@ window.addEventListener('load',function(){loaded=true});setTimeout(function(){lo
 <aside class="side" style="flex:0 0 248px;box-sizing:border-box;padding:24px 16px 24px 20px;position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto">
 <div style="display:flex;align-items:center;justify-content:space-between;padding:0 0 28px 12px">
 <div style="display:flex;align-items:center;gap:8px">
-<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#14161c" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 12a3.5 3.5 0 1 1-3.5-3.5"></path></svg>
-<span style="font-size:26px;font-weight:600;letter-spacing:-0.02em">Grok</span>
+<a href="index.html" aria-label="Farabi HR" data-no-i18n style="display:flex;align-items:center;height:40px;color:inherit;text-decoration:none"><svg class="fh-logo" width="123" height="26" viewBox="0 0 118 25" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Farabi" shape-rendering="geometricPrecision" style="display:block"> <path d="M4.86315 10.2809H14.5105V14.2677H4.87825V24.1082H0.0325216C0.0220683 23.9284 0 23.7342 0 23.5399C0 17.6596 0.00348446 11.7793 0 5.89901C0 4.8335 0.147509 3.80461 0.652756 2.83566C1.59472 1.02873 3.20106 0.14413 5.22437 0.0964035C8.8215 0.0120503 12.4221 0.0619962 16.0204 0.0575566C16.0552 0.0575566 16.0901 0.0819746 16.1633 0.108612V4.17199C15.931 4.17199 15.6917 4.17199 15.4513 4.17199C11.1549 4.16755 6.85974 4.162 2.5634 4.15757C2.40892 4.15757 2.24864 4.13648 2.10113 4.16644C2.01402 4.1842 1.87464 4.29519 1.88393 4.34292C1.90252 4.4417 1.98498 4.57378 2.07558 4.60819C4.46708 5.49945 4.85269 6.03331 4.86315 8.49953C4.86547 9.06892 4.86315 9.6383 4.86315 10.2809Z" fill="#211722"/> <path d="M116.633 4.16268H113.191V0.09375H118.002V24.1166H113.201C113.19 23.9446 113.169 23.767 113.169 23.5894C113.163 18.5405 113.154 13.4915 113.157 8.44249C113.158 6.54899 113.836 5.48569 115.382 4.92075C115.684 4.80976 116.028 4.80088 116.33 4.68878C116.494 4.62773 116.609 4.44682 116.745 4.32029C116.708 4.26812 116.671 4.21596 116.633 4.16268Z" fill="#211722"/> <path d="M90.1055 0.0332031C93.8988 0.0332027 97.6921 0.0235685 101.485 0.046875C103.266 0.0568642 104.945 0.428388 106.323 1.60156C109.302 4.1366 109.245 9.7086 105.367 11.5244C105.317 11.5477 105.279 11.5928 105.196 11.6582C105.575 11.8357 105.936 11.988 106.282 12.1699C108.249 13.2032 109.223 14.8385 109.373 16.9385C109.541 19.2837 108.835 21.2887 106.745 22.6982C105.38 23.6195 103.836 24.1036 102.18 24.1191C98.0776 24.1591 93.9743 24.1376 89.8711 24.1387C89.8153 24.1387 89.7591 24.1206 89.6465 24.1006C89.6372 23.9309 89.6172 23.7546 89.6172 23.5771C89.6172 18.5093 89.6161 13.4419 89.6289 8.37402C89.6289 7.91579 89.6666 7.44216 89.792 7.00391C90.1834 5.63872 91.2134 4.94859 92.6211 4.70996C92.9277 4.65781 93.2244 4.62978 93.0469 4.15723L93.0459 4.15527H89.666V0.0771484C89.81 0.0627196 89.958 0.0332031 90.1055 0.0332031ZM95.5488 13.8174H94.499V20.0615L94.5 20.0645C94.5871 20.0889 94.6409 20.1152 94.6943 20.1152C96.8975 20.1152 99.1007 20.1445 101.303 20.0957C102.263 20.0746 103.181 19.7974 103.799 19.0039C104.655 17.9062 104.687 16.7146 104.137 15.4971C103.569 14.2418 102.419 13.8537 101.115 13.8281C99.2603 13.7915 97.4037 13.8185 95.5488 13.8174ZM94.5078 4.05762V9.91406C94.5104 9.91406 94.513 9.91406 94.5156 9.91406V9.91699C96.6793 9.917 98.7872 9.96807 100.892 9.90039C102.533 9.84823 103.515 8.78853 103.59 7.19043C103.655 5.78747 103.126 4.76896 102.022 4.35547C101.767 4.25869 101.48 4.19476 101.162 4.16602C99.4745 4.01396 97.7658 4.08301 96.0654 4.05859C95.5497 4.05082 95.0326 4.05762 94.5088 4.05762H94.5078Z" fill="#211722"/> <path d="M42.457 0.0527344C45.7672 0.0516236 49.0776 0.0376395 52.3877 0.0576172C55.4643 0.0765504 57.9832 1.16776 59.5674 3.7793C61.7996 7.46084 60.7026 12.5229 56.5469 14.6406C56.4981 14.6662 56.4568 14.7083 56.3662 14.7793C58.1316 17.8726 59.8999 20.969 61.7188 24.1533C59.943 24.1533 58.2845 24.161 56.626 24.1377C56.4947 24.1355 56.326 23.9371 56.2412 23.7939C55.0135 21.6984 53.7985 19.596 52.5801 17.4961C52.4396 17.2542 52.2568 17.0232 52.1709 16.7646C51.8457 15.7893 51.1952 15.4728 50.1279 15.5771C49.0386 15.6836 47.9296 15.6006 46.7578 15.6006V24.123H41.917C41.9042 23.9502 41.8828 23.7896 41.8828 23.6289C41.8828 18.5233 41.8844 13.4171 41.8867 8.31152C41.8868 7.01523 42.2689 5.8828 43.5186 5.20801C43.9784 4.95957 44.5333 4.87832 45.0303 4.6875C45.1974 4.62316 45.3219 4.45495 45.4658 4.33398C45.431 4.27849 45.3962 4.22346 45.3613 4.16797L45.3604 4.1709H41.9189V0.0791016C42.0908 0.0702216 42.2735 0.0527344 42.457 0.0527344ZM52.877 4.19922C50.8606 4.08712 48.8316 4.1709 46.7734 4.1709V11.4834C46.776 11.4834 46.7786 11.4834 46.7812 11.4834V11.4873C48.8428 11.4873 50.8697 11.544 52.8906 11.4619C53.8161 11.4241 54.5858 10.9111 55.127 10.1367C55.7507 9.24324 55.9043 8.25585 55.7998 7.22363C55.6919 6.17112 55.0687 5.17821 54.1992 4.63281C54.1413 4.59626 54.0806 4.56469 54.0205 4.53223C53.9969 4.51953 53.9741 4.5052 53.9502 4.49316C53.6175 4.3248 53.2555 4.22037 52.877 4.19922Z" fill="#211722"/> <path d="M72.2939 0.132812C72.6702 -0.110042 73.3388 0.0548675 73.8799 0.0527344C74.9634 0.0471856 76.0473 0.0600058 77.1309 0.0400391C77.4665 0.0333799 77.6378 0.121657 77.7598 0.442383C79.7947 5.78099 81.8439 11.1151 83.8916 16.4492C84.8161 18.8565 85.747 21.2609 86.6738 23.666C86.7261 23.8014 86.7703 23.9396 86.8389 24.1338H81.7578C81.1155 22.4035 80.4684 20.6873 79.8447 18.9648C79.7286 18.643 79.5831 18.5017 79.1963 18.5039C76.3135 18.5194 73.4296 18.5187 70.5469 18.501C70.1509 18.4988 69.9694 18.6193 69.8428 18.9775C69.2864 20.5502 68.6872 22.1099 68.1309 23.6826C68.0066 24.0333 67.8543 24.1746 67.4443 24.168C65.9565 24.1402 64.4664 24.1572 62.8984 24.1572C63.2829 23.1506 63.6442 22.1902 64.0146 21.2324C66.5536 14.6729 69.0936 8.11421 71.6338 1.55469C71.6407 1.53701 71.6493 1.52048 71.6562 1.50391C71.8572 1.02997 71.9269 0.369223 72.2939 0.132812ZM74.791 5.10156C73.633 8.3203 72.4735 11.5382 71.2969 14.8047H78.4287C78.4281 14.8029 78.4274 14.8006 78.4268 14.7988H78.4307C77.246 11.5292 76.0829 8.31573 74.918 5.10156V5.10059C74.8762 5.09948 74.8348 5.09779 74.793 5.09668C74.7924 5.09833 74.7916 5.09991 74.791 5.10156Z" fill="#211722"/> <path d="M24.9189 0.0234375C26.4289 0.0434159 27.9393 0.0455024 29.4492 0.0244141C29.8149 0.0189302 29.9427 0.158133 30.0576 0.459961C32.161 5.97267 34.2758 11.481 36.3896 16.9893C37.2468 19.2245 38.1075 21.4581 38.9658 23.6934C39.0111 23.811 39.0485 23.9322 39.1182 24.1387H37.1797C36.289 24.1387 35.3983 24.1261 34.5088 24.1494C34.1813 24.1583 34.0406 24.0541 33.9326 23.7578C33.353 22.1729 32.7276 20.6021 32.1631 19.0127C32.0156 18.5968 31.8017 18.4879 31.3721 18.4912C28.5267 18.509 25.6813 18.514 22.8359 18.4951C22.419 18.4929 22.2595 18.65 22.1387 18.9873C21.58 20.56 20.9925 22.1241 20.4443 23.7012C20.3259 24.043 20.1618 24.1559 19.7891 24.1504C18.3 24.1304 16.8108 24.1426 15.2266 24.1426V24.1416C15.6888 22.9186 16.1137 21.7754 16.5527 20.6367C18.6236 15.2681 20.7004 9.90067 22.7725 4.5332C23.3009 3.16468 23.8286 1.79581 24.3408 0.422852C24.4465 0.140075 24.5847 0.0190583 24.9189 0.0234375ZM27.1455 4.97852C27.1444 4.97533 27.1437 4.97194 27.1426 4.96875C25.9311 8.32401 24.7738 11.5243 23.5938 14.793H30.7031L30.7021 14.79H30.7129C29.534 11.538 28.3709 8.32996 27.1514 4.96582C27.1498 4.97016 27.1471 4.97418 27.1455 4.97852Z" fill="#211722"/></svg></a>
 </div>
 <button type="button" aria-label="Collapse sidebar" style="width:24px;height:24px;border-radius:50%;border:1px solid #e0ddd6;background:#fff;color:#14161c;display:flex;align-items:center;justify-content:center;padding:0">
 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"></path></svg>
